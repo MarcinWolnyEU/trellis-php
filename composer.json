@@ -1,0 +1,152 @@
+{
+    "name": "marcinwolnyeu/trellis-php",
+    "description": "Offline PHP structural audit with a native 0–100 sloppiness index (lower is better) — a PHP port of trellis",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://github.com/MarcinWolnyEU/trellis-php",
+    "keywords": [
+        "audit",
+        "static-analysis",
+        "php",
+        "complexity",
+        "duplication",
+        "dependency-cycles",
+        "code-quality",
+        "cli",
+        "developer-tools"
+    ],
+    "authors": [
+        {
+            "name": "Marcin Wolny",
+            "role": "PHP port"
+        },
+        {
+            "name": "Jaymin West",
+            "role": "Original TypeScript trellis"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "ext-tokenizer": "*",
+        "nikic/php-parser": "^5.4",
+        "symfony/console": "^7.3 || ^8.0",
+        "symfony/yaml": "^7.4.18 || ^8.1.6"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "icanhazstring/composer-unused": "^0.9.7",
+        "pestphp/pest": "^4.0",
+        "phpstan/phpstan": "^2.3",
+        "rector/rector": "^2.9",
+        "spaze/phpstan-disallowed-calls": "^4.15"
+    },
+    "suggest": {
+        "ext-pdo_sqlite": "Required only for opt-in run history (--history, trellis report)"
+    },
+    "autoload": {
+        "psr-4": {
+            "Trellis\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Trellis\\Tests\\": "tests/"
+        }
+    },
+    "bin": [
+        "bin/trellis"
+    ],
+    "scripts": {
+        "test": [
+            "Composer\\Config::disableProcessTimeout",
+            "pest"
+        ],
+        "test:coverage": [
+            "Composer\\Config::disableProcessTimeout",
+            "pest --coverage"
+        ],
+        "test:ci": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php -r \"is_dir('test-results') || mkdir('test-results', 0777, true);\"",
+            "pest --coverage-clover coverage/clover.xml --log-junit test-results/junit.xml"
+        ],
+        "lint": "php-cs-fixer check --diff --show-progress=none",
+        "lint:fix": "php-cs-fixer fix --show-progress=none",
+        "analyse": "phpstan analyse --no-progress --memory-limit=1G",
+        "check:agents": "@php scripts/validate-agents-md.php --known-missing __golden__ --known-missing targets.yaml --known-missing coverage/clover.xml --known-missing test-results/junit.xml",
+        "check:dups": "@php -d memory_limit=1G bin/trellis audit . --json --out build/self-audit.json",
+        "check:deps": "composer-unused --no-progress",
+        "check:size": "@php scripts/check-file-sizes.php",
+        "check:debt": "@php scripts/check-debt-markers.php",
+        "check:coverage": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php scripts/check-coverage.php"
+        ],
+        "check:ci-parity": "@php scripts/check-ci-parity.php",
+        "check:all": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php scripts/check-all.php"
+        ],
+        "verify": "@check:all",
+        "report:test-timing": "@php scripts/report-test-timing.php",
+        "report:quality-metrics": "@php scripts/report-quality-metrics.php",
+        "smoke:package": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php scripts/smoke-package.php"
+        ],
+        "check:security-data": "@php scripts/security/validate-php-security-data.php",
+        "check:security": "@composer audit --locked --abandoned=fail",
+        "check:rector": "rector process --dry-run --no-progress-bar",
+        "check:perf": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php scripts/validate-corpus.php"
+        ],
+        "data:php-cves": "@php scripts/security/update-php-cve-db.php",
+        "data:php-lifetimes": "@php scripts/security/update-php-lifetimes.php",
+        "data:php": [
+            "@data:php-cves",
+            "@data:php-lifetimes"
+        ],
+        "hooks:install": "@php scripts/install-hooks.php",
+        "post-install-cmd": "@hooks:install",
+        "post-update-cmd": "@hooks:install"
+    },
+    "scripts-descriptions": {
+        "test": "Run the Pest suite.",
+        "test:coverage": "Run the Pest suite with a coverage summary (needs pcov or Xdebug).",
+        "test:ci": "Run the Pest suite with the CI reporters: coverage/clover.xml + test-results/junit.xml.",
+        "lint": "Check coding standards with PHP-CS-Fixer (dry run, shows the diff).",
+        "lint:fix": "Apply PHP-CS-Fixer coding-standard fixes.",
+        "analyse": "Static analysis with PHPStan (phpstan.neon over the canonical phpstan.neon.dist).",
+        "check:agents": "Validate AGENTS.md: composer scripts and repo paths it references must exist.",
+        "check:dups": "Dogfood trellis-php's own audit against the trellis.yaml policy (maxIndex and metric budgets: the code-quality gate, with the duplication and sloppiness budgets).",
+        "check:deps": "Fail on declared composer dependencies the code never uses (composer-unused).",
+        "check:size": "Per-file line-count ratchet (scripts/file-size-budgets.json).",
+        "check:debt": "Fail on TODO/FIXME/HACK/XXX markers without a tracker reference (scripts/debt-markers-budget.json).",
+        "check:coverage": "Run the suite with coverage and enforce the floors in scripts/coverage-budgets.json.",
+        "check:ci-parity": "Fail when CI invokes a composer script that `composer check:all` does not reach.",
+        "check:all": "Run every quality gate quietly in canonical order (CHECK_ALL_VERBOSE=1 streams output, --bail stops early).",
+        "verify": "Alias of check:all.",
+        "report:test-timing": "Summarize test-results/junit.xml timings (also to $GITHUB_STEP_SUMMARY).",
+        "report:quality-metrics": "Summarize coverage and ratchet budgets (also to $GITHUB_STEP_SUMMARY).",
+        "smoke:package": "Install the package from a path repository into a temp project and run the installed CLI against its bundled assets.",
+        "check:security-data": "Validate src/PhpSecurity/data/*.json against the JSON Schemas in scripts/security/data/ plus cross-field rules.",
+        "check:security": "Fail on a security advisory or an abandoned package in composer.lock (composer audit; needs the network, fails closed offline).",
+        "check:rector": "Fail when Rector's dead-code set would change src/ or scripts/ (rector.php; dry run, applies nothing).",
+        "check:perf": "Fail when a corpus audit breaks its runtime or peak-memory budget in corpus/manifest.json, or a corpus check or pair expectation (scripts/validate-corpus.php).",
+        "data:php-cves": "Refresh src/PhpSecurity/data/php-cves.json from php-src advisories, php.net ChangeLog-8 and NVD (needs network; flags: --full --no-nvd --dry-run).",
+        "data:php-lifetimes": "Refresh src/PhpSecurity/data/php-lifetimes.json from php.net supported-versions/eol (flags: --backfill --dry-run).",
+        "data:php": "Refresh both bundled PHP security datasets (the weekly workflow runs this).",
+        "hooks:install": "Point git core.hooksPath at scripts/hooks (no-op without a .git checkout)."
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

@@ -1,0 +1,83 @@
+%% architecture.mmd
+%%
+%% trellis-php module graph (SPEC §4) — the deterministic sloppiness audit
+%% for PHP workspaces. One-directional pipeline: discover → parse (shared
+%% inventory) → measure (metrics + safeguards) → score (pure formula) →
+%% assemble report, with rendering, baseline comparison/policy, and opt-in
+%% persistence OUTSIDE the measurement pass. No audit path spawns an agent or
+%% calls a model (§1).
+%%
+%% View inline on GitHub (mermaid renders natively in fenced code blocks) or
+%% paste into any Mermaid renderer. Referenced from AGENTS.md, CLAUDE.md and
+%% docs/architecture.md.
+
+flowchart LR
+    user["operator / CI"]
+    cli["Cli/ (symfony/console)\nbin/trellis"]
+    sdk["Client/ (SDK)"]
+
+    audit["Audit/ — deterministic core\ndiscover → parse → measure → score → assemble"]
+    analysis["Analysis/ — native analyzer registry\n+ provenance (trellis.php-parser, php-version)"]
+    config["Config/ — trellis.yaml\nload + validate (declarative)"]
+    contract["Contract/ — versioned contracts\nSchema validator · metrics · findings · report · config"]
+    discovery["Discovery/ — PHP source sets\nproduction · test · generated · vendored · declaration-only"]
+    syntax["Syntax/ — shared parse layer\n(nikic/php-parser) + function inventory"]
+    metrics["Metrics/ — complexity · erosion\nduplication · dependency graph/cycles"]
+    safeguards["Safeguards/ — hook/check config\ninspection (non-scoring)"]
+    scoring["Scoring/ — provisional formula (pure)"]
+    report["Report/ — terminal / JSON / markdown"]
+    compare["Compare/ — artifact comparison\n+ declarative failure policies"]
+    store["Store/ — OPTIONAL PDO SQLite history\n(~/.trellis-php/trellis.db)"]
+    history["History/ — dashboard projection"]
+    fleet["Fleet/ — OPTIONAL targets.yaml\norchestration over the same core"]
+    standards["Standards/ — canonical-config drift\n+ brand check (separate, never scored)"]
+    providers["Providers/ — capability table\n(phase 1: every request unsupported)"]
+
+    user -->|"invokes"| cli
+    user -->|"calls"| sdk
+    cli --> audit
+    sdk --> audit
+
+    audit -.->|"explicit provider request"| providers
+    providers -->|"unsupported evidence (unscored)"| report
+
+    audit --> config
+    audit --> discovery
+    discovery --> syntax
+    audit --> analysis
+    analysis --> metrics
+    syntax --> metrics
+    audit --> safeguards
+    metrics --> scoring
+    scoring --> report
+    safeguards --> report
+    audit --> contract
+
+    report --> compare
+    compare -->|"policy verdict (exit 0/2)"| cli
+    audit -.->|"opt-in --history"| store
+    store --> history
+    store -.->|"scored-basis baseline selection"| compare
+    fleet --> audit
+    fleet -.-> standards
+    standards --> report
+
+    classDef component fill:#f8fafc,stroke:#0f172a,stroke-width:1px,color:#0f172a;
+    classDef edge fill:#e2e8f0,stroke:#334155,stroke-width:1px,color:#0f172a;
+    class user edge;
+    class cli,sdk,audit,analysis,config,contract,discovery,syntax,metrics,safeguards,scoring,report,compare,store,history,fleet,standards,providers component;
+
+%% --- Notes ----------------------------------------------------------------
+%% 1. Core (the "api") is every namespace under src/ except Cli/ and Client/.
+%%    Cli/ and Client/ are thin pass-throughs (SPEC §13.1) — no logic; the
+%%    parity tests in tests/Client/ prove CLI and SDK are one code path,
+%%    measurement and policy alike.
+%% 2. Dotted edges are opt-in: the default audit is stateless — no database,
+%%    no report files — unless --history / --out ask (SPEC §8, §10).
+%% 3. Policy evaluation and persistence live OUTSIDE the measurement pass;
+%%    a measurement never touches the database or the network.
+%% 4. Standards/ drift rides along on fleet as separate, non-scoring
+%%    evidence; it never enters the sloppiness index (SPEC §11).
+%% 5. The target's vendor/ is never read and its code is never loaded; the
+%%    dependency graph resolves symbols through a symbol table built from the
+%%    inventory plus Composer autoload prefixes (docs/parity/graph-cycles.md).

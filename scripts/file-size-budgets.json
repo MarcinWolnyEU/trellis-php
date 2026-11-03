@@ -1,0 +1,5 @@
+{
+    "_comment": "Per-file line-count budgets enforced by scripts/check-file-sizes.php over src/, scripts/ and tests/ (Fixtures/ and __golden__/ skipped). New `.php` files default to `threshold` lines. Files listed in `budgets` are grandfathered at their commit-time line count and may not grow past their entry — the ratchet only goes DOWN. Loosening (raising `threshold` or a budget entry) requires an explicit commit by a human; the script never auto-edits this file. Baselined per templates/l5-toolkit/README.md §(b): observed max 565 lines (src/Standards/Drift.php) → ceil(565/50)*50+50 = 650.",
+    "threshold": 650,
+    "budgets": {}
+}

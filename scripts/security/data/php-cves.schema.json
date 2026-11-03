@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MarcinWolnyEU/trellis-php/scripts/security/data/php-cves.schema.json",
+  "title": "PHP CVE database (src/PhpSecurity/data/php-cves.json)",
+  "description": "Known PHP vulnerabilities. Optional values are absent keys, never null. Checked by scripts/security/validate-php-security-data.php (check:security-data); cross-field rules JSON Schema cannot express (unique ids, ordering, in-branch bounds, count) are checked there too.",
+  "type": "object",
+  "required": ["schemaVersion", "sources", "latestPublished", "count", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^https://" }
+    },
+    "latestPublished": { "$ref": "#/$defs/date", "description": "Publication date of the newest entry." },
+    "count": { "type": "integer", "minimum": 1, "description": "Number of entries." },
+    "entries": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/entry" } }
+  },
+  "$defs": {
+    "date": { "type": "string", "format": "date" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "range": {
+      "description": "One alternative affected range: every operator present must hold (e.g. {\">\": \"8.1.11\", \"<\": \"8.1.28\"}).",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "<": { "$ref": "#/$defs/version" },
+        "<=": { "$ref": "#/$defs/version" },
+        ">": { "$ref": "#/$defs/version" },
+        ">=": { "$ref": "#/$defs/version" },
+        "=": { "$ref": "#/$defs/version" }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "required": ["affected", "name", "published"],
+      "additionalProperties": false,
+      "anyOf": [{ "required": ["cve"] }, { "required": ["ghsa"] }],
+      "not": { "required": ["severity", "severityRating"] },
+      "dependentRequired": { "type": ["classification"], "classification": ["type"] },
+      "properties": {
+        "ghsa": { "type": "string", "pattern": "^GHSA-[0-9a-z]{4}-[0-9a-z]{4}-[0-9a-z]{4}$" },
+        "cve": { "type": "string", "pattern": "^CVE-\\d{4}-\\d{4,}$" },
+        "affected": {
+          "description": "Branch (major.minor) -> alternative ranges.",
+          "type": "object",
+          "propertyNames": { "pattern": "^\\d+\\.\\d+$" },
+          "additionalProperties": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/range" } }
+        },
+        "severity": { "type": "number", "minimum": 0, "maximum": 10, "description": "CVSS base score." },
+        "severityRating": {
+          "enum": ["Critical", "High", "Medium", "Low"],
+          "description": "Advisory severity bucket; present only when no numeric score exists."
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "commonName": { "type": "string", "minLength": 1 },
+        "type": {
+          "enum": ["RCE", "DoS", "Memory Leak", "Memory Corruption", "Privilege Escalation", "Information Disclosure", "SQL Injection", "XSS", "Security Bypass"]
+        },
+        "classification": { "enum": ["curated", "heuristic"] },
+        "cwe": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^CWE-\\d+$" } },
+        "published": { "$ref": "#/$defs/date" },
+        "url": { "type": "string", "pattern": "^https://" }
+      }
+    }
+  }
+}

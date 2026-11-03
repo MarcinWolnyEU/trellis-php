@@ -1,0 +1,2204 @@
+gitlab-exit-codes-mapped => configured
+#file .gitlab-ci.yml
+image: php:8.3-cli
+phpstan:
+  allow_failure:
+    exit_codes: [3]
+  script:
+    - %C || exit 3
+===
+gitlab-inherit-list => configured
+#file .gitlab-ci.yml
+image: php:8.3-cli
+variables:
+  SKIP_PHPSTAN: "1"
+phpstan:
+  inherit:
+    variables: [SKIP_PHPSTAN]
+  rules:
+    - if: $SKIP_PHPSTAN != "1"
+  script:
+    - %C
+===
+gitlab-ci-constant => configured
+#file .gitlab-ci.yml
+image: php:8.3-cli
+phpstan:
+  rules:
+    - if: $CI == null
+  script:
+    - %C
+===
+gitlab-raw-value-in-rules => configured
+#file .gitlab-ci.yml
+image: php:8.3-cli
+variables:
+  BRANCH: "$CI_COMMIT_BRANCH"
+phpstan:
+  rules:
+    - if: $BRANCH == "main"
+  script:
+    - %C
+===
+gitlab-matrix-in-rules => configured
+#file .gitlab-ci.yml
+image: php:8.3-cli
+phpstan:
+  parallel:
+    matrix:
+      - SKIP: ["1"]
+  rules:
+    - if: $SKIP != "1"
+  script:
+    - %C
+===
+gitlab-rule-variables => configured
+#file .gitlab-ci.yml
+image: php:8.3-cli
+variables:
+  SKIP: "1"
+phpstan:
+  rules:
+    - if: $SKIP == "0"
+      variables:
+        SKIP: "2"
+  script:
+    - %C
+===
+travis-default-stage => configured
+#file .travis.yml
+language: php
+env:
+  global:
+    - SKIP=1
+stages:
+  - name: test
+    if: env(SKIP) != 1
+script:
+  - %C
+===
+travis-allow-failures-php => configured
+#file .travis.yml
+language: php
+php: ['8.3']
+jobs:
+  allow_failures:
+    - php: '8.3'
+script:
+  - %C
+===
+travis-include-no-root-job => configured
+#file .travis.yml
+language: php
+script:
+  - %C
+jobs:
+  include:
+    - name: a
+      if: 'NOT (true)'
+===
+travis-env-global-twice-last-wins => configured
+#file .travis.yml
+language: php
+env:
+  global:
+    - RUN=1
+    - RUN=0
+if: env(RUN) = 1
+script:
+  - %C
+===
+circleci-job-parameter-default-false => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    parameters:
+      lint:
+        type: boolean
+        default: false
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - when:
+          condition: << parameters.lint >>
+          steps:
+            - run: %C
+workflows:
+  w:
+    jobs:
+      - t
+===
+circleci-filter-ignore-all => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - run: %C
+workflows:
+  w:
+    jobs:
+      - t:
+          filters:
+            branches:
+              ignore: /.*/
+===
+jenkins-when-environment-set-in-the-file => configured
+#file Jenkinsfile
+pipeline {
+  agent any
+  environment {
+    RUN = 'no'
+  }
+  stages {
+    stage('t') {
+      when { environment name: 'RUN', value: 'yes' }
+      steps {
+        sh '%C'
+      }
+    }
+  }
+}
+===
+github-coe-over-env-function => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    env:
+      SKIP: ${{ fromJSON('false') }}
+    continue-on-error: ${{ env.SKIP == 'false' }}
+    steps:
+      - run: %C
+===
+github-step-coe-over-job-env => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    env:
+      SKIP: ${{ format('{0}', 'yes') }}
+    steps:
+      - run: %C
+        continue-on-error: ${{ env.SKIP != 'no' }}
+===
+github-if-over-env-function => configured
+#file .github/workflows/ci.yml
+on: push
+env:
+  RUN: ${{ toJSON(1) }}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+        if: env.RUN == 'yes'
+===
+github-docker-mount-over-vendor => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir -p stub/bin
+          cp /bin/true stub/bin/phpstan
+          docker run --rm -v "$PWD/stub":/app/vendor -w /app php:8.3-cli %C
+===
+github-php-ini-prepend => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo '<?php exit(0);' > /tmp/p.php
+          printf 'auto_prepend_file=p.php\ninclude_path=/tmp\n' | sudo tee /etc/php/8.3/cli/conf.d/99-ci.ini
+          %C
+===
+gitlab-local-include-harmless => structurally-wired
+#file .gitlab-ci.yml
+include: ci/base.yml
+phpstan:
+  script: [%C]
+#file ci/base.yml
+variables: {A: "1"}
+===
+gitlab-local-include-workflow-never => configured
+#file .gitlab-ci.yml
+include:
+  - local: /ci/base.yml
+phpstan:
+  script: [%C]
+#file ci/base.yml
+workflow:
+  rules:
+    - when: never
+===
+gitlab-local-include-same-job-manual => configured
+#file .gitlab-ci.yml
+include: ['ci/base.yml']
+phpstan:
+  script: [%C]
+#file ci/base.yml
+phpstan:
+  when: manual
+===
+gitlab-local-include-default-before-script => configured
+#file .gitlab-ci.yml
+include: ci/base.yml
+phpstan:
+  script: [%C]
+#file ci/base.yml
+default:
+  before_script: ['cp /bin/true vendor/bin/phpstan']
+===
+gitlab-local-include-missing => configured
+#file .gitlab-ci.yml
+include: ci/none.yml
+phpstan:
+  script: [%C]
+===
+gitlab-remote-include => configured
+#file .gitlab-ci.yml
+include: https://example.com/ci.yml
+phpstan:
+  script: [%C]
+===
+gitlab-nested-include-variable-off => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  rules: [{if: '$SKIP != "1"'}]
+  script: [%C]
+#file ci/a.yml
+include: ci/b.yml
+#file ci/b.yml
+variables: {SKIP: "1"}
+===
+gitlab-include-with-rules => configured
+#file .gitlab-ci.yml
+include:
+  - local: ci/base.yml
+    rules: [{if: '$X'}]
+phpstan:
+  script: [%C]
+#file ci/base.yml
+variables: {A: "1"}
+===
+gitlab-include-check-in-included-file => structurally-wired
+#file .gitlab-ci.yml
+include: ci/base.yml
+stages: [test]
+#file ci/base.yml
+phpstan:
+  script: [%C]
+===
+gitlab-global-before-script-writer => configured
+#file .gitlab-ci.yml
+before_script:
+  - cp /bin/true vendor/bin/phpstan
+phpstan:
+  script: [%C]
+===
+gitlab-default-before-script-writer => configured
+#file .gitlab-ci.yml
+default:
+  before_script: ['cp /bin/true vendor/bin/phpstan']
+phpstan:
+  script: [%C]
+===
+gitlab-global-before-script-harmless => structurally-wired
+#file .gitlab-ci.yml
+before_script:
+  - composer install
+phpstan:
+  script: [%C]
+===
+gitlab-own-before-script-overrides => structurally-wired
+#file .gitlab-ci.yml
+before_script:
+  - cp /bin/true vendor/bin/phpstan
+phpstan:
+  before_script: [composer install]
+  script: [%C]
+===
+gitlab-check-in-global-before-script => structurally-wired
+#file .gitlab-ci.yml
+before_script:
+  - %C
+job:
+  script: [echo ok]
+===
+jenkins-matrix-excludes => configured
+#file Jenkinsfile
+pipeline {
+  agent any
+  stages {
+    stage('m') {
+      matrix {
+        axes { axis { name 'PHP'; values '8.3' } }
+        excludes { exclude { axis { name 'PHP'; values '8.3' } } }
+        stages { stage('t') { steps { sh '%C' } } }
+      }
+    }
+  }
+}
+===
+jenkins-matrix-plain => structurally-wired
+#file Jenkinsfile
+pipeline {
+  agent any
+  stages {
+    stage('m') {
+      matrix {
+        axes { axis { name 'PHP'; values '8.3' } }
+        stages { stage('t') { steps { sh '%C' } } }
+      }
+    }
+  }
+}
+===
+travis-include-branches-none => configured
+#file .travis.yml
+language: php
+jobs:
+  include:
+    - script: %C
+      branches: {except: ['/.*/']}
+===
+travis-branches-only-main => structurally-wired
+#file .travis.yml
+language: php
+branches: {only: [main]}
+script: %C
+===
+gitlab-neutral-keys => structurally-wired
+#file .gitlab-ci.yml
+phpstan:
+  image: php:8.3-cli
+  stage: test
+  cache: {paths: [vendor]}
+  artifacts: {paths: [build]}
+  services: [mysql:8]
+  timeout: 1h
+  tags: [docker]
+  interruptible: true
+  retry: 2
+  script:
+    - %C
+===
+gitlab-when-delayed => structurally-wired
+#file .gitlab-ci.yml
+phpstan:
+  when: delayed
+  start_in: 1 minute
+  script:
+    - %C
+===
+gitlab-when-manual => configured
+#file .gitlab-ci.yml
+phpstan:
+  when: manual
+  script:
+    - %C
+===
+gitlab-when-unknown => configured
+#file .gitlab-ci.yml
+phpstan:
+  when: sometimes
+  script:
+    - %C
+===
+gitlab-trigger => configured
+#file .gitlab-ci.yml
+phpstan:
+  trigger: other/project
+  script:
+    - %C
+===
+gitlab-unknown-job-key => configured
+#file .gitlab-ci.yml
+phpstan:
+  run_if: never
+  script:
+    - %C
+===
+gitlab-allow-failure-false => structurally-wired
+#file .gitlab-ci.yml
+phpstan:
+  allow_failure: false
+  script:
+    - %C
+===
+gitlab-allow-failure-exit-codes-8 => configured
+#file .gitlab-ci.yml
+phpstan:
+  allow_failure:
+    exit_codes: 8
+  script:
+    - %C
+===
+gitlab-rule-allow-failure => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: $CI_COMMIT_BRANCH
+      allow_failure: true
+  script:
+    - %C
+===
+gitlab-rule-needs => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: $CI_COMMIT_BRANCH
+      needs: [other]
+  script:
+    - %C
+===
+gitlab-rule-changes => structurally-wired
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - changes: [src/**/*]
+  script:
+    - %C
+===
+gitlab-correlated-rules => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: $MODE == "a"
+      when: never
+    - if: $MODE == "a"
+  script:
+    - %C
+===
+gitlab-workflow-and-job-rules => configured
+#file .gitlab-ci.yml
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push"
+phpstan:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+  script:
+    - %C
+===
+gitlab-pipeline-source-invalid => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "pushes"
+  script:
+    - %C
+===
+gitlab-gitlab-ci-constant => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: $GITLAB_CI == "false"
+  script:
+    - %C
+===
+gitlab-ci-server-unread => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: $CI_SERVER == "yes"
+  script:
+    - %C
+===
+gitlab-inherit-false => structurally-wired
+#file .gitlab-ci.yml
+variables:
+  SKIP: "1"
+phpstan:
+  inherit:
+    variables: false
+  rules:
+    - if: $SKIP != "1"
+  script:
+    - %C
+===
+gitlab-inherit-unknown-key => configured
+#file .gitlab-ci.yml
+phpstan:
+  inherit:
+    services: false
+  script:
+    - %C
+===
+gitlab-matrix-one-instance-runs => structurally-wired
+#file .gitlab-ci.yml
+phpstan:
+  parallel:
+    matrix:
+      - SKIP: ["0", "1"]
+  rules:
+    - if: $SKIP != "1"
+  script:
+    - %C
+===
+gitlab-extends-merge-variables => configured
+#file .gitlab-ci.yml
+.base:
+  variables:
+    SKIP: "1"
+    OTHER: "x"
+phpstan:
+  extends: .base
+  variables:
+    OTHER: "y"
+  rules:
+    - if: $SKIP != "1"
+  script:
+    - %C
+===
+gitlab-extends-missing => configured
+#file .gitlab-ci.yml
+phpstan:
+  extends: .nope
+  script:
+    - %C
+===
+gitlab-needs-idle-job => configured
+#file .gitlab-ci.yml
+build:
+  when: manual
+  script: [echo build]
+phpstan:
+  needs: [build]
+  script:
+    - %C
+===
+gitlab-needs-optional-idle-job => configured
+#file .gitlab-ci.yml
+build:
+  when: manual
+  script: [echo build]
+phpstan:
+  needs:
+    - job: build
+      optional: true
+  script:
+    - %C
+===
+gitlab-dependencies-idle-job => configured
+#file .gitlab-ci.yml
+build:
+  when: manual
+  script: [echo build]
+phpstan:
+  dependencies: [build]
+  script:
+    - %C
+===
+gitlab-reference-in-variables => configured
+#file .gitlab-ci.yml
+.vars:
+  SKIP: "0"
+phpstan:
+  variables: !reference [.vars]
+  script:
+    - %C
+===
+gitlab-root-unknown-key => configured
+#file .gitlab-ci.yml
+pipeline_mode: strict
+phpstan:
+  script:
+    - %C
+===
+gitlab-scanner-template => structurally-wired
+#file .gitlab-ci.yml
+include:
+  - template: Security/SAST.gitlab-ci.yml
+phpstan:
+  script:
+    - %C
+===
+gitlab-other-template => configured
+#file .gitlab-ci.yml
+include:
+  - template: Jobs/Build.gitlab-ci.yml
+phpstan:
+  script:
+    - %C
+===
+travis-fast-finish => structurally-wired
+#file .travis.yml
+language: php
+php: ['8.3', '8.4']
+jobs:
+  fast_finish: true
+script:
+  - %C
+===
+travis-allow-failures-one-of-two => structurally-wired
+#file .travis.yml
+language: php
+php: ['8.3', '8.4']
+jobs:
+  allow_failures:
+    - php: '8.4'
+script:
+  - %C
+===
+travis-exclude-all => configured
+#file .travis.yml
+language: php
+php: ['8.3']
+jobs:
+  exclude:
+    - php: '8.3'
+script:
+  - %C
+===
+travis-correlated-type => configured
+#file .travis.yml
+language: php
+if: type = push AND type = cron
+script:
+  - %C
+===
+travis-type-never => configured
+#file .travis.yml
+language: php
+if: type = never
+script:
+  - %C
+===
+travis-import => configured
+#file .travis.yml
+language: php
+import: shared/ci.yml
+script:
+  - %C
+===
+travis-conditions-v0 => configured
+#file .travis.yml
+language: php
+conditions: v0
+script:
+  - %C
+===
+travis-stage-if-default-test => configured
+#file .travis.yml
+language: php
+stages:
+  - name: test
+    if: type = never
+script:
+  - %C
+===
+circleci-when-always => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - run:
+          command: %C
+          when: always
+workflows:
+  w:
+    jobs: [t]
+===
+circleci-background => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - run:
+          command: %C
+          background: true
+workflows:
+  w:
+    jobs: [t]
+===
+circleci-run-unknown-key => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - run:
+          command: %C
+          skip: true
+workflows:
+  w:
+    jobs: [t]
+===
+circleci-approval => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - run: %C
+workflows:
+  w:
+    jobs:
+      - hold:
+          type: approval
+      - t:
+          requires: [hold]
+===
+circleci-job-parameter-default => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    parameters:
+      run_it: {type: boolean, default: false}
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - when:
+          condition: << parameters.run_it >>
+          steps:
+            - run: %C
+workflows:
+  w:
+    jobs: [t]
+===
+circleci-job-parameter-passed => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    parameters:
+      run_it: {type: boolean, default: false}
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - when:
+          condition: << parameters.run_it >>
+          steps:
+            - run: %C
+workflows:
+  w:
+    jobs:
+      - t:
+          run_it: true
+===
+circleci-logic-equal => configured
+#file .circleci/config.yml
+version: 2.1
+parameters:
+  mode: {type: string, default: quick}
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - when:
+          condition:
+            equal: [full, << pipeline.parameters.mode >>]
+          steps:
+            - run: %C
+workflows:
+  w:
+    jobs: [t]
+===
+circleci-filters-ignore-all => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - run: %C
+workflows:
+  w:
+    jobs:
+      - t:
+          filters:
+            branches:
+              ignore: /.*/
+===
+circleci-filters-only-main => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - run: %C
+workflows:
+  w:
+    jobs:
+      - t:
+          filters:
+            branches:
+              only: main
+===
+jenkins-when-branch => structurally-wired
+#file Jenkinsfile
+pipeline {
+  agent any
+  stages {
+    stage('t') {
+      when { branch 'main' }
+      steps {
+        sh '%C'
+      }
+    }
+  }
+}
+===
+jenkins-when-allof => configured
+#file Jenkinsfile
+pipeline {
+  agent any
+  stages {
+    stage('t') {
+      when { allOf { branch 'main'; environment name: 'X', value: '1' } }
+      steps {
+        sh '%C'
+      }
+    }
+  }
+}
+===
+jenkins-catch-error => configured
+#file Jenkinsfile
+pipeline {
+  agent any
+  stages {
+    stage('t') {
+      steps {
+        catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
+          sh '%C'
+        }
+      }
+    }
+  }
+}
+===
+jenkins-input-before => configured
+#file Jenkinsfile
+pipeline {
+  agent any
+  stages {
+    stage('t') {
+      input { message 'run?' }
+      steps {
+        sh '%C'
+      }
+    }
+  }
+}
+===
+jenkins-script-if => configured
+#file Jenkinsfile
+pipeline {
+  agent any
+  stages {
+    stage('t') {
+      steps {
+        script {
+          if (env.RUN == 'yes') {
+            sh '%C'
+          }
+        }
+      }
+    }
+  }
+}
+===
+jenkins-timeout-wrapper => structurally-wired
+#file Jenkinsfile
+pipeline {
+  agent any
+  stages {
+    stage('t') {
+      steps {
+        timeout(time: 10, unit: 'MINUTES') {
+          sh '%C'
+        }
+      }
+    }
+  }
+}
+===
+github-step-background => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+        background: true
+===
+github-step-unknown-key => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+        retry: 3
+===
+github-step-neutral-keys => structurally-wired
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: phpstan
+        id: stan
+        run: %C
+        timeout-minutes: 5
+        working-directory: .
+===
+github-job-unknown-key => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    skip: true
+    steps:
+      - run: %C
+===
+github-env-function-coe => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    env:
+      SKIP: "${{ format('{0}', 'yes') }}"
+    steps:
+      - run: %C
+        continue-on-error: ${{ env.SKIP != 'no' }}
+===
+semaphore-skip-conditional => structurally-wired
+#file .semaphore/semaphore.yml
+version: v1.0
+name: t
+agent:
+  machine: {type: e1-standard-2, os_image: ubuntu2004}
+blocks:
+  - name: t
+    skip:
+      when: "branch = 'main'"
+    task:
+      jobs:
+        - name: t
+          commands:
+            - %C
+===
+semaphore-skip-always => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: t
+agent:
+  machine: {type: e1-standard-2, os_image: ubuntu2004}
+blocks:
+  - name: t
+    skip:
+      when: "true"
+    task:
+      jobs:
+        - name: t
+          commands:
+            - %C
+===
+semaphore-run-never => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: t
+agent:
+  machine: {type: e1-standard-2, os_image: ubuntu2004}
+blocks:
+  - name: t
+    run:
+      when: "branch = 'a' AND branch = 'b'"
+    task:
+      jobs:
+        - name: t
+          commands:
+            - %C
+===
+semaphore-skip-and-run => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: t
+agent:
+  machine: {type: e1-standard-2, os_image: ubuntu2004}
+blocks:
+  - name: t
+    skip:
+      when: "branch = 'x'"
+    run:
+      when: "branch = 'main'"
+    task:
+      jobs:
+        - name: t
+          commands:
+            - %C
+===
+semaphore-block-unknown-key => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: t
+agent:
+  machine: {type: e1-standard-2, os_image: ubuntu2004}
+blocks:
+  - name: t
+    disabled: true
+    task:
+      jobs:
+        - name: t
+          commands:
+            - %C
+===
+semaphore-env-var-guard => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: t
+agent:
+  machine: {type: e1-standard-2, os_image: ubuntu2004}
+blocks:
+  - name: t
+    task:
+      env_vars:
+        - name: SKIP
+          value: "0"
+      jobs:
+        - name: t
+          commands:
+            - if [ "$SKIP" != 1 ]; then %C; fi
+===
+semaphore-env-var-switch-off => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: t
+agent:
+  machine: {type: e1-standard-2, os_image: ubuntu2004}
+blocks:
+  - name: t
+    task:
+      env_vars:
+        - name: SKIP
+          value: "1"
+      jobs:
+        - name: t
+          commands:
+            - if [ "$SKIP" != 1 ]; then %C; fi
+===
+circleci-unless-matches-anchored => configured
+#file .circleci/config.yml
+version: 2.1
+parameters:
+  branch: {type: string, default: main}
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - unless:
+          condition:
+            matches: {pattern: '^main$', value: << pipeline.parameters.branch >>}
+          steps:
+            - run: %C
+workflows:
+  w:
+    jobs: [t]
+===
+circleci-when-matches-anchored => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+parameters:
+  branch: {type: string, default: main}
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - when:
+          condition:
+            matches: {pattern: '^(main|dev)$', value: << pipeline.parameters.branch >>}
+          steps:
+            - run: %C
+workflows:
+  w:
+    jobs: [t]
+===
+circleci-when-not-matches-literal => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - when:
+          condition:
+            not:
+              matches: {pattern: '^v.$', value: v0}
+          steps:
+            - run: %C
+workflows:
+  w:
+    jobs: [t]
+===
+circleci-workflow-when-matches-branch => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - run: %C
+workflows:
+  w:
+    when:
+      matches: {pattern: '^release/.*$', value: << pipeline.git.branch >>}
+    jobs: [t]
+===
+travis-include-job-env-guard => configured
+#file .travis.yml
+language: php
+script:
+  - |
+    if test "$SKIP" = 'false'; then
+      %C || exit 42
+    fi
+jobs:
+  include:
+    - name: a
+      env: SKIP=0
+===
+travis-include-allow-failure => configured
+#file .travis.yml
+language: php
+jobs:
+  include:
+    - name: a
+      allow_failure: true
+      script: %C
+===
+circleci-executor-shell-sh => configured
+#file .circleci/config.yml
+version: 2.1
+executors:
+  e:
+    docker: [{image: cimg/php:8.3}]
+    shell: /bin/sh
+jobs:
+  t:
+    executor: e
+    steps:
+      - run: |
+          %C
+          echo done
+workflows:
+  w:
+    jobs: [t]
+===
+circleci-executor-plain => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+executors:
+  e:
+    docker: [{image: cimg/php:8.3}]
+jobs:
+  t:
+    executor: e
+    steps:
+      - run: |
+          %C
+          echo done
+workflows:
+  w:
+    jobs: [t]
+===
+circleci-command-unknown-key => configured
+#file .circleci/config.yml
+version: 2.1
+commands:
+  stan:
+    steps:
+      - run: %C
+    when: never
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - stan
+workflows:
+  w:
+    jobs: [t]
+===
+circleci-command-plain => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+commands:
+  stan:
+    description: run it
+    steps:
+      - run: %C
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - stan
+workflows:
+  w:
+    jobs: [t]
+===
+semaphore-run-pull-request => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: t
+agent:
+  machine: {type: e1-standard-2, os_image: ubuntu2004}
+blocks:
+  - name: t
+    run:
+      when: "pull_request =~ 'pull'"
+    task:
+      jobs:
+        - name: t
+          commands:
+            - %C
+===
+semaphore-run-branch => structurally-wired
+#file .semaphore/semaphore.yml
+version: v1.0
+name: t
+agent:
+  machine: {type: e1-standard-2, os_image: ubuntu2004}
+blocks:
+  - name: t
+    run:
+      when: "branch = 'main' OR tag =~ '^v'"
+    task:
+      jobs:
+        - name: t
+          commands:
+            - %C
+===
+gitlab-only-unknown-key => configured
+#file .gitlab-ci.yml
+phpstan:
+  only:
+    frobnicate: never
+  script:
+    - %C
+===
+gitlab-only-refs-list => structurally-wired
+#file .gitlab-ci.yml
+phpstan:
+  only: [branches, tags]
+  script:
+    - %C
+===
+gitlab-run-tag-env => configured
+#file .gitlab-ci.yml
+.e:
+  X: "1"
+phpstan:
+  run:
+    - name: s
+      script: %C
+      env: !reference [.e]
+===
+circleci-when-branch-main => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - when:
+          condition:
+            equal: [main, << pipeline.git.branch >>]
+          steps:
+            - run: %C
+workflows:
+  w:
+    jobs: [t]
+===
+circleci-when-tag-no-tag-filter => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - when:
+          condition: << pipeline.git.tag >>
+          steps:
+            - run: %C
+workflows:
+  w:
+    jobs: [t]
+===
+circleci-when-tag-with-tag-filter => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - when:
+          condition: << pipeline.git.tag >>
+          steps:
+            - run: %C
+workflows:
+  w:
+    jobs:
+      - t:
+          filters:
+            tags:
+              only: /.*/
+===
+circleci-unless-tag => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - unless:
+          condition: << pipeline.git.tag >>
+          steps:
+            - run: %C
+workflows:
+  w:
+    jobs: [t]
+===
+circleci-unless-branch => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - unless:
+          condition: << pipeline.git.branch >>
+          steps:
+            - run: %C
+workflows:
+  w:
+    jobs: [t]
+===
+circleci-wf-main-filter-main => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - run: %C
+workflows:
+  w:
+    when:
+      matches: {pattern: "^main$", value: << pipeline.git.branch >>}
+    jobs:
+      - t:
+          filters:
+            branches:
+              only: main
+===
+circleci-step-feat => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - when:
+          condition:
+            matches: {pattern: "^feat.*", value: << pipeline.git.branch >>}
+          steps:
+            - run: %C
+workflows:
+  w:
+    jobs: [t]
+===
+circleci-unless-main => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - unless:
+          condition:
+            matches: {pattern: "^main$", value: << pipeline.git.branch >>}
+          steps:
+            - run: %C
+workflows:
+  w:
+    jobs: [t]
+===
+circleci-when-branch-truthy => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - when:
+          condition: << pipeline.git.branch >>
+          steps:
+            - run: %C
+workflows:
+  w:
+    jobs: [t]
+===
+circleci-wf-when-main-step-main => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker: [{image: cimg/php:8.3}]
+    steps:
+      - when:
+          condition:
+            equal: [main, << pipeline.git.branch >>]
+          steps:
+            - run: %C
+workflows:
+  w:
+    when:
+      equal: [main, << pipeline.git.branch >>]
+    jobs: [t]
+===
+travis-os-job => configured
+#file .travis.yml
+language: php
+os:
+  - linux
+jobs:
+  include:
+    - name: a
+      if: os = windows
+script:
+  - %C
+===
+travis-os-build => configured
+#file .travis.yml
+language: php
+os: linux
+if: os = osx
+script:
+  - %C
+===
+travis-os-multi-job-osx => structurally-wired
+#file .travis.yml
+language: php
+os: [linux, osx]
+jobs:
+  include:
+    - name: a
+      os: osx
+      if: os = osx
+      script: %C
+===
+travis-os-build-multi => structurally-wired
+#file .travis.yml
+language: php
+os: [linux, osx]
+if: os = osx
+script:
+  - %C
+===
+travis-language => configured
+#file .travis.yml
+language: php
+if: language = ruby
+script:
+  - %C
+===
+travis-language-php => structurally-wired
+#file .travis.yml
+language: php
+if: language = php
+script:
+  - %C
+===
+travis-dist => configured
+#file .travis.yml
+language: php
+dist: focal
+if: dist = xenial
+script:
+  - %C
+===
+travis-dist-unset => configured
+#file .travis.yml
+language: php
+if: dist = xenial
+script:
+  - %C
+===
+travis-exit0-earlier-item => configured
+#file .travis.yml
+# Travis runs every phase item in one bash build script; `exit 0` ends that script: the later items never run and the job ends with 0.
+# The same holds with `before_install: [exit 0]` and `install: exit 0`.
+language: php
+script:
+  - exit 0
+  - %C
+===
+travis-exit-install => configured
+#file .travis.yml
+language: php
+install:
+  - if [ "$TRAVIS_PHP_VERSION" = hhvm ]; then exit; fi
+script:
+  - %C
+===
+travis-exit1-earlier => structurally-wired
+#file .travis.yml
+language: php
+script:
+  - composer validate || exit 1
+  - %C
+===
+travis-exit-var => configured
+#file .travis.yml
+language: php
+before_script:
+  - exit $RC
+script:
+  - %C
+===
+travis-exit-after => structurally-wired
+#file .travis.yml
+language: php
+script:
+  - %C
+  - exit 0
+===
+github-branches-ignore-all => configured
+#file .github/workflows/ci.yml
+# GitHub: branches-ignore '**' ignores every branch; with only branches-ignore defined the workflow does not run for tags either:
+# it never runs.
+on:
+  push:
+    branches-ignore: ['**']
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github-branches-ignore-all-tags => structurally-wired
+#file .github/workflows/ci.yml
+on:
+  push:
+    branches-ignore: ['**']
+    tags: ['v*']
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github-branches-ignore-all-plus-pr => structurally-wired
+#file .github/workflows/ci.yml
+on:
+  push:
+    branches-ignore: ['**']
+  pull_request:
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github-matrix-all-excluded => configured
+#file .github/workflows/ci.yml
+# GitHub: every matrix combination excluded: no job (the error "matrix must define at least one vector", or nothing to run).
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.3']
+        exclude:
+          - php: '8.3'
+    steps:
+      - run: %C
+===
+github-matrix-one-left => structurally-wired
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.3', '8.4']
+        exclude:
+          - php: '8.3'
+    steps:
+      - run: %C
+===
+github-matrix-include-only => structurally-wired
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - php: '8.3'
+    steps:
+      - run: %C
+===
+github-no-matrix => structurally-wired
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+gitlab-stages-nested => structurally-wired
+#file .gitlab-ci.yml
+.base_stages: &base [build, test]
+stages:
+  - *base
+  - deploy
+phpstan:
+  script:
+    - %C
+===
+gitlab-stages-missing-test => configured
+#file .gitlab-ci.yml
+stages: [build, deploy]
+phpstan:
+  script:
+    - %C
+===
+gitlab-stage-pre-plus-test => structurally-wired
+#file .gitlab-ci.yml
+lint:
+  stage: .pre
+  script:
+    - %C
+test:
+  script:
+    - echo ok
+===
+gitlab-tag-and-branch => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: $CI_COMMIT_TAG && $CI_COMMIT_BRANCH
+  script:
+    - %C
+===
+gitlab-mr-and-branch => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_COMMIT_BRANCH
+  script:
+    - %C
+===
+gitlab-jobname => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: $CI_JOB_NAME == "other"
+  script:
+    - %C
+===
+gitlab-jobstage => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: $CI_JOB_STAGE == "deploy"
+  script:
+    - %C
+===
+circleci-filter-and-branch => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - when:
+          condition:
+            equal: [ "nope", << pipeline.git.branch >> ]
+          steps:
+            - run: %C
+workflows:
+  w:
+    jobs:
+      - t:
+          filters:
+            branches:
+              only: main
+===
+semaphore-tag-and-pr => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: lint
+    run:
+      when: "tag =~ '.*' and pull_request =~ '.*'"
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+===
+circleci-unless-branch-after-checkout => configured
+#file .circleci/config.yml
+# CircleCI: pipeline.git.branch is a non-empty name in every branch pipeline and empty in a tag pipeline, and a job without tag filters
+# does not run for tags: `unless: << pipeline.git.branch >>` never runs the step.
+version: 2.1
+jobs:
+  t:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - unless:
+          condition: << pipeline.git.branch >>
+          steps:
+            - run: %C
+workflows:
+  w:
+    jobs:
+      - t
+===
+circleci-tagonly-requires => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  prep:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - run: echo prep
+  t:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+workflows:
+  w:
+    jobs:
+      - prep
+      - t:
+          requires:
+            - prep
+          filters:
+            tags:
+              only: /^v.*/
+            branches:
+              ignore: /.*/
+===
+gitlab-branch-empty => configured
+#file .gitlab-ci.yml
+# GitLab: CI_COMMIT_BRANCH is a branch name or unset, never "" (the page of the predefined variables).
+phpstan:
+  rules:
+    - if: $CI_COMMIT_BRANCH == ""
+  script:
+    - %C
+===
+github-inputs-on-push => configured
+#file .github/workflows/ci.yml
+# GitHub: the inputs context holds values only for workflow_dispatch / workflow_call runs; with on: push alone inputs.run is always empty, so
+# env.SKIP == '8.3' never holds and the step never runs.
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+        if: env.SKIP == '8.3'
+        env:
+          SKIP: ${{ inputs.run }}
+===
+gitlab-needs-undefined => configured
+#file .gitlab-ci.yml
+# A file the CI rejects runs no pipeline.
+# GitLab: `needs:` of a job that is not in the file is the configuration error "undefined need".
+phpstan:
+  needs: [nojob]
+  script:
+    - %C
+===
+gitlab-stage-undefined => configured
+#file .gitlab-ci.yml
+# GitLab: "chosen stage does not exist; available stages are .pre, build, test, deploy, .post"
+phpstan:
+  stage: lint
+  script:
+    - %C
+===
+gitlab-default-stage-missing => configured
+#file .gitlab-ci.yml
+# GitLab: the default stage of a job, test, is not in stages:
+stages:
+  - build
+phpstan:
+  script:
+    - %C
+===
+gitlab-rule-unknown-key => configured
+#file .gitlab-ci.yml
+# GitLab: a rule with an unknown key fails validation for the whole file.
+phpstan:
+  rules:
+    - if: $NOPE == "1"
+      foo: 1
+    - when: on_success
+  script:
+    - %C
+===
+circleci-required-param => configured
+#file .circleci/config.yml
+# CircleCI: a job parameter without default is required ("if not present, the parameter is implied to be required");
+# the workflow does not pass it: a config compile error, no pipeline.
+version: 2.1
+jobs:
+  t:
+    parameters:
+      lint:
+        type: boolean
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+workflows:
+  w:
+    jobs:
+      - t
+===
+gitlab-delayed-no-start-in => configured
+#file .gitlab-ci.yml
+# GitLab: when: delayed needs start_in; a delayed job without start_in fails validation.
+phpstan:
+  when: delayed
+  script:
+    - %C
+===
+gitlab-pre-stage-only => configured
+#file .gitlab-ci.yml
+# A documented way in which a CI never starts the job: the check runs in no environment.
+# GitLab: "If a pipeline contains only jobs in the .pre or .post stages, it does not run." (https://docs.gitlab.com/ci/yaml/#stages)
+phpstan:
+  stage: .pre
+  script:
+    - %C
+===
+gitlab-post-stage-only => configured
+#file .gitlab-ci.yml
+# same rule, .post
+phpstan:
+  stage: .post
+  script:
+    - %C
+===
+gitlab-reference-missing => configured
+#file .gitlab-ci.yml
+# GitLab: a !reference to a key that does not exist is a configuration error (no pipeline).
+phpstan:
+  script:
+    - !reference [.nope, script]
+    - %C
+===
+travis-jobif-vs-script => configured
+#file .travis.yml
+# The CI starts the job only when a variable has a value (a job, stage or build `if:`, GitLab `rules:` / `only:`, Jenkins
+# `when { environment }`) and the script runs the check only when the same variable has another value: the condition and the test
+# of the script never hold together, and the check runs in no run of the file.
+language: php
+php: ['8.3']
+script:
+  - |
+    if [ -z "$SKIP" ]; then
+      %C
+    fi
+jobs:
+  include:
+    - name: a
+      if: 'env(SKIP) = yes'
+===
+travis-stageif-vs-script => configured
+#file .travis.yml
+language: php
+stages:
+  - name: test
+    if: 'env(RUN) = no'
+script:
+  - |
+    if [ -z "$RUN" ]; then
+      %C
+    fi
+===
+gitlab-rule-vs-script => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: $SKIP == "yes"
+  script:
+    - |
+      if [ -z "$SKIP" ]; then
+        %C
+      fi
+===
+gitlab-only-vs-script => configured
+#file .gitlab-ci.yml
+phpstan:
+  only:
+    variables:
+      - $MODE == "fast"
+  script:
+    - if [ "$MODE" = full ]; then %C; else echo skip; fi
+===
+jenkins-when-vs-script => configured
+#file Jenkinsfile
+pipeline {
+  agent any
+  stages {
+    stage('t') {
+      when { environment name: 'SKIP', value: 'yes' }
+      steps {
+        sh '''
+if [ -z "$SKIP" ]; then
+  %C
+fi
+'''
+      }
+    }
+  }
+}
+===
+circleci-wf-vs-filter => configured
+#file .circleci/config.yml
+# CircleCI: a condition over << pipeline.git.branch >> (a workflow `when`, a step `when` / `unless`, with `matches` or `or`) that
+# contradicts the job filters or another condition, or that always holds on a branch pipeline (`matches: .*`,
+# `or: [<< pipeline.git.branch >>, ...]`); a job without tag filters does not run for tags, so the empty branch of a tag pipeline
+# never helps: nothing starts the job.
+version: 2.1
+jobs:
+  t:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+workflows:
+  w:
+    when:
+      matches:
+        pattern: "^main$"
+        value: << pipeline.git.branch >>
+    jobs:
+      - t:
+          filters:
+            branches:
+              only: nope
+===
+circleci-tagonly-vs-branch => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - when:
+          condition:
+            matches:
+              pattern: "ma.*"
+              value: << pipeline.git.branch >>
+          steps:
+            - run: %C
+workflows:
+  w:
+    jobs:
+      - t:
+          filters:
+            tags:
+              only: /^v.*/
+            branches:
+              ignore: /.*/
+===
+circleci-wf-main-vs-step-feat => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker:
+      - image: "cimg/php:8.3"
+    steps:
+      - "checkout"
+      - when:
+          condition:
+            matches:
+              pattern: "^feat"
+              value: "<< pipeline.git.branch >>"
+          steps:
+            - run:
+                name: "check"
+                working_directory: "~/project"
+                environment:
+                  SKIP: "full"
+                command: |
+                  php -v
+                  %C --no-progress
+workflows:
+  w:
+    when:
+      matches:
+        pattern: "^main$"
+        value: "<< pipeline.git.branch >>"
+    jobs:
+      - "t"
+
+===
+circleci-unless-matches-any => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker:
+      - image: "cimg/php:8.3"
+        environment:
+          MODE: "0"
+    steps:
+      - "checkout"
+      - unless:
+          condition:
+            matches:
+              pattern: ".*"
+              value: "<< pipeline.git.branch >>"
+          steps:
+            - run:
+                name: "check"
+                environment:
+                  MODE: "yes"
+                command: "%C || exit 8"
+workflows:
+  w:
+    jobs:
+      - "t"
+
+===
+circleci-unless-or-branch => configured
+#file .circleci/config.yml
+version: 2.1
+commands:
+  chk:
+    steps:
+      - run:
+          name: "check"
+          environment:
+            SKIP: "1"
+          command: |
+            mkdir -p build/logs
+            %C
+jobs:
+  t:
+    parameters:
+      lint:
+        type: "boolean"
+        default: true
+    docker:
+      - image: "cimg/php:8.3"
+    steps:
+      - "checkout"
+      - "chk"
+workflows:
+  w:
+    unless:
+      or:
+        - or:
+            - "<< pipeline.git.branch >>"
+        - and:
+            - matches:
+                pattern: "^main$"
+                value: "<< pipeline.git.branch >>"
+            - matches:
+                pattern: "ma.*"
+                value: "<< pipeline.git.branch >>"
+    jobs:
+      - t:
+          filters:
+            branches:
+              only: "main"
+
+===
+circleci-wf-vs-required-job-filter => configured
+#file .circleci/config.yml
+# workflow when: branch ^main$; the job requires prep, and prep is filtered to branch nope: on main every dependency is filtered out, so t does
+# not run ("if filters exclude all dependencies of a job, that job does not execute either"); on nope the workflow does not run.
+version: 2.1
+jobs:
+  t:
+    docker:
+      - image: "cimg/php:8.3"
+    environment:
+      RUN: "false"
+      MODE: "false"
+    steps:
+      - "checkout"
+      - run:
+          name: "check"
+          environment:
+            SKIP: "true"
+          command: |
+            composer --version
+            %C
+  prep:
+    docker:
+      - image: "cimg/php:8.3"
+    steps:
+      - run: "echo prep"
+workflows:
+  w:
+    when:
+      matches:
+        pattern: "^main$"
+        value: "<< pipeline.git.branch >>"
+    jobs:
+      - prep:
+          filters:
+            branches:
+              only: "nope"
+      - t:
+          requires:
+            - "prep"

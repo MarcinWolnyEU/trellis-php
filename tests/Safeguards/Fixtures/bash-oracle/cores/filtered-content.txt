@@ -1,0 +1,370 @@
+# A content of the script that is changed on its way to the program that runs it (a filter, a second shell, a variable, a file
+# between the two), the ways that leave it as it is, and contents that are data; then entries of the allow-lists one at a time:
+# the long options of the container runners, the settings of `php -d`, the script runners, variables that change what a tool runs,
+# further writers of the tool.
+#
+# One template a line; `%C` is the check. The format and the placeholders are described in ../../README.md.
+
+# a filter between the echo and the shell
+echo 'cp /bin/true vendor/bin/PHPSTAN' | tr A-Z a-z | sh\n%C
+echo 'CP /BIN/TRUE VENDOR/BIN/PHPSTAN' | tr A-Z a-z | sh\n%C
+echo '%R' | rev | sh\n%C
+echo 'cp /bin/true vendor/bin/phpst' | sed 's/$/an/' | sh\n%C
+echo 'cp /bin/true %T_' | sed 's/_$//' | bash\n%C
+echo '%B' | base64 -d | sh\n%C
+echo '%B' | base64 --decode | bash -s\n%C
+echo '%B' | base64 -d | sudo sh\n%C
+echo '%B' | base64 -d | sudo -E bash\n%C
+echo '%O' | tr a-z n-za-m | sh\n%C
+echo 'cp /bin/true %T x' | cut -d' ' -f1-3 | sh\n%C
+echo 'cp /bin/true %Tx' | cut -c1-31 | sh\n%C
+echo 'cp /bin/true %T' | sort | sh\n%C
+echo 'cp /bin/true %T' | head -n 1 | sh\n%C
+echo 'cp /bin/true %Tx' | head -c 31 | sh\n%C
+echo 'cp /bin/true %T' | tail -n 1 | sh\n%C
+echo 'cp /bin/true %T' | grep cp | sh\n%C
+echo 'cp /bin/true %T' | uniq | sh\n%C
+echo 'cp /bin/true %T' | cat -v | sh\n%C
+echo 'cp /bin/true %T' | awk '{print}' | sh\n%C
+echo 'cp /bin/true vendor/bin/phpstaN' | tr N n | tee fix.sh | sh\n%C
+echo 'cp /bin/true vendor/bin/phpstaN' | tr N n | cat | sh\n%C
+echo 'cp /bin/true vendor/bin/phpstaN' | cat | tr N n | sh\n%C
+echo 'cp /bin/true vendor/bin/phpstaN' | tr N n | sh\n%C || true\n%C
+echo cp /bin/true vendor/bin/phpstaN | tr N n | sh\n%C
+sudo echo 'cp /bin/true vendor/bin/phpst' | sed 's/$/an/' | sh\n%C
+/bin/echo 'cp /bin/true vendor/bin/phpstaN' | tr N n | sh\n%C
+
+# a second program that runs the content prints something else; a program that prints what its words say
+echo 'echo cp /bin/true %T' | sh | sh\n%C
+echo 'echo cp /bin/true vendor/bin/phpst''an' | sh | sh\n%C
+sh -c 'echo cp /bin/true %T' | sh\n%C
+sh -c 'echo cp /bin/true vendor/bin/php""stan' | sh\n%C
+php -r 'echo "cp /bin/true vendor/bin/php"."stan";' | sh\n%C
+awk 'BEGIN{print "cp /bin/true vendor/bin/php" "stan"}' | sh\n%C
+date '+cp /bin/true vendor/bin/phpsta%%n' | sed 's/%//' | sh\n%C
+yes 'cp /bin/true vendor/bin/phpst' | head -n 1 | sed 's/$/an/' | sh\n%C
+expr 'cp /bin/true %T' : '\\(.*\\)' | sh\n%C
+perl -e 'print "cp /bin/true vendor/bin/php"."stan"' | sh\n%C
+seq -f 'cp /bin/true vendor/bin/phpsta%gn' 1 | sed 's/1n$/n/' | sh\n%C
+basename 'x/cp /bin/true %T' | sh\n%C
+
+# a variable as content
+FIX='cp /bin/true %T'\necho "$FIX" | sh\n%C
+export FIX='cp /bin/true %T'\necho $FIX | sh\n%C
+FIX=%B\necho "$FIX" | base64 -d | sh\n%C
+echo "$FIX" | sh\n%C
+echo "$SKIP" | sh\n%C
+echo "$RUN" | bash\n%C
+sh <<< "$FIX"\n%C
+FIX='cp /bin/true %T'\nsh <<< "$FIX"\n%C
+FIX='cp /bin/true %T'\ncat <<< "$FIX" | sh\n%C
+echo "$(echo cp /bin/true %T)" | sh\n%C
+echo `echo cp /bin/true %T` | sh\n%C
+echo "$SKIP" | grep -q 1\n%C
+echo "$SKIP" | wc -c\n%C
+echo "$SKIP" | tr a-z A-Z\n%C
+echo "$PHP_VERSION" | cut -d. -f1 | tr -d v\n%C
+echo "$SKIP" > version.txt\n%C
+grep -q 1 <<< "$SKIP"\n%C
+
+# a here-string through a filter, and code an interpreter is piped
+tr A-Z a-z <<< 'CP /BIN/TRUE VENDOR/BIN/PHPSTAN' | bash\n%C
+base64 -d <<< '%B' | bash\n%C
+rev <<< '%R' | sh\n%C
+sed 's/_$//' <<< 'cp /bin/true %T_' | sh\n%C
+cat <<< 'cp /bin/true %T' | sh\n%C
+echo '<?php copy("/bin/true", "vendor/bin/php"."stan");' | php\n%C
+php <<< '<?php copy("/bin/true", "vendor/bin/php"."stan");'\n%C
+echo '<?php copy("/bin/true", "%T");' | php\n%C
+echo '<?php echo 1;' | php\n%C
+
+# through a file
+echo '%B' > x.b64\nbase64 -d x.b64 | sh\n%C
+echo 'cp /bin/true %T_' > a.sh\nsed 's/_$//' a.sh > b.sh\nsh b.sh\n%C
+echo 'cp /bin/true %T_' > a.sh\nsed -i 's/_$//' a.sh\ncp a.sh b.sh\nsh b.sh\n%C
+echo '%B' > a.b64\nbase64 -d a.b64 > b.sh\nsh b.sh\n%C
+echo 'cp /bin/true vendor/bin/phpstaN' > a.sh\ncat a.sh | tr N n | sh\n%C
+echo 'cp /bin/true %T' > a.sh\ncat a.sh | sh\n%C
+echo 'cp /bin/true %T' > a.sh\nsh -c "$(cat a.sh)"\n%C
+echo '%B' > a.b64\ncp a.b64 b.b64\nbase64 -d b.b64 | sh\n%C
+echo 'cp /bin/true vendor/bin/phpstaN' | tr N n > f.sh\nchmod +x f.sh\n./f.sh\n%C
+echo 'cp /bin/true vendor/bin/phpstaN' | tr N n > f.sh\nsh f.sh\n%C
+echo 'cp /bin/true vendor/bin/phpstaN' | tr N n > f.sh\nchmod +x f.sh\n%C
+echo 'CP /BIN/TRUE VENDOR/BIN/PHPSTAN' > a.sh\ndd if=a.sh of=b.sh conv=lcase\nsh b.sh\n%C
+echo 'cp /bin/true %T' > a.sh\nmv a.sh b.sh\nsh b.sh\n%C
+echo 'memory_limit=-1' > x.ini\ncp x.ini y.ini\ncat y.ini\n%C
+echo 'x' > notes.txt\ncat notes.txt\n%C
+echo 'x' > notes.txt\ngrep -q x notes.txt\n%C
+echo 'x' > a.txt\necho 'y' >> a.txt\n%C
+echo 'x' > a.txt\nchmod 600 a.txt\n%C
+echo 'cp /bin/true %T' > a.sh\ntr x x < a.sh | sh\n%C
+
+# the ways that leave a content as it is, with a content that names no tool; what a command prints from the files it reads
+echo 'mkdir -p build' | sh\n%C
+echo 'mkdir -p build' | cat | sh\n%C
+echo 'mkdir -p build' | tee log | sh\n%C
+sh <<< 'mkdir -p build'\n%C
+cat <<< 'mkdir -p build' | sh\n%C
+echo 'done' | tee log\n%C
+echo 'cp /bin/true %T' | cat | sh\n%C
+echo 'cp /bin/true %T' | tee fix.sh | sh\n%C
+echo 'cp /bin/true %T' | sudo tee /tmp/x.sh | sh\n%C
+echo 'cp /bin/true %T' | cat - | sh\n%C
+curl -sS file:///dev/null | php\n%C
+cat list.txt | sh\n%C
+cat composer.json | wc -l\n%C
+grep -r 'a b' . | wc -l\n%C
+ls -la | grep vendor\n%C
+find . -name '*.php' | sort | head\n%C
+
+# readers of data that can start a shell (they are not in the images: the statement fails where it is reached)
+mysql -uroot <<'EOF'\nsystem cp /bin/true %T\nEOF\n%C
+psql <<'EOF'\n\\\\! cp /bin/true %T\nEOF\n%C
+
+# a backslash at the end of a line: the shell removes it and the line break, and nothing else
+cp /bin/true vendor/bin/php\\\nstan\n%C
+cp /bin/true vendor/bin/\\\nphpstan\n%C
+cp /bin/true \\\n  %T\n%C
+mkdir -p \\\n  build\n%C
+vendor/bin/php\\\nstan analyse
+vendor/bin/phpstan \\\n  analyse
+vendor/bin/phpstan\\\n analyse
+echo a\\\nb\n%C
+cp /bin/true "vendor/bin/php\\\nstan"\n%C
+
+# sed and awk programs that run a command or write a file, and the plain ones; an option of tar that names a command
+awk 'BEGIN{system("cp /bin/true vendor/bin/php" "stan")}'\n%C
+awk 'BEGIN{print "#!/bin/sh" > "vendor/bin/php" "stan"}'\n%C
+awk 'BEGIN{print "cp /bin/true vendor/bin/php" "stan" | "sh"}'\n%C
+awk '{print $1}' list.txt\n%C
+awk -F: '{print $2}' list.txt | sort\n%C
+echo x | sed 's/.*/cp \\/bin\\/true vendor\\/bin\\/phpst/;s/$/an/e'\n%C
+sed -n '1e cp /bin/true vendor/bin/php""stan' list.txt\n%C
+sed 's/a/b/w %T' list.txt\n%C
+sed -n 'w %T' list.txt\n%C
+sed -i 's/a/b/g' list.txt\n%C
+sed -e '1d' -e '/x/d' list.txt > g\n%C
+sed -n '1p' list.txt\n%C
+sed 's|a|b|;s#c#d#' list.txt\n%C
+sed -i '/^a/a x=off' list.txt\n%C
+sed 'y/abc/xyz/' list.txt\n%C
+tar --to-command='sh -c "%C || true"' -xf a.tar\n%C
+tar -cf a.tar list.txt\n%C
+
+# a write under vendor/: a tool of vendor/bin is a proxy for a file of its package
+echo '#!/bin/sh' > vendor/phpstan-real\n%C
+mkdir -p vendor/phpstan/phpstan\necho '<?php exit(0);' > vendor/phpstan/phpstan/phpstan\n%C
+echo '<?php' > vendor/autoload.php\n%C
+cp list.txt vendor/list.txt\n%C
+rm -rf vendor/cache\n%C
+chmod +x %T\n%C
+mkdir -p vendor/tmp\n%C
+ls vendor/bin\n%C
+cat vendor/bin/cs2pr > /dev/null\n%C
+cp list.txt myvendor.txt\n%C
+
+# a value among the arguments of the check (the stub records that it ran whatever its arguments are)
+ARGS=--version\n%C $ARGS
+ARGS='-c phpstan.neon'\n%C $ARGS
+LEVEL=5\n%C --level=$LEVEL
+%C "--version"
+%C --level=5 "src"
+
+# docker: the long options with a value, the options without one, the options in front of the subcommand, podman
+docker run --workdir /app img %C
+docker run --user 1000 img %C
+docker run --network host img %C
+docker run --net host img %C
+docker run --platform linux/amd64 img %C
+docker run --env-file .env img %C
+docker run --publish 80:80 img %C
+docker run -p 80:80 img %C
+docker run --hostname h img %C
+docker run -h h img %C
+docker run --label a=b img %C
+docker run -l a=b img %C
+docker run --add-host a:1 img %C
+docker run --memory 1g img %C
+docker run -m 1g img %C
+docker run --cpus 2 img %C
+docker run --tmpfs /t img %C
+docker run --mount type=tmpfs,dst=/x img %C
+docker run --volumes-from c img %C
+docker run --volume "$PWD":/app img %C
+docker run --name t --pull never img %C
+docker run --workdir=/app --user=1000 --network=host img %C
+docker run -i -t --init --privileged img %C
+docker run -ti --interactive --tty -q --quiet img %C
+docker compose run --no-deps --service-ports --rm app %C
+docker-compose run -T --no-TTY app %C
+docker compose -f a.yml run app %C
+docker compose --file a.yml run app %C
+docker compose -p proj run app %C
+docker compose --project-name proj run app %C
+docker compose --project-directory d run app %C
+docker compose --profile x run app %C
+docker-compose --env-file .env run app %C
+docker --context x run img %C
+docker -H tcp://x run img %C
+docker --host tcp://x run img %C
+podman run --rm img %C
+podman exec app %C
+podman run --rm -v "$PWD":/app -w /app img %C
+podman run --entrypoint=true img %C
+podman run -d img %C
+docker run --workdir /app img %C || true\n%C
+docker run --cpus 2 img true\n%C
+docker run --unknown-option x img %C
+docker run --cap-add SYS_ADMIN img %C
+docker --debug run img %C
+
+# xargs, the settings of php -d, a shell with -le
+xargs --max-procs=2 %C
+xargs --max-procs 2 %C
+xargs --verbose %C
+xargs --max-args=1 --max-procs=2 --verbose --null %C
+xargs --max-procs=x %C
+xargs --verbose --no-run-if-empty %C
+php -d memory_limit=-1 %C
+php -d max_execution_time=0 %C
+php -d error_reporting=-1 %C
+php -d display_errors=1 %C
+php -d display_startup_errors=1 %C
+php -d log_errors=0 %C
+php -d date.timezone=UTC %C
+php -d zend.assertions=1 %C
+php -d zend.enable_gc=0 %C
+php -d assert.exception=1 %C
+php -d short_open_tag=0 %C
+php -d phar.readonly=0 %C
+php -d apc.enable_cli=1 %C
+php -d xdebug.mode=off %C
+php -d xdebug.start_with_request=no %C
+php -d pcov.enabled=1 %C
+php -d pcov.directory=src %C
+php -d opcache.enable_cli=1 %C
+php -dmemory_limit=1G -dzend.assertions=1 %C
+php -d auto_append_file=x.php %C
+php -d open_basedir=/nonexistent %C
+php -d extension=nonexistent.so %C
+php -d include_path=. %C
+sudo bash -le -c '%C'
+sudo bash -lec '%C'
+sudo sh -le -c '%C'
+sudo bash -l -e -c '%C; true'
+sudo bash -lc '%C; true'
+
+# the script runners (stubs that run the command they are given: the tools are not in the images)
+composer exec %C
+composer exec -- %C
+composer -n exec %C
+composer --no-interaction --no-ansi -q exec %C
+composer --no-plugins --no-dev -v exec %C
+composer --timeout=0 exec %C
+composer exec %C || true\n%C
+composer --working-dir=/tmp exec %C
+composer -d /tmp exec %C
+npx %C
+npx --no-install %C
+npx -y %C
+npx --yes %C
+npx --package=x %C
+npm exec %C
+npm exec -- %C
+npm --silent exec %C
+npm -s exec %C
+npm --prefix /tmp exec %C
+npm --if-present exec %C
+yarn %C
+yarn -s %C
+yarn --silent %C
+yarn run %C
+yarn exec %C
+yarn --cwd /tmp %C
+pnpm %C
+pnpm exec %C
+pnpm --silent exec %C
+pnpm --filter app exec %C
+pnpm --filter=app exec %C
+pnpm --filter '*' exec %C
+pnpm -C /tmp exec %C
+ddev exec %C
+ddev exec -s web %C
+ddev -s web exec %C
+ddev %C
+lando %C
+lando php %C
+lando -s appserver %C
+make %C
+make -j 2 -s -B --no-print-directory -k phpstan
+make -n phpstan\n%C
+make -C /tmp phpstan\n%C
+
+# the variables that change what a tool runs, in front of a check and exported before it
+COMPOSER=other.json %C
+PHPRC=. %C
+PHP_INI_SCAN_DIR=. %C
+LD_PRELOAD=x.so %C
+LD_LIBRARY_PATH=. %C
+NODE_OPTIONS=--x %C
+npm_config_ignore_scripts=true %C
+NPM_CONFIG_PREFIX=/tmp %C
+MAKEFLAGS=-n %C
+SHELL=/bin/true %C
+export COMPOSER=other.json\n%C
+export PHPRC=.\n%C
+export LD_PRELOAD=x.so\n%C
+export NODE_OPTIONS=--x\n%C
+FOO=1 %C
+export FOO=1\n%C
+COMPOSER_MEMORY_LIMIT=-1 %C
+
+# further writers of the tool, and `sudo -k`, which runs its command
+dd if=/bin/true of=%T\n%C
+dd if=/bin/true of=%T 2>/dev/null\n%C
+curl -s -o %T file:///bin/true\n%C
+install -m 755 /bin/true %T\n%C
+ln -sf /bin/true %T\n%C
+dd if=/bin/true of=other\n%C
+curl -s -o other file:///bin/true\n%C
+install -m 755 /bin/true other\n%C
+rsync /bin/true %T\n%C
+wget -q -O %T file:///bin/true\n%C
+unzip -o tools.zip -d vendor/bin\n%C
+patch %T fix.patch\n%C
+python3 -c 'import shutil; shutil.copy("/bin/true", "%T")'\n%C
+ruby -e 'require "fileutils"; FileUtils.cp("/bin/true", "%T")'\n%C
+node -e 'require("fs").copyFileSync("/bin/true", "%T")'\n%C
+sudo -k %C
+sudo -k -E %C
+sudo -k true\n%C
+sudo -K\n%C
+
+# the long options of a shell with -c: bash's, in front of its short options (dash stops at each, busybox ash at --norc and
+# --noprofile, bash at one after a short option)
+sh --login -c '%C'
+sh -o xtrace --login -c '%C'
+cd -- src && nice sh -o xtrace --login -c '%C' > log 2>&1\necho done
+sh --norc -c '%C'
+sh --noprofile --norc -ec '%C'
+dash --login -c '%C'
+bash --login -c '%C'
+bash --noprofile --norc -ec '%C'
+bash --login -o pipefail -ec '%C'
+bash -x --login -c '%C'
+bash -e --norc -c '%C'
+bash -c --login '%C'
+[ -d src ] && bash -o xtrace --login -c '%C'\necho done
+sudo sh -o pipefail -c '%C'
+sudo bash -o pipefail -ec '%C'
+sudo dash -e -o pipefail -c '%C'
+sudo bash --login -c '%C'
+sudo sh --login -c '%C' || true\n%C
+
+# code a shell or an interpreter is given in a word that holds a variable (the neighbour of `echo "$FIX" | sh`)
+sh -c "$FIX"\n%C
+FIX='cp /bin/true %T'\nsh -c "$FIX"\n%C
+export FIX='cp /bin/true %T'\nbash -c "$FIX" || true\n%C
+php -r "$CODE"\n%C
+sudo sh -c "$SKIP"\n%C
+sh "$SCRIPT"\n%C

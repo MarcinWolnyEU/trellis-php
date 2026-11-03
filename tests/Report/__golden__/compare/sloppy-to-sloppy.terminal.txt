@@ -1,0 +1,9 @@
+trellis compare · fixture-sloppy → fixture-sloppy
+comparable: yes — measurement semantics match (SPEC §3.5)
+  caveat (configuration-unverifiable): audit configurations were not supplied: configuration compatibility could not be verified
+
+index: 54/100 → 54/100 (0) · lower is better · scoring 0.2.0-provisional
+
+metric deltas: 0 changed of 29
+
+findings: 0 new · 0 resolved · 4 persistent

@@ -1,0 +1,123 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# Read-only token: CI runs a stranger's pull request code and pushes nothing.
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "8.3"
+          extensions: pdo_sqlite, pcov
+          coverage: pcov
+          tools: composer:v2
+
+      - name: Validate composer.json
+        run: composer validate --strict
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      # Run the exact aggregate gate the pre-commit hook and `composer
+      # check:all` run locally. Verbatim invocation is the contract: CI must
+      # not drift from the local gate. `check:all` already covers lint,
+      # static analysis, tests, AGENTS.md, dups, and deps.
+      - name: Aggregate quality checks (check:all parity)
+        run: composer check:all
+
+      # `check:all` already runs these two, but as an opaque PHP runner. Separate
+      # steps make the security and code-quality checks visible to the safeguard
+      # inspection (trellis audits itself). Both are fast.
+      - name: Dependency security audit
+        run: composer check:security
+
+      - name: Rector dead-code check
+        run: composer check:rector
+
+      # Re-run the suite with the CI reporters to emit the JUnit + Clover
+      # artifacts the report steps and uploads below consume.
+      - name: Run tests (CI reporters)
+        run: composer test:ci
+
+      - name: Test timing summary
+        if: always()
+        run: composer report:test-timing
+
+      - name: Code-quality metrics summary
+        if: always()
+        run: composer report:quality-metrics
+
+      - name: Upload test results artifact
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: phpunit-junit
+          path: test-results/junit.xml
+          if-no-files-found: warn
+
+      - name: Upload coverage artifact
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: phpunit-coverage
+          path: coverage/clover.xml
+          if-no-files-found: warn
+
+  # Platform coverage. The `ci` job above is the whole gate and runs once, on the
+  # reference platform (ubuntu, PHP 8.3): lint, the architecture gates, the
+  # coverage ratchet and the JUnit/Clover artifacts do not change with the PHP
+  # version or the OS, and re-running them here would only repeat the same verdict.
+  # What does change is how PHP and the OS treat the code: PHPStan's stubs per PHP
+  # version (deprecations and narrowed signatures of 8.4 and 8.5), and the
+  # behaviour the tests exercise (file systems, paths, locale, the bundled
+  # libraries). So each leg runs exactly those two: `composer analyse` and the
+  # Pest suite.
+  compat:
+    name: compat (PHP ${{ matrix.php }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            php: "8.4"
+          - os: ubuntu-latest
+            php: "8.5"
+          - os: macos-latest
+            php: "8.3"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite
+          tools: composer:v2
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Static analysis
+        run: composer analyse
+
+      # Pest directly, not `composer test`: the gate's own test run is `check:coverage`
+      # (the `ci` job), and `composer check:ci-parity` maps every composer script a
+      # workflow runs onto that gate. This is the same suite, without a coverage
+      # reporter, which these legs have no driver for.
+      - name: Run tests
+        run: vendor/bin/pest

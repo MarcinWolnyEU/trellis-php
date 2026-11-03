@@ -1,0 +1,10 @@
+{
+    "name": "trellis-corpus/cyclic",
+    "type": "project",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Corpus\\CycleIntroduction\\": "src/"
+        }
+    }
+}

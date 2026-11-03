@@ -1,0 +1,49 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * trellis-php CLI entrypoint — the thin pass-through over the deterministic
+ * core (Trellis\Cli\Main, SPEC §13.1). Works as `php bin/trellis …` from a
+ * checkout and as `vendor/bin/trellis …` (Composer's bin proxy) when installed
+ * as a dependency, on Windows and Linux.
+ */
+
+if (PHP_SAPI !== 'cli' && PHP_SAPI !== 'phpdbg') {
+    fwrite(STDERR, "trellis: run this entrypoint with the PHP CLI.\n");
+    exit(1);
+}
+
+$autoload = null;
+$candidates = [
+    // Composer >= 2.2 bin proxies publish the consumer's autoloader path.
+    $GLOBALS['_composer_autoload_path'] ?? null,
+    // A checkout of trellis-php itself.
+    __DIR__ . '/../vendor/autoload.php',
+    // Installed as vendor/<vendor>/<package>/bin/trellis.
+    __DIR__ . '/../../../autoload.php',
+];
+foreach ($candidates as $candidate) {
+    if (is_string($candidate) && is_file($candidate)) {
+        $autoload = $candidate;
+        break;
+    }
+}
+if ($autoload === null) {
+    fwrite(STDERR, "trellis: cannot locate composer autoload.php; run `composer install`.\n");
+    exit(1);
+}
+require $autoload;
+
+// The duplication engine needs headroom on large workspaces: raise
+// memory_limit to 2G unless it is already higher or unlimited
+// (TRELLIS_MEMORY_LIMIT overrides the value verbatim).
+$memoryOverride = getenv(\Trellis\Cli\Runtime::MEMORY_ENV);
+\Trellis\Cli\Runtime::raiseMemoryLimit($memoryOverride === false ? null : $memoryOverride);
+\Trellis\Cli\Runtime::installMemoryExhaustionHandler();
+
+/** @var list<string> $arguments */
+$arguments = array_values($argv ?? $_SERVER['argv'] ?? ['trellis']);
+
+exit(\Trellis\Cli\Main::run($arguments));

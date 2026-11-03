@@ -1,0 +1,56 @@
+trellis audit · fixture-clean
+sloppiness index 0/100 · lower is better · scoring 0.2.0-provisional
+completeness: complete
+audited 2026-01-01T00:00:00.000Z · 41.25ms
+
+source coverage
+  production  2 files · 9 sloc
+  test        1 file · 5 sloc
+
+score contributions (traceable to raw metrics)
+  complexity-erosion    0 pts · erosion.eroded-count.production, erosion.eroded-share.production
+  duplication           0 pts · duplication.density.production, duplication.groups.production
+  import-cycle          0 pts · import-cycle.density, import-cycle.groups
+
+metrics
+  complexity.cc.max.production             2 cc
+  complexity.cc.max.test                   n/a
+  complexity.cc.p50.production             2 cc
+  complexity.cc.p50.test                   n/a
+  complexity.cc.p90.production             2 cc
+  complexity.cc.p90.test                   n/a
+  complexity.functions.production          1
+  complexity.functions.test                0
+  complexity.nesting.max.production        1 depth
+  complexity.nesting.max.test              0 depth
+  duplication.density.production           0 ratio (0/9)
+  duplication.density.test                 0 ratio (0/5)
+  duplication.duplicated-lines.production  0 lines
+  duplication.duplicated-lines.test        0 lines
+  duplication.groups.production            0
+  duplication.groups.test                  0
+  erosion.eroded-count.production          0
+  erosion.eroded-count.test                0
+  erosion.eroded-share.production          0 ratio
+  erosion.eroded-share.test                n/a
+  erosion.mass.production                  3.5 mass
+  erosion.mass.test                        0 mass
+  graph.edges.external                     0
+  graph.edges.local                        2
+  graph.edges.unresolved                   0
+  graph.files                              3
+  import-cycle.density                     0 ratio (0/3)
+  import-cycle.groups                      0
+  import-cycle.modules                     0
+
+hotspots: none
+
+safeguards (configuration evidence — never folded into the score)
+  pre-commit-hook     absent
+  agent-hooks         absent
+  lint-script         absent
+  typecheck-script    absent
+  test-script         absent
+  coverage-budget     absent
+  file-size-budget    absent
+  duplication-budget  absent

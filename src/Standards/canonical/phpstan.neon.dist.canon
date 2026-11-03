@@ -1,0 +1,14 @@
+# Canonical PHPStan baseline (strict static analysis: level 9 rejects untyped
+# `mixed` flowing into typed code). Repo-local additions — extra paths,
+# extensions, ignoreErrors, a baseline — belong in phpstan.neon, which PHPStan
+# reads in preference to this file and which includes it:
+#
+#   includes:
+#       - phpstan.neon.dist
+parameters:
+    level: 9
+    paths:
+        - src
+    tmpDir: build/phpstan
+    reportUnmatchedIgnoredErrors: true
+    treatPhpDocTypesAsCertain: false

@@ -1,0 +1,48 @@
+composer	composer exec vendor/bin/phpstan analyse	1:R	0:R
+composer	composer exec -- vendor/bin/phpstan analyse	1:R	0:R
+composer	composer exec phpstan analyse	1:R	0:R
+composer	composer exec phpstan -- analyse	1:R	0:R
+composer	composer -n exec phpstan analyse	1:R	0:R
+composer	composer --no-interaction --no-ansi -q exec phpstan analyse	1:R	0:R
+composer	composer --no-plugins -v exec phpstan analyse	1:R	0:R
+composer	composer --no-dev exec phpstan analyse	1:N	1:N
+composer	composer --timeout=0 exec phpstan analyse	1:N	1:N
+composer	composer t	1:R	0:R
+composer	composer run-script t	1:R	0:R
+composer	composer run t	1:R	0:R
+composer	composer --timeout=0 run t	1:R	0:R
+composer	composer --no-dev t	1:R	0:R
+composer	composer -d /tmp exec phpstan analyse	1:N	1:N
+composer	composer --working-dir=/tmp exec phpstan analyse	1:N	1:N
+node	npx vendor/bin/phpstan analyse	236:N	236:N
+node	npx --no-install vendor/bin/phpstan analyse	236:N	236:N
+node	npx -y vendor/bin/phpstan analyse	236:N	236:N
+node	npm exec vendor/bin/phpstan analyse	236:N	236:N
+node	npm exec -- vendor/bin/phpstan analyse	236:N	236:N
+node	npm run t	1:R	0:R
+node	npm --silent run t	1:R	0:R
+node	yarn vendor/bin/phpstan analyse	1:N	1:N
+node	yarn -s vendor/bin/phpstan analyse	1:N	1:N
+node	yarn run vendor/bin/phpstan analyse	1:N	1:N
+node	yarn exec vendor/bin/phpstan analyse	1:R	0:R
+node	yarn --silent exec vendor/bin/phpstan analyse	1:R	0:R
+node	yarn t	1:R	0:R
+node	yarn run t	1:R	0:R
+node	yarn --silent t	1:R	0:R
+node	yarn phpstan	1:N	1:N
+pnpm	pnpm vendor/bin/phpstan analyse	1:R	0:R
+pnpm	pnpm exec vendor/bin/phpstan analyse	1:R	0:R
+pnpm	pnpm --silent exec vendor/bin/phpstan analyse	1:R	0:R
+pnpm	pnpm --filter app exec ../../vendor/bin/phpstan analyse	1:R	0:R
+pnpm	pnpm --filter=app exec ../../vendor/bin/phpstan analyse	1:R	0:R
+pnpm	pnpm --filter nosuch exec vendor/bin/phpstan analyse	0:N	0:N
+pnpm	pnpm --filter=nosuch exec vendor/bin/phpstan analyse	0:N	0:N
+pnpm	pnpm --filter '*' exec ../../vendor/bin/phpstan analyse	1:R	0:R
+pnpm	pnpm run t	1:R	0:R
+pnpm	pnpm --filter app run t	1:R	0:R
+pnpm	pnpm --filter nosuch run t	0:N	0:N
+pnpm	pnpm --filter=nosuch t	0:N	0:N
+pnpm	pnpm --filter app t	0:N	0:N
+pnpm	pnpm --filter app phpstan	0:N	0:N
+pnpm	pnpm --filter nosuch phpstan	0:N	0:N
+pnpm	pnpm phpstan	254:N	254:N

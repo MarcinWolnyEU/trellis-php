@@ -1,0 +1,171 @@
+bash	-e {0}	-	stops	ran
+bash	{0}	-	goes-on	ran
+bash	-n {0}	-	nothing	not-run
+bash	-en {0}	-	nothing	not-run
+bash	-e -o noexec {0}	-	nothing	not-run
+bash	-eo noexec {0}	-	nothing	not-run
+bash	-noprofile -norc {0}	-	goes-on	ran
+bash	--noprofile --norc {0}	-	goes-on	ran
+bash	--noprofile --norc -eo pipefail {0}	-	stops	ran
+bash	-noprofile -norc -e {0}	-	stops	ran
+bash	-noprofile --norc -eo pipefail {0}	-	stops	ran
+bash	-E {0}	-	goes-on	ran
+bash	-Ee {0}	-	stops	ran
+bash	-s {0}	-	nothing	not-run
+bash	-ec {0}	-	error	not-run
+bash	-el {0}	-	stops	ran
+bash	-l -eo pipefail {0}	-	stops	ran
+bash	-e --noprofile {0}	-	error	not-run
+bash	--login -eo pipefail {0}	-	stops	ran
+bash	-login -e {0}	-	stops	ran
+bash	-login {0}	-	goes-on	ran
+bash	-eu -o pipefail {0}	-	stops	ran
+bash	-euxo pipefail {0}	-	stops	ran
+bash	-ev {0}	-	stops	ran
+bash	+e {0}	-	goes-on	ran
+bash	-e +e {0}	-	goes-on	ran
+bash	-o errexit {0}	-	stops	ran
+bash	-eo nounset {0}	-	stops	ran
+bash	-eu -o errexit {0}	-	stops	ran
+bash	-ex {0}	-	stops	ran
+bash	-i -e {0}	-	stops	ran
+bash	-e -- {0}	-	stops	ran
+bash	-e - {0}	-	stops	ran
+bash	-O extglob -e {0}	-	stops	ran
+bash	-eo pipefail -o noexec {0}	-	nothing	not-run
+bash	--posix -e {0}	-	stops	ran
+bash	--rcfile /dev/null -e {0}	-	stops	ran
+bash	-r -e {0}	-	stops	ran
+bash	-eC {0}	-	stops	ran
+bash	-ea {0}	-	stops	ran
+bash	-ef {0}	-	stops	ran
+bash	-eh {0}	-	stops	ran
+bash	-ek {0}	-	stops	ran
+bash	-ep {0}	-	stops	ran
+bash	-eB {0}	-	stops	ran
+bash	-eH {0}	-	stops	ran
+bash	-eP {0}	-	stops	ran
+bash	-eT {0}	-	stops	ran
+bash	-eb {0}	-	stops	ran
+bash	-o {0}	-	error	not-run
+bash	-e {0}	SHELLOPTS=noexec	nothing	not-run
+bash	-e {0}	SHELLOPTS=errexit	stops	ran
+bash	-e {0}	SHELLOPTS=xtrace:noexec	nothing	not-run
+bash	-e {0}	BASHOPTS=extglob	stops	ran
+bash	-e {0}	BASH_ENV=benv.sh	nothing	not-run
+bash	-e {0}	ENV=benv.sh	stops	ran
+bash	-e {0}	POSIXLY_CORRECT=1	stops	ran
+dash	-e {0}	-	stops	ran
+dash	{0}	-	goes-on	ran
+dash	-n {0}	-	nothing	not-run
+dash	-en {0}	-	nothing	not-run
+dash	-e -o noexec {0}	-	nothing	not-run
+dash	-eo noexec {0}	-	nothing	not-run
+dash	-noprofile -norc {0}	-	error	not-run
+dash	--noprofile --norc {0}	-	error	not-run
+dash	--noprofile --norc -eo pipefail {0}	-	error	not-run
+dash	-noprofile -norc -e {0}	-	error	not-run
+dash	-noprofile --norc -eo pipefail {0}	-	error	not-run
+dash	-E {0}	-	goes-on	ran
+dash	-Ee {0}	-	stops	ran
+dash	-s {0}	-	nothing	not-run
+dash	-ec {0}	-	error	not-run
+dash	-el {0}	-	stops	ran
+dash	-l -eo pipefail {0}	-	stops	ran
+dash	-e --noprofile {0}	-	error	not-run
+dash	--login -eo pipefail {0}	-	error	not-run
+dash	-login -e {0}	-	error	not-run
+dash	-login {0}	-	error	not-run
+dash	-eu -o pipefail {0}	-	stops	ran
+dash	-euxo pipefail {0}	-	stops	ran
+dash	-ev {0}	-	stops	ran
+dash	+e {0}	-	goes-on	ran
+dash	-e +e {0}	-	goes-on	ran
+dash	-o errexit {0}	-	stops	ran
+dash	-eo nounset {0}	-	stops	ran
+dash	-eu -o errexit {0}	-	stops	ran
+dash	-ex {0}	-	stops	ran
+dash	-i -e {0}	-	stops	ran
+dash	-e -- {0}	-	stops	ran
+dash	-e - {0}	-	stops	ran
+dash	-O extglob -e {0}	-	error	not-run
+dash	-eo pipefail -o noexec {0}	-	nothing	not-run
+dash	--posix -e {0}	-	error	not-run
+dash	--rcfile /dev/null -e {0}	-	error	not-run
+dash	-r -e {0}	-	error	not-run
+dash	-eC {0}	-	stops	ran
+dash	-ea {0}	-	stops	ran
+dash	-ef {0}	-	stops	ran
+dash	-eh {0}	-	error	not-run
+dash	-ek {0}	-	error	not-run
+dash	-ep {0}	-	stops	ran
+dash	-eB {0}	-	error	not-run
+dash	-eH {0}	-	error	not-run
+dash	-eP {0}	-	error	not-run
+dash	-eT {0}	-	error	not-run
+dash	-eb {0}	-	stops	ran
+dash	-o {0}	-	error	not-run
+dash	-e {0}	SHELLOPTS=noexec	stops	ran
+dash	-e {0}	SHELLOPTS=errexit	stops	ran
+dash	-e {0}	SHELLOPTS=xtrace:noexec	stops	ran
+dash	-e {0}	BASHOPTS=extglob	stops	ran
+dash	-e {0}	BASH_ENV=benv.sh	stops	ran
+dash	-e {0}	ENV=benv.sh	stops	ran
+dash	-e {0}	POSIXLY_CORRECT=1	stops	ran
+ash	-e {0}	-	stops	ran
+ash	{0}	-	goes-on	ran
+ash	-n {0}	-	nothing	not-run
+ash	-en {0}	-	nothing	not-run
+ash	-e -o noexec {0}	-	nothing	not-run
+ash	-eo noexec {0}	-	nothing	not-run
+ash	-noprofile -norc {0}	-	nothing	not-run
+ash	--noprofile --norc {0}	-	error	not-run
+ash	--noprofile --norc -eo pipefail {0}	-	error	not-run
+ash	-noprofile -norc -e {0}	-	nothing	not-run
+ash	-noprofile --norc -eo pipefail {0}	-	nothing	not-run
+ash	-E {0}	-	goes-on	ran
+ash	-Ee {0}	-	stops	ran
+ash	-s {0}	-	nothing	not-run
+ash	-ec {0}	-	error	not-run
+ash	-el {0}	-	stops	ran
+ash	-l -eo pipefail {0}	-	stops	ran
+ash	-e --noprofile {0}	-	error	not-run
+ash	--login -eo pipefail {0}	-	stops	ran
+ash	-login -e {0}	-	nothing	not-run
+ash	-login {0}	-	nothing	not-run
+ash	-eu -o pipefail {0}	-	stops	ran
+ash	-euxo pipefail {0}	-	stops	ran
+ash	-ev {0}	-	stops	ran
+ash	+e {0}	-	goes-on	ran
+ash	-e +e {0}	-	goes-on	ran
+ash	-o errexit {0}	-	stops	ran
+ash	-eo nounset {0}	-	stops	ran
+ash	-eu -o errexit {0}	-	stops	ran
+ash	-ex {0}	-	stops	ran
+ash	-i -e {0}	-	stops	ran
+ash	-e -- {0}	-	stops	ran
+ash	-e - {0}	-	stops	ran
+ash	-O extglob -e {0}	-	error	not-run
+ash	-eo pipefail -o noexec {0}	-	nothing	not-run
+ash	--posix -e {0}	-	error	not-run
+ash	--rcfile /dev/null -e {0}	-	error	not-run
+ash	-r -e {0}	-	error	not-run
+ash	-eC {0}	-	stops	ran
+ash	-ea {0}	-	stops	ran
+ash	-ef {0}	-	stops	ran
+ash	-eh {0}	-	error	not-run
+ash	-ek {0}	-	error	not-run
+ash	-ep {0}	-	error	not-run
+ash	-eB {0}	-	error	not-run
+ash	-eH {0}	-	error	not-run
+ash	-eP {0}	-	error	not-run
+ash	-eT {0}	-	error	not-run
+ash	-eb {0}	-	stops	ran
+ash	-o {0}	-	nothing	not-run
+ash	-e {0}	SHELLOPTS=noexec	stops	ran
+ash	-e {0}	SHELLOPTS=errexit	stops	ran
+ash	-e {0}	SHELLOPTS=xtrace:noexec	stops	ran
+ash	-e {0}	BASHOPTS=extglob	stops	ran
+ash	-e {0}	BASH_ENV=benv.sh	stops	ran
+ash	-e {0}	ENV=benv.sh	stops	ran
+ash	-e {0}	POSIXLY_CORRECT=1	stops	ran

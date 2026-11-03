@@ -1,0 +1,110 @@
+name: update-php-security-data
+
+# Weekly refresh of the bundled PHP security datasets that `trellis audit`
+# reads offline (docs/php-security.md):
+#   src/PhpSecurity/data/php-cves.json       <- php/php-src advisories + php.net ChangeLog-8 (+ NVD scores)
+#   src/PhpSecurity/data/php-lifetimes.json  <- php.net supported-versions + eol pages
+# The generators are incremental (the committed files are the cache) and
+# idempotent, so a quiet week produces no diff and no pull request. New entries
+# arrive with a heuristic `type` and no `commonName`; the PR body lists them so
+# a reviewer can add the curated values to scripts/security/data/php-cve-curation.json.
+#
+# The PR is opened with the same GitHub App token auto-merge.yml uses, so the
+# `ci` check runs on it (GITHUB_TOKEN-authored PRs do not trigger workflows).
+# create-pull-request authenticates its own git push with that token, so the
+# checkout persists no credentials and GITHUB_TOKEN only reads (the generator
+# uses it for GitHub API rate limits).
+
+on:
+  schedule:
+    - cron: "17 5 * * 1" # Mondays 05:17 UTC
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Re-read every advisory instead of the incremental window"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-php-security-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "8.3"
+          tools: composer:v2
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --no-dev --no-scripts
+
+      - name: Refresh the CVE database
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+          FULL: ${{ inputs.full }}
+        run: |
+          set -euo pipefail
+          args=""
+          if [ "${FULL:-false}" = "true" ]; then args="--full"; fi
+          php scripts/security/update-php-cve-db.php $args | tee cve-update.log
+
+      - name: Refresh the version-lifetime database
+        run: php scripts/security/update-php-lifetimes.php
+
+      - name: Validate the refreshed data against its schemas
+        run: php scripts/security/validate-php-security-data.php
+
+      # Only after validation: the summary quotes fetched advisory ids, which
+      # the generator already checked against the schema patterns; the heredoc
+      # delimiter is random, so no fetched line can end the value early.
+      - name: Summarize the refresh
+        id: cves
+        run: |
+          set -euo pipefail
+          DELIM="EOF_$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"
+          {
+            echo "summary<<$DELIM"
+            grep -E '^(php-cves:|added:|needs-curation:)' cve-update.log || true
+            echo "$DELIM"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Mint app installation token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.AUTO_MERGE_APP_ID }}
+          private-key: ${{ secrets.AUTO_MERGE_APP_PRIVATE_KEY }}
+
+      - name: Open a pull request when the data changed
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          branch: automation/php-security-data
+          delete-branch: true
+          add-paths: |
+            src/PhpSecurity/data/php-cves.json
+            src/PhpSecurity/data/php-lifetimes.json
+          commit-message: "chore(data): refresh PHP CVE and version-lifetime databases"
+          title: "chore(data): refresh PHP CVE and version-lifetime databases"
+          body: |
+            Automated weekly refresh of the bundled PHP security data
+            (`scripts/security/update-php-cve-db.php`, `scripts/security/update-php-lifetimes.php`).
+
+            ```
+            ${{ steps.cves.outputs.summary }}
+            ```
+
+            Entries listed as `needs-curation` carry a heuristic `type` and no
+            `commonName`. Add reviewed values to
+            `scripts/security/data/php-cve-curation.json` and re-run `composer data:php`.

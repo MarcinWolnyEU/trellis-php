@@ -1,0 +1,510 @@
+# The operators and compound commands of the shell around the check: `||`, `&&`, `|`, `!`, `( )`, `{ }`, `if`, the loops, `case`,
+# functions, a status kept in a variable, `set` in the script, a shell started by a command.
+#
+# One template a line; `%C` is the check. The format and the placeholders are described in ../../README.md.
+
+# one operator or one compound around the check
+%C
+%C || true
+%C || echo warn
+%C || exit 1
+%C || exit 0
+%C || exit $?
+%C || ( echo bad && exit 1 )
+%C || ( echo bad; exit 1 )
+%C || ( exit 1 ) | tee log
+%C || ( exit 1 ) && echo ok
+%C || ( exit 1 ) || true
+%C || ( exit 1 ) &
+%C || ( echo bad && exit 1 ) || echo rescued
+%C || ( if true; then exit 1; fi )
+%C || ( exit 1; echo after )
+%C || ( false || exit 1 )
+%C || { echo bad; exit 1; }
+%C || { echo bad; exit 1; } | tee log
+%C && echo ok
+%C && echo ok || echo bad
+%C && echo ok || exit 1
+%C | tee log
+%C | tee log || exit 1
+! %C
+! %C || exit 1
+if %C; then echo ok; fi
+if ! %C; then exit 1; fi
+if ! %C; then echo warn; fi
+if %C; then :; else exit 1; fi
+if %C || ( exit 1 ); then echo ok; fi
+while %C; do break; done
+until %C; do break; done
+( %C )
+( %C ) || true
+( %C ) | tee log
+( %C ) || exit 1
+( %C || exit 1 )
+{ %C; }
+{ %C; } || echo warn
+{ %C || exit 1; } | tee log
+{ %C; } && echo ok
+%C &
+%C & wait $!
+f() { %C; }; f
+f() { %C; }; f || true
+exec %C
+x=$(%C)
+diff <(%C) /dev/null
+[ -f nonexistent ] || %C
+true && %C
+false || %C
+%C; rc=$?; exit $rc
+%C | tee log; exit ${PIPESTATUS[0]}
+%C || status=$?
+%C || FAIL=1
+%C || { FAIL=1; }
+%C 2>&1 | tee log
+time %C
+%C && true
+true || %C
+for i in 1; do %C; done
+case x in x) %C ;; esac
+%C || ( echo bad && exit 1 ) | cat
+if true; then %C || ( exit 1 ); fi
+
+# the operator after a `)` or `}`, nesting, the position in a pipe, constants, negation, functions
+%C || ( exit 1 ) ; echo x
+%C || ( exit 1 ) && echo ok || true
+%C || ( exit 1 ) && echo ok && echo more
+%C || ( echo bad; exit 1 ) && ( echo ok )
+%C && echo ok || ( exit 1 ) | tee log
+( %C ) || ( exit 1 ) | tee log
+! %C || ( exit 1 )
+%C || ( ( exit 1 ) )
+%C || ( ( exit 1 ) | tee log )
+%C || ( echo bad; ( exit 1 ) )
+%C || ( exit 1 ) |& tee log
+{ %C || exit 1; } && echo ok
+{ %C || exit 1; } || echo rescued
+{ %C || exit 1; } &
+{ { %C || exit 1; } | tee log; }
+{ %C || exit 1; } | tee log || true
+( { %C || exit 1; } )
+( { %C || exit 1; } | tee log )
+echo hi | { %C || exit 1; }
+echo hi | { %C; }
+{ %C; } 2>&1 | tee log
+%C || exit 1 | tee log
+%C || exit 1 &
+%C || exit 1 && echo ok &
+%C || { exit 1; } &
+%C || { echo bad; exit; }
+%C || { echo bad; exit $?; }
+%C || { rm -f x || exit 1; }
+%C || { echo bad; exit 1 | tee log; }
+%C || { exit $?; }
+: || %C
+false && %C
+true || echo x || %C
+true || %C || exit 1
+true || { %C; }
+true || ( %C )
+true || { %C || exit 1; }
+true || echo a && %C
+false && echo a || %C
+! true || %C
+! false || %C
+if false; then %C; fi
+while false; do %C; done
+if true; then :; else %C; fi
+! %C && exit 1
+! %C | tee log || exit 1
+! { %C; } || exit 1
+f() { %C; }; f | tee log
+f() { %C; }; ! f
+f() { %C; }; f && echo ok
+f() { %C; }; f &
+f() { %C; }; if f; then echo ok; fi
+f() { %C; }; f || exit 1
+f() { %C; }; echo hi
+f() { %C; }
+f() { %C; }; g() { f; }; g
+f() { %C; }; g() { f; }; g || true
+f() { %C; }; g() { f; }; echo hi
+f() { %C; }; f; f || true
+f() { %C; }; f || true; f
+f() ( %C ); f
+f() ( %C ); f || true
+f() { %C; }; echo hi; f
+f() { %C; }; ( f )
+f() { %C; }; { f; } || true
+f() { %C; }; x=$(f)
+f() { %C || exit 1; }; f
+f() { %C || exit 1; }; f | tee log
+f() { %C || exit 1; }; f || true
+f() { %C; }; f() { echo again; }; f
+function f { %C; }; f
+function f { %C; }; f || true
+function f() { %C; }; f || true
+f() {\n  %C\n}\nf
+f() {\n  %C\n}\nf || true
+f() {\n  %C\n}\necho hi
+f()\n{\n  %C\n}\nf || true
+f()\n{\n  %C\n}\nf
+function f {\n  %C\n}\nf || true
+function f {\n  %C\n}\nf
+f() {\n  %C || exit 1\n}\nf | tee log
+for i in 1; do %C; done | tee log
+for i in 1; do\n  %C\ndone | tee log
+for i in 1; do\n  %C\ndone || true
+{\n  %C\n} | tee log
+{\n  %C || exit 1\n} | tee log
+{\n  %C\n} || true
+{\n  %C || exit 1\n} && echo ok
+if true; then\n  %C\nfi | tee log
+(\n  %C\n) | tee log
+(\n  %C || exit 1\n) | tee log
+(\n  %C\n) && echo ok
+%C | cat || exit 1
+echo hi | %C
+echo hi | %C || exit 1
+%C |& tee log
+%C | tee log; exit ${PIPESTATUS[0]}
+%C | tee log; exit ${PIPESTATUS[1]}
+
+# what resets PIPESTATUS and `$?`, captured statuses, nested lists, functions
+%C | tee log; echo hi | tee x; exit ${PIPESTATUS[0]}
+echo hi | tee x; %C | tee log; exit ${PIPESTATUS[0]}
+%C | tee log; echo x; exit ${PIPESTATUS[0]}
+%C | tee log\necho x\nexit ${PIPESTATUS[0]}
+%C | tee log\nrc=${PIPESTATUS[0]}\nexit $rc
+%C | tee log\nrc=${PIPESTATUS[0]}\necho x | cat\nexit $rc
+%C | tee log\nexit ${PIPESTATUS[1]}
+%C | tee log && echo ok\nexit ${PIPESTATUS[0]}
+if %C | tee log; then echo ok; fi\nexit ${PIPESTATUS[0]}
+%C | tee log\nset +e\nexit ${PIPESTATUS[0]}
+%C | tee log\n:\nexit ${PIPESTATUS[0]}
+%C | tee log\nx=1\nexit ${PIPESTATUS[0]}
+%C | tee log\nrc=$?\nexit $rc
+%C | tee log\nexit $?
+%C | tee log || true\nexit ${PIPESTATUS[0]}
+%C | tee log; ( exit ${PIPESTATUS[0]} )
+%C | tee log; exit "${PIPESTATUS[0]}"
+%C | tee log | cat; exit ${PIPESTATUS[0]}
+%C | tee log | cat; exit ${PIPESTATUS[1]}
+%C; rc=$?\necho x\nexit $rc
+%C || rc=$?\necho x\nexit $rc
+%C || rc=$?\nrc=0\nexit $rc
+%C || rc=$?\nexit 0
+%C || rc=$?\nif [ "$rc" -ne 0 ]; then exit $rc; fi
+%C || rc=$?\n[ -z "$rc" ] || exit $rc
+%C || rc=$?\ntrue\nexit $rc
+%C || rc=$?\nrc=$(echo 0)\nexit $rc
+%C || rc=$?\nunset rc\nexit $rc
+%C || rc=$?\ndeclare rc=0\nexit $rc
+%C || rc=$?\nexport rc=0\nexit $rc
+%C || rc=$?\n(( rc = 0 ))\nexit $rc
+%C || rc=$?\nlet rc=0\nexit $rc
+%C || rc=$?\nread rc <<< 0\nexit $rc
+%C || rc=$?\neval rc=0\nexit $rc
+%C || rc=$?\nfor rc in 0; do :; done\nexit $rc
+%C || rc=$?\nprintf -v rc 0\nexit $rc
+%C || rc=$?\n[ -f nonexistent ] && rc=0\nexit $rc
+%C || rc=$?\n[ -f nonexistent ] || rc=0\nexit $rc
+%C || rc=$?\nif true; then rc=0; fi\nexit $rc
+%C || rc=$?\nrc=$((rc + 0))\nexit $rc
+rc=0\n%C || rc=$?\nexit $rc
+%C || rc=$? || true\nexit $rc
+%C && rc=0 || rc=$?\nexit $rc
+%C || { rc=$?; echo bad; }\nexit $rc
+%C || { echo bad; rc=$?; }\nexit $rc
+%C\nrc=$?\nrc=$?\nexit $rc
+%C || ( exit 1 ) 2>&1
+%C || ( exit 1 ) > /dev/null
+%C && ( echo ok ) || ( exit 1 )
+( %C ) && ( exit 0 ) || ( exit 1 )
+%C && echo ok || { exit 1; }
+%C && echo ok || { echo bad; exit 1; } | tee log
+{ %C; } || { exit 1; }
+{ %C; } || ( exit 1 )
+( %C ) || ( exit 1 )
+( %C ) || { exit 1; } | tee log
+{ %C && echo ok; } || exit 1
+{ %C || true; } || exit 1
+{ %C | tee log; } || exit 1
+{ true; %C; } || exit 1
+{ %C; true; } || exit 1
+( %C; true ) || exit 1
+( true; %C ) || exit 1
+f() { %C || return 1; }; f
+f() { %C || return 1; }; f || true
+f() { %C || return 0; }; f
+f() { %C; true; }; f
+f() { %C; return 0; }; f
+f() { %C; echo hi; }; f
+f() { if %C; then echo ok; fi; }; f
+f() { %C && echo ok; }; f
+f() { %C && echo ok; }; f; echo done
+f() { %C || true; }; f
+f() { %C | tee log; }; f
+f() { return 1; }; %C && f
+f() { %C; }; f; echo x
+f() { %C; }; g() { f; }; g; g || true
+f() { %C; }; trap f EXIT
+f() { %C; }; eval f
+f() { %C; }; export -f f; bash -c f
+f() { %C; }; xargs -n1 f <<< x
+f() { %C; }; f 2>&1
+f() { %C; }; f > /dev/null
+f() { %C; }; set +e; f
+f() { %C; }; set +e; f; echo x
+f() { %C; }; if f; then :; else exit 1; fi
+f() { %C; }; while f; do break; done
+f() { %C; }; until f; do break; done
+f() { %C; }; f && echo ok || echo bad
+f() { %C; }; echo hi | f
+f() { %C; }; f | cat
+f() { %C; }; ! f || exit 1
+f() { %C; }; f; rc=$?; exit $rc
+f() { %C; }; f || rc=$?; exit $rc
+f() { %C; }; { f; } | tee log
+f() { %C; }; ( f ) || true
+f() { %C; }; ( f; ) | tee log
+f() { %C; }; f & wait
+f() { %C; }; g() { f || true; }; g
+f() { %C; }; g() { f; }; if g; then :; fi
+f() { %C; }; if true; then f; fi
+f() { %C; }; if false; then f; fi
+f() { %C; }; for i in 1; do f; done
+f() { %C; }; false && f
+f() { %C; }; true && f
+f() { %C; }; true || f
+f=1; %C
+FOO=1 %C
+FOO=1 %C || true
+env FOO=1 %C
+env FOO=1 %C || true
+command %C
+command -v x >/dev/null || %C
+nohup %C
+nohup %C &
+timeout 5 %C
+timeout 5 %C || true
+sh -c '%C'
+sh -c '%C || true'
+bash -c '%C'
+bash -c '%C' || true
+bash -c '%C; true'
+bash -ec '%C; true'
+xargs %C <<< x
+echo x | xargs %C
+echo x | xargs %C || true
+eval '%C'
+eval "%C || true"
+%C \\\n  --level=5
+%C \\\n  --level=5 || true
+%C # comment || true
+%C \\\n  | tee log
+echo '%C || true'
+echo "%C"; true
+cat <<EOF\n%C\nEOF
+cat <<EOF | %C\nx\nEOF
+%C <<EOF\nx\nEOF
+%C <<EOF || true\nx\nEOF
+[ -n x ] && %C
+[ -n x ] && %C || true
+[ -n x ] && %C || exit 1
+[ -n "" ] || %C
+test -n x && %C
+if [ -n x ]; then %C; fi
+if [ -n x ]; then %C || exit 1; fi
+if [ -n x ]; then %C; else echo x; fi
+if [ -z x ]; then echo x; else %C; fi
+if [ -n x ]; then %C; fi; echo done
+if [ -n x ]; then %C; fi\necho done
+case x in x) %C ;; esac\necho done
+case x in x) %C || exit 1 ;; esac
+for i in 1 2; do %C || exit 1; done
+for i in 1 2; do %C; done
+for i in 1 2; do %C || break; done
+for i in 1 2; do %C || continue; done
+for i in 1 2; do %C && break; done
+while true; do %C || exit 1; break; done
+while true; do %C; break; done
+until false; do %C; break; done
+%C || break
+%C || return 1
+%C || return
+%C || exit 1 || true
+%C || exit 1 && true
+%C || (exit 1) || (exit 2)
+%C || false
+%C || false || true
+%C && false
+%C || /bin/false
+%C || ! true
+%C || ! false
+%C || [ 1 -eq 2 ]
+%C || [ 1 -eq 1 ]
+%C || test 1 -eq 2
+%C || cat /nonexistent
+%C || exit 256
+%C || exit 255
+%C || exit 0x1
+%C || exit -1
+%C || exit "1"
+%C || exit '1'
+%C || exit $((1))
+%C || exit $FOO
+%C || exit ${FOO:-1}
+%C || exit ${FOO:-0}
+%C || exit 00
+%C || exit 1x
+%C || exit 1 2
+%C || exit; echo x
+%C || exit 1; echo x
+%C || exit 0; echo x
+%C || { exit 1; echo x; }
+%C || { echo x; exit 1; echo y; }
+%C || { exit 0; exit 1; }
+%C || { exit 1; exit 0; }
+%C || { true; exit 1; }
+%C || { exit 1 && true; }
+%C || { true && exit 1; }
+%C || { false || exit 1; }
+%C || { true || exit 1; }
+%C || { true; } && exit 1
+%C || { [ -f x ] && exit 1; }
+%C || { [ -f x ] || exit 1; }
+%C || { if true; then exit 1; fi; }
+%C || { if false; then exit 1; fi; }
+%C || { for i in 1; do exit 1; done; }
+%C || { while false; do exit 1; done; }
+%C || { f() { exit 1; }; }
+%C || { f() { exit 1; }; f; }
+%C || { exit 1; } &
+%C || { exit 1; } > /dev/null
+%C || { exit 1; } 2>&1
+%C || { ( exit 1 ); }
+%C || { ( exit 1 ); true; }
+%C || { echo a | tee x; exit 1; }
+%C || { echo a & exit 1; }
+%C || { sleep 0; } && exit 1
+
+# `set` in the script, shells started by a command, blocks in groups, guarded groups, writes between a capture and its exit
+set +e; %C
+echo x; set +e; %C
+%C; set +e
+set +e; echo x; %C
+set +e; set -e; %C
+set -e; %C
+set +e; %C || exit 1
+set +e; { %C; }
+bash -c '%C | tee log'
+bash -o pipefail -c '%C | tee log'
+bash -eo pipefail -c '%C | tee log'
+sh -c '%C; echo x'
+sh -c 'set -e; %C; echo x'
+bash -c 'set +e; %C; true'
+bash -c '%C && echo ok'
+bash -c '%C || exit 1; echo x'
+{ if false; then %C; fi; }
+{ if true; then %C; fi; }
+{ if %C; then echo ok; fi; }
+{ while %C; do break; done; }
+{ ! %C; }
+{ ! %C || exit 1; }
+for i in 1 2; do %C; done || exit 1
+( for i in 1 2; do %C; done ) || exit 1
+if true; then %C; echo x; fi || exit 1
+{ %C; echo x; } || exit 1
+{ %C || true; echo x; } || exit 1
+( %C ) || exit 1; echo x
+( %C; echo x ) || ( exit 1 )
+{ { %C; } || exit 1; echo x; } || exit 1
+( { %C; echo x; } ) || exit 1
+%C || rc=$?\na=$rc\nexit $rc
+%C || rc=$?\nrc=$((rc + 1))\nexit $rc
+%C || rc=$?\n[ $rc -eq 0 ] && echo ok\nexit $rc
+%C || rc=$?\nFOO=1 true\nexit $rc
+%C || rc=$?\nsed -i s/a=b/c/ x\nexit $rc
+%C || rc=$?\ncmd --level=5\nexit $rc
+%C || rc=$?\ncmd rc=0\nexit $rc
+%C || rc=$?\necho rc=0\nexit $rc
+
+# a right side that always fails, `function f {`, shell flags, exits with a quoted status
+%C || false || echo x
+%C || false && echo x
+%C || false; echo x
+%C || ! true || true
+! %C || false
+%C | tee log || false
+echo | %C || false
+%C || false &
+%C || false | tee log
+( %C || false )
+{ %C || false; }
+{ %C || false; } || true
+%C || false || exit 1
+%C || /bin/false && echo ok
+if %C || false; then echo ok; fi
+false || %C || false
+true && %C || false
+function f { %C; }; f
+function f { %C; }; f || true
+function f() { %C || exit 1; }; f
+function f {\n  %C\n}\nf
+function f {\n  %C\n}\nf | tee log
+sh -c "%C || true"
+sh -c 'set -e; %C | tee log'
+sh -c 'set -eo pipefail; %C | tee log'
+bash -eo pipefail -c '%C | tee log; true'
+bash --noprofile -c '%C; true'
+%C || exit "1"
+%C || { exit "2"; }
+%C || { exit; }
+%C || { exit $?; }
+( %C ) || { exit $?; }
+{ echo x; %C; } || exit 1
+{ %C; echo x; } || exit 1 | tee log
+( set +e; %C ) || exit 1
+( set -e; %C; true ) || exit 1
+{ set +e; %C; true; } || exit 1
+%C && true || false
+%C && echo ok || false
+[ 1 -eq 1 ] && %C || false
+
+# groups and subshells in lists and conditions, shells started by a command
+{ %C; } 2>&1
+{ %C; } > /dev/null || exit 1
+true && { %C; } || exit 1
+true && { %C; } || true
+{ %C; } && { echo ok; }
+{ { %C; }; }
+{ { %C; } || true; }
+( { %C; } ) | tee log
+{ ( %C ); }
+{ %C; } || { exit 1; } &
+{ %C; true; } && exit 1
+if { %C; }; then echo ok; fi
+while { %C; }; do break; done
+! { %C; }
+{ %C; } | cat
+cat | { %C; } | cat
+bash -c '{ %C; } || true'
+bash -c '( %C; true ) || exit 1'
+sh -c '%C' || true
+sh -c '%C || exit 1; true'
+sh -c 'f() { %C; }; f || true'
+bash -c 'f() { %C; }; f'
+bash -c 'for i in 1 2; do %C; done'
+bash -ec 'for i in 1 2; do %C; done'
+bash -c '%C &'
+bash -c '! %C'
+bash -c 'if %C; then echo ok; fi'
+set -e\nbash -c '%C; true'
+set -eo pipefail\nbash -c '%C | tee log'
+(\n  %C\n  true\n) || exit 1
+{\n  %C\n  true\n} || exit 1
+{\n  %C\n} || exit 1
+(\n  %C\n) || exit 1
+for i in 1 2; do\n  %C\ndone || exit 1
+if true; then\n  %C\n  echo x\nfi || exit 1
+while true; do\n  %C\n  break\ndone || exit 1

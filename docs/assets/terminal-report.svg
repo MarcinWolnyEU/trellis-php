@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="668" viewBox="0 0 1000 668" role="img" aria-labelledby="title desc">
+  <title id="title">trellis-php audit report in a terminal</title>
+  <desc id="desc">A Windows Terminal window running php bin/trellis audit on the trellis-php repository. The report shows a sloppiness index of 3 out of 100, source coverage, score contributions, the top hotspots and safeguard findings.</desc>
+  <style>
+    .t { font-family: "Cascadia Mono", "Cascadia Code", Consolas, "DejaVu Sans Mono", monospace; font-size: 13px; fill: #CCCCCC; white-space: pre; }
+    .cmd { fill: #F9F1A5; }
+    .hi { fill: #F2F2F2; font-weight: bold; }
+    .ok { fill: #16C60C; }
+    .dim { fill: #767676; }
+    .ui { font-family: "Segoe UI", system-ui, sans-serif; font-size: 12px; fill: #FFFFFF; }
+  </style>
+
+  <!-- window -->
+  <rect x="0.5" y="0.5" width="999" height="667" rx="8" fill="#0C0C0C" stroke="#3A3A3A"/>
+  <path d="M8.5 0.5 H991.5 A8 8 0 0 1 999.5 8.5 V40 H0.5 V8.5 A8 8 0 0 1 8.5 0.5 Z" fill="#202020"/>
+
+  <!-- tab -->
+  <path d="M10 40 V14 A6 6 0 0 1 16 8 H230 A6 6 0 0 1 236 14 V40 Z" fill="#0C0C0C"/>
+  <g transform="translate(22 17)">
+    <rect width="15" height="13" rx="2" fill="#012456"/>
+    <path d="M3 3 L7 6.5 L3 10" stroke="#FFFFFF" stroke-width="1.5" fill="none"/>
+    <rect x="8" y="9" width="5" height="1.5" fill="#FFFFFF"/>
+  </g>
+  <text class="ui" x="46" y="28">Windows PowerShell</text>
+  <text class="ui" x="212" y="28" fill="#A0A0A0">✕</text>
+  <text class="ui" x="252" y="29" font-size="16">+</text>
+  <text class="ui" x="276" y="27" font-size="10">⌄</text>
+
+  <!-- window controls -->
+  <rect x="855" y="19" width="10" height="1" fill="#FFFFFF"/>
+  <rect x="900.5" y="14.5" width="9" height="9" fill="none" stroke="#FFFFFF"/>
+  <path d="M945 14 L955 24 M955 14 L945 24" stroke="#FFFFFF"/>
+
+  <!-- terminal text: trimmed output of a real run; the PHP runtime advisory is left out -->
+  <text class="t" xml:space="preserve">
+    <tspan x="14" y="66">PS C:\src\trellis-php&gt; <tspan class="cmd">php</tspan> bin/trellis audit .</tspan>
+    <tspan x="14" y="84" class="hi">trellis audit · marcinwolnyeu/trellis-php</tspan>
+    <tspan x="14" y="102">sloppiness index <tspan class="ok">3/100</tspan> · lower is better · scoring 0.2.0-provisional</tspan>
+    <tspan x="14" y="120">completeness: complete</tspan>
+    <tspan x="14" y="138">audited 2026-12-02T19:57:33.198Z · 16972ms</tspan>
+    <tspan x="14" y="174" class="hi">source coverage</tspan>
+    <tspan x="14" y="192">  production   343 files · 37942 sloc</tspan>
+    <tspan x="14" y="210">  test         282 files · 39541 sloc</tspan>
+    <tspan x="14" y="228">  excluded     389 files · build outputs and config-excluded paths — not analyzed</tspan>
+    <tspan x="14" y="246">  unsupported  1 file · non-PHP sources, not analyzed</tspan>
+    <tspan x="14" y="282" class="hi">score contributions (traceable to raw metrics)</tspan>
+    <tspan x="14" y="300">  complexity-erosion    0 pts · erosion.eroded-count.production, erosion.eroded-share.production</tspan>
+    <tspan x="14" y="318">  duplication           1 pts · duplication.density.production, duplication.groups.production</tspan>
+    <tspan x="14" y="336">  import-cycle          2 pts · import-cycle.density, import-cycle.groups</tspan>
+    <tspan x="14" y="372" class="hi">hotspots (top 10 of 249)</tspan>
+    <tspan x="14" y="390">  complexity.hotspot       tests/Metrics/Support/DuplicationOracle.php:82-185 · CC 18, mass 179.098, nesting 5</tspan>
+    <tspan x="14" y="408">  complexity.hotspot       tests/Compare/Fixtures/CompareFixtures.php:263-316 · CC 15, mass 108.167, nesting 2</tspan>
+    <tspan x="14" y="426">  duplication.clone-group  tests/Analysis/NativeTest.php:123-138 · 2 copies of 134 normalized tokens</tspan>
+    <tspan x="14" y="444" class="dim">  …</tspan>
+    <tspan x="14" y="480" class="hi">safeguards (configuration evidence — never folded into the score)</tspan>
+    <tspan x="14" y="498">  pre-commit-hook     absent</tspan>
+    <tspan x="14" y="516">  lint-script         structurally-wired · composer.json:75, composer.json:76 · referenced from CI</tspan>
+    <tspan x="14" y="534">  typecheck-script    structurally-wired · composer.json:77 · referenced from CI (.github/workflows/ci.yml: analyse)</tspan>
+    <tspan x="14" y="552">  coverage-budget     configured · scripts/coverage-budgets.json · no CI-reachable check references the budget</tspan>
+    <tspan x="14" y="570">  security-check      structurally-wired · composer.json:100 · composer audit: script 'check:security' runs it</tspan>
+    <tspan x="14" y="588" class="dim">  …</tspan>
+    <tspan x="14" y="624">PS C:\src\trellis-php&gt; </tspan>
+  </text>
+  <rect x="190" y="612" width="8" height="15" fill="#CCCCCC"/>
+</svg>

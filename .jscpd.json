@@ -1,0 +1,25 @@
+{
+    "$schema": "https://raw.githubusercontent.com/kucherenko/jscpd/master/packages/jscpd/schemas/jscpd.json",
+    "pattern": "src/**/*.php",
+    "ignore": [
+        "**/vendor/**",
+        "**/node_modules/**",
+        "**/__golden__/**",
+        "**/*.blade.php",
+        "**/*Test.php",
+        "test/**",
+        "tests/**",
+        "build/**",
+        "coverage/**"
+    ],
+    "format": ["php"],
+    "formatsExts": {
+        "php": ["php"]
+    },
+    "minTokens": 100,
+    "threshold": 3,
+    "reporters": ["consoleFull"],
+    "absolute": false,
+    "gitignore": true,
+    "silent": false
+}

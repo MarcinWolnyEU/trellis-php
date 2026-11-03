@@ -1,0 +1,81 @@
+# Canonical standards manifest (SPEC §11) — the PHP canonical set.
+#
+# Describes the bundled canonical set under canonical/. Each file records the
+# path it occupies in a target repo, the semver of its canonical form, a
+# sha256: digest of its exact bytes on disk, and the drift matcher kind. Hashes
+# are recomputed from disk by tests/Standards/ManifestTest.php, so any edit to
+# a bundled file without a matching manifest bump fails CI. DO NOT hand-edit a
+# hash: change the file, then sync the digest (sha256sum, or
+# php -r 'echo hash_file("sha256", $argv[1]);' <file>) and bump the version.
+#
+# Storage note: the bundled bytes live at canonical/<path>.canon (the .canon
+# suffix keeps tools — PHPStan, PHP-CS-Fixer, PHPUnit, Composer autoloaders and
+# trellis-php's own discovery — from loading them as live config or source).
+# The `path` and `hash` below describe the unsuffixed target file.
+#
+# This PHP set started at 1.0.0; it replaces upstream trellis's TypeScript/os-eco
+# set rather than continuing its version line. 1.0.1: ci.yml gains the
+# test-timing / quality-metrics summary steps and explicit pdo_sqlite + pcov.
+version: "1.0.1"
+files:
+  # PHP-CS-Fixer coding-standard baseline (peer of biome.json). text: the file
+  # is executable PHP, so drift compares its normalized text and never loads or
+  # evaluates it. Repo-local rules go in .php-cs-fixer.php, which PHP-CS-Fixer
+  # reads in preference to the .dist file.
+  - path: .php-cs-fixer.dist.php
+    version: "1.0.0"
+    hash: "sha256:16bef77b798a9db33a37f302a7ab3b2d5fb76e53b137ec0b193d6d590bd7bce5"
+    matcher: text
+
+  # Strict PHPStan baseline (peer of tsconfig.base.json). text: NEON is not
+  # YAML (tabs, entities) and trellis-php ships no NEON parser; repo additions
+  # go in phpstan.neon, which includes this file.
+  - path: phpstan.neon.dist
+    version: "1.0.0"
+    hash: "sha256:cfc35fbf67ec43c4269ff3b6c22a8b6304778cae1811717db68f04a3dd5c82a0"
+    matcher: text
+
+  # PHPUnit/Pest runner config (peer of bunfig.toml). text: XML has no subset
+  # matcher; repo-local overrides go in phpunit.xml, read in preference.
+  - path: phpunit.xml.dist
+    version: "1.0.0"
+    hash: "sha256:0894c7e4a11bec17b2a6bd404be1326206475be4a32e490ec31cb0112e7fc447"
+    matcher: text
+
+  # jscpd copy-paste-detection config (PHP format). json-subset: thresholds/
+  # patterns are the canonical floor; repos may add keys.
+  - path: .jscpd.json
+    version: "1.0.0"
+    hash: "sha256:ed0af5e8641331c6738d2143a7cc06d1bdfa7556c98f29816918caafdfa4f673"
+    matcher: json-subset
+
+  # CI workflow running check:all parity on PHP (setup-php with pdo_sqlite +
+  # pcov, composer), then the JUnit/Clover reporters, the always-run timing and
+  # quality-metrics summaries, and artifact uploads. text: YAML workflow
+  # compared as normalized text (step ordering/anchors make subset matching
+  # brittle).
+  - path: .github/workflows/ci.yml
+    version: "1.0.1"
+    hash: "sha256:4a0631d9f6caf7d07cbfe7bded305b6ab8cdc974c1cd52061f57ced6ee61dfeb"
+    matcher: text
+
+  # Dependabot config (composer + github-actions) with release-age cooldown.
+  # yaml-subset: the cooldown baseline is canonical.
+  - path: .github/dependabot.yml
+    version: "1.0.0"
+    hash: "sha256:fa9fe64a328fb3d77a36fa8959018c20f1bad8d7b956d48de0324b7526131099"
+    matcher: yaml-subset
+
+  # Agent entry point. template: section/heading structure is canonical, not
+  # byte content — repos fill in repo-specific tokens.
+  - path: AGENTS.md
+    version: "1.0.0"
+    hash: "sha256:3f576af3fa90dcaf180e9e900b0b34c24d411cd7e5573ec5a36ab5ff71baa761"
+    matcher: template
+
+  # Pre-commit gate (composer lint + composer analyse). exact: a fixed hook that
+  # must be byte-identical across repos to keep the gate uniform.
+  - path: scripts/hooks/pre-commit
+    version: "1.0.0"
+    hash: "sha256:aca899da5fbe6a77d1406fc2a88067c3c867484ba72c0d9257e144b76f94e5eb"
+    matcher: exact

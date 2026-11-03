@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_sqlite, pcov
+          coverage: pcov
+          tools: composer:v2
+
+      - name: Validate composer.json
+        run: composer validate --strict
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      # Run the exact aggregate gate the pre-commit hook and `composer
+      # check:all` run locally. Verbatim invocation is the contract: CI must
+      # not drift from the local gate. `check:all` already covers lint,
+      # static analysis, tests, AGENTS.md, dups, and deps.
+      - name: Aggregate quality checks (check:all parity)
+        run: composer check:all
+
+      # Re-run the suite with the CI reporters to emit the JUnit + Clover
+      # artifacts the report steps and uploads below consume.
+      - name: Run tests (CI reporters)
+        run: composer test:ci
+
+      - name: Test timing summary
+        if: always()
+        run: composer report:test-timing
+
+      - name: Code-quality metrics summary
+        if: always()
+        run: composer report:quality-metrics
+
+      - name: Upload test results artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phpunit-junit
+          path: test-results/junit.xml
+          if-no-files-found: warn
+
+      - name: Upload coverage artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phpunit-coverage
+          path: coverage/clover.xml
+          if-no-files-found: warn

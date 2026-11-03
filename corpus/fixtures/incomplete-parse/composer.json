@@ -1,0 +1,10 @@
+{
+    "name": "trellis-corpus/incomplete-parse",
+    "type": "project",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Corpus\\IncompleteParse\\": "src/"
+        }
+    }
+}

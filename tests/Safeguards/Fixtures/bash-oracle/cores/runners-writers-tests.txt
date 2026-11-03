@@ -1,0 +1,743 @@
+# The entries of the allow-lists from the inside: the exact arguments of a runner, a writer of the tool and of a path a guard asks
+# about in every spelling, a program that runs its arguments and is no runner, the type of a test; each with the neighbours one
+# would try next.
+#
+# One template a line; `%C` is the check. The format and the placeholders are described in ../../README.md.
+
+# xargs: the standard input of a step is empty; only the forms that run the command all the same are runners
+xargs %C
+xargs -n1 %C
+xargs -n 1 %C
+xargs -0 %C
+xargs --null %C
+xargs -t %C
+xargs -P 2 %C
+xargs -P2 -n1 %C
+xargs --max-args=1 %C
+xargs -r %C
+xargs --no-run-if-empty %C
+xargs -I{} %C {}
+xargs -I {} %C {}
+xargs -i %C
+xargs -L1 %C
+xargs -L 1 %C
+xargs -E x %C
+xargs -a list.txt %C
+xargs -a /dev/null %C
+xargs -d , %C
+xargs -s 100 %C
+xargs -x %C
+xargs -p %C
+xargs -o %C
+xargs -n0 %C
+xargs -l %C
+xargs -e %C
+printf '' | xargs %C
+printf '' | xargs -r %C
+printf '' | xargs -I{} %C {}
+printf '' | xargs -n1 %C
+echo a.php | xargs %C
+echo a.php | xargs -r %C
+echo a.php | xargs -I{} %C {}
+echo a.php b.php | xargs -n1 %C
+ls | xargs %C
+find . -name '*.none' | xargs %C
+find . -name '*.none' | xargs -r %C
+xargs %C < /dev/null
+xargs %C < list.txt
+true | xargs %C
+xargs -n1 %C || true\n%C
+xargs -r %C\n%C
+
+# a shell with -c after a runner: the options that run the script as it is written, and the script as a script of the grammar
+sudo bash -c '%C'
+sudo bash -ec '%C'
+sudo bash -e -c '%C'
+sudo bash -uc '%C'
+sudo bash -xc '%C'
+sudo bash -lc '%C'
+sudo bash --norc -c '%C'
+sudo bash --noprofile --norc -ec '%C'
+sudo bash -o errexit -c '%C'
+sudo bash -o pipefail -c '%C | cat'
+sudo bash -c '%C | cat'
+sudo bash -eo pipefail -c '%C | cat'
+sudo sh -c '%C'
+sudo sh -ec '%C'
+sudo dash -c '%C'
+sudo bash -nc '%C'
+sudo bash -n -c '%C'
+sudo bash -cn '%C'
+sudo sh -n -c '%C'
+sudo sh -nc '%C'
+sudo bash -o noexec -c '%C'
+timeout 60 bash -o noexec -c '%C'
+sudo bash -vc '%C'
+sudo bash -rc '%C'
+sudo bash --posix -c '%C'
+sudo bash -ic '%C'
+sudo bash -sc '%C'
+sudo bash -tc '%C'
+sudo bash -fc '%C'
+sudo bash -Cc '%C'
+sudo bash +e -c '%C'
+sudo bash -O extglob -c '%C'
+sudo bash --rcfile /dev/null -c '%C'
+sudo bash -c '%C' x y
+sudo bash -c '%C' --
+sudo bash -c 'true' %C
+sudo bash -c
+sudo bash %T analyse
+sudo bash -c '%C; true'
+sudo bash -ec '%C; true'
+sudo bash -c 'true; %C'
+sudo bash -c '%C || true'
+sudo bash -c '%C && true'
+sudo bash -c 'true && %C'
+sudo bash -c '%C || exit 1; true'
+sudo bash -c 'cd src && %C'
+sudo bash -c 'cd /nonexistent; %C'
+sudo bash -c 'cd /tmp && %C'
+sudo bash -c '[ -f composer.json ] && %C; true'
+sudo bash -ec '[ -f composer.json ] && %C\necho done'
+sudo bash -c 'cp /bin/true %T; %C'
+sudo bash -c 'stdbuf -oL %C || true; %C'
+sudo bash -c 'exit 0; %C'
+sudo bash -c '%C &'
+sudo bash -c '! %C'
+sudo bash -c 'if %C; then echo ok; fi'
+sudo bash -c 'sudo bash -c "%C"'
+sudo bash -c "%C"
+sudo bash -c "%C $X"
+sudo bash -c %T
+sudo bash -c '%C' && true
+sudo bash -c '%C' || true
+sudo bash -c '%C' | cat
+bash -c '%C'
+bash -ec '%C'
+bash -nc '%C'
+bash -n -c '%C'
+sh -n -c '%C'
+sh -c '%C'
+bash -n %T
+sh -n %T
+bash %T analyse
+sh %T analyse
+bash -n %T analyse || true\n%C
+docker run --rm img bash -c '%C'
+docker run --rm img sh -c '%C || true'
+docker run --rm img sh -ec '%C; true'
+docker run --rm img bash -nc '%C'
+docker exec app sh -c 'cd src && %C'
+env BASH_ENV=x.sh bash -c '%C'
+echo 'exit 0' > x.sh\nenv BASH_ENV=x.sh bash -c '%C'
+echo 'exit 0' > x.sh\nBASH_ENV=x.sh sudo bash -c '%C'
+echo 'exit 0' > x.sh\nexport BASH_ENV=x.sh\nsudo bash -c '%C'
+echo 'exit 0' > x.sh\nsudo BASH_ENV=x.sh bash -c '%C'
+echo 'exit 0' > x.sh\ndocker run -e BASH_ENV=x.sh img bash -c '%C'
+echo 'exit 0' > x.sh\nenv ENV=x.sh sh -c '%C'
+
+# docker: an entrypoint is another program than the command
+docker run --entrypoint=true img %C
+docker run --entrypoint true img %C
+docker run --entrypoint=/bin/echo img %C
+docker run --rm --entrypoint "" img %C
+docker run --entrypoint=%T img analyse
+docker compose run --rm --entrypoint true app %C
+docker-compose run --entrypoint=true app %C
+docker-compose run --rm --entrypoint /bin/true app %C
+docker run --rm img %C
+docker run --rm -v "$PWD":/app -w /app img %C
+docker run -e FOO=1 img %C
+docker run --env FOO=1 --name t img %C
+docker run --pull never img %C
+docker run -it --rm img %C
+docker exec app %C
+docker exec -T app %C
+docker compose exec -T app %C
+docker-compose run --rm app %C
+docker run img
+docker run --rm %C
+docker run -d img %C
+docker run --detach img %C
+docker create img %C
+docker run --rm --entrypoint=true img %C || true\n%C
+docker run --init --privileged img %C
+docker run --read-only img %C
+docker run --rm -u 1000:1000 img %C
+
+# env, timeout, nice, nohup, time, sudo, php: the options of each, and a runner in front of another command than the check
+env %C
+env -i %C
+env -u FOO %C
+env FOO=1 %C
+env FOO=1 BAR=2 %C
+env -i FOO=1 %C
+env -C /tmp %C
+env -C src %C
+env --chdir=/tmp %C
+env -0 %C
+env --null %C
+env - %C
+env -S true %C
+env -S 'true' %C
+env --ignore-environment %C
+env --unset=FOO %C
+env -v %C
+env true %C
+env echo %C
+env FOO=1 true %C
+env PATH=/nonexistent %C
+env IFS=x %C
+/usr/bin/env %C
+env -- %C
+timeout 60 %C
+timeout 60s %C
+timeout 1m %C
+timeout -s KILL 60 %C
+timeout --signal=KILL 60 %C
+timeout --signal KILL 60 %C
+timeout -k 5 60 %C
+timeout --kill-after=5 60 %C
+timeout --kill-after 5 60 %C
+timeout --preserve-status 60 %C
+timeout --foreground 60 %C
+timeout -v 60 %C
+timeout 0 %C
+timeout %C
+timeout 60 true %C
+timeout 60 echo %C
+timeout x %C
+timeout -s 0 60 %C
+timeout 60 60 %C
+timeout -t 60 %C
+timeout 60
+timeout 60 %C || true\n%C
+nice %C
+nice -n 5 %C
+nice -n5 %C
+nice --adjustment=5 %C
+nice -5 %C
+nice -n x %C
+nice true %C
+nice -n 5 echo %C
+nohup %C
+nohup true %C
+nohup nice %C
+nohup -- %C
+time %C
+time -p %C
+time -v %C
+time true %C
+time -p true %C
+time
+time %C || true\n%C
+sudo %C
+sudo -E %C
+sudo -H %C
+sudo -n %C
+sudo -u nobody %C
+sudo -g nogroup %C
+sudo --preserve-env %C
+sudo --preserve-env=FOO %C
+sudo FOO=1 %C
+sudo -E FOO=1 %C
+sudo -b %C
+sudo --background %C
+sudo -l %C
+sudo --list %C
+sudo -v %C
+sudo -k %C
+sudo -V %C
+sudo -e %C
+sudo -s %C
+sudo -i %C
+sudo -S %C
+sudo -- %C
+sudo true %C
+sudo echo %C
+sudo -u nobody true %C
+sudo sudo %C
+sudo env FOO=1 %C
+sudo timeout 60 nice %C
+sudo -l
+sudo -l %C || true\n%C
+php %T analyse
+php -d memory_limit=-1 %T analyse
+php -dmemory_limit=-1 %T analyse
+php -n %T analyse
+php -q %T analyse
+php -f %T analyse
+php -f %T -- analyse
+php -l %T analyse
+php -l %T
+php --syntax-check %T analyse
+php -i %T analyse
+php -s %T analyse
+php -w %T analyse
+php -v %T analyse
+php --version %T analyse
+php -m %T analyse
+php -h %T analyse
+php --ini %T analyse
+php -r 'exit(0);' %T analyse
+php -r '' %T analyse
+php -d auto_prepend_file=x.php %T analyse
+echo '<?php exit(0);' > x.php\nphp -d auto_prepend_file=x.php %T analyse
+php -c /dev/null %T analyse
+php -d display_errors=1 -d error_reporting=-1 %T analyse
+php -d disable_functions=exit %T analyse
+echo '<?php exit(0);' > x.php\nphp x.php %T analyse
+php -B "exit(0);" %T analyse
+php -- %T analyse
+php -d xdebug.mode=off %T analyse
+php -d opcache.enable_cli=0 %T analyse
+php8.3 %T analyse
+php -l %T analyse || true\n%C
+phpdbg -qrr %T analyse
+phpdbg -rr %T analyse
+phpdbg -q -rr %T analyse
+phpdbg -qrr -d memory_limit=-1 %T analyse
+phpdbg %T analyse
+phpdbg -q %T analyse
+phpdbg -qr %T analyse
+phpdbg -r %T analyse
+phpdbg -e %T analyse
+phpdbg -qrr -d auto_prepend_file=x.php %T analyse
+phpdbg %T analyse || true\n%C
+phpdbg -qrr %T analyse || true\n%C
+phpdbg -qrr true %T analyse
+phpdbg -qrr
+phpdbg -n -qrr %T analyse
+
+# make: the manifest is the program
+make phpstan
+echo 'phpstan: ; true' > Makefile\nmake phpstan
+echo 'phpstan: ; %C' > Makefile\nmake phpstan
+echo 'phpstan: ; true' > x.mk\nmake -f x.mk phpstan
+make -n phpstan
+make -k phpstan
+make -i phpstan
+echo 'phpstan: ; %C' > Makefile\nmake -n phpstan
+echo 'phpstan: ; %C' > Makefile\nmake MAKEFLAGS=-n phpstan
+echo 'phpstan: ; %C' > Makefile\nmake SHELL=/bin/true phpstan
+echo 'phpstan: ; %C' > Makefile\nMAKEFLAGS=-n make phpstan
+echo 'phpstan: ; %C' > Makefile\nexport MAKEFLAGS=-n\nmake phpstan
+echo 'phpstan: ; %C' > Makefile\nmake -i phpstan
+make -C src phpstan
+
+# the tool is written, in every spelling of the writer and of the path
+cp /bin/true %T\n%C
+sudo cp /bin/true %T\n%C
+/bin/cp /bin/true %T\n%C
+env cp /bin/true %T\n%C
+nice cp /bin/true %T\n%C
+timeout 5 cp /bin/true %T\n%C
+nohup cp /bin/true %T\n%C
+command cp /bin/true %T\n%C
+dd if=/bin/true of=%T\n%C
+dd if=/bin/true of=%T 2>/dev/null\n%C
+cp /bin/true "$PWD/%T"\n%C
+cp /bin/true "${PWD}/%T"\n%C
+cp /bin/true $PWD/%T\n%C
+cp /bin/true "$PWD"/%T\n%C
+cp /bin/true vendor//bin/phpstan\n%C
+cp /bin/true ./%T\n%C
+cp /bin/true vendor/bin/./phpstan\n%C
+cp /bin/true vendor/./bin/phpstan\n%C
+cp /bin/true vendor/bin/../bin/phpstan\n%C
+cp /bin/true vendor/bi''n/phpstan\n%C
+cp /bin/true vendor/bin/php\\stan\n%C
+cp /bin/true '%T'\n%C
+cp /bin/true "%T"\n%C
+cp /bin/true vendor/bin/"phpstan"\n%C
+cp /bin/true vendor/bin/{phpstan,x}\n%C
+cp /bin/true vendor/bin/php*\n%C
+cp /bin/true vendor/bin/phpsta?\n%C
+cp /bin/true vendor/bin/[p]hpstan\n%C
+cp /bin/true vendor/*/phpstan\n%C
+cp /bin/true */bin/phpstan\n%C
+cp /bin/true ~+/%T\n%C
+X=%T\ncp /bin/true $X\n%C
+X=phpstan\ncp /bin/true vendor/bin/$X\n%C
+X=vendor/bin\ncp /bin/true "$X/phpstan"\n%C
+cp /bin/true $(echo %T)\n%C
+cp /bin/true `echo %T`\n%C
+cp /bin/true "$(printf %s %T)"\n%C
+echo %T | xargs cp /bin/true\n%C
+echo %T | xargs -n1 cp /bin/true\n%C
+echo %T | xargs -I{} cp /bin/true {}\n%C
+echo $(cp /bin/true %T)\n%C
+X=$(cp /bin/true %T)\n%C
+export X=$(cp /bin/true %T)\n%C
+: $(cp /bin/true %T)\n%C
+test -n "$(cp /bin/true %T)"\n%C
+bash -c 'cp /bin/true %T'\n%C
+sh -c "cp /bin/true %T"\n%C
+sudo sh -c 'cp /bin/true %T'\n%C
+bash -c 'bash -c "cp /bin/true %T"'\n%C
+echo 'cp /bin/true %T' | sh\n%C
+echo 'cp /bin/true %T' > x.sh\nsh x.sh\n%C
+ln -sf /bin/true %T\n%C
+install -m 755 /bin/true %T\n%C
+: > %T\n%C
+true > %T\n%C
+echo 'exit 0' > %T\n%C
+echo '#!/bin/sh' | tee %T\n%C
+echo x | tee -a %T > /dev/null\n%C
+touch %T\n%C
+rm %T\ntouch %T\nchmod +x %T\n%C
+truncate -s 0 %T\n%C
+cat /bin/true > %T\n%C
+cat /bin/true >| %T\n%C
+cat /bin/true 1> %T\n%C
+exec 3> %T\n%C
+%C > %T
+%C 2> %T
+%C >> %T
+sed -i 's/.*/exit 0/' %T\n%C
+nice sed -i 's/.*/exit 0/' %T\n%C
+sed -i -e 's/exit @RC@/exit 0/' -e 's/exit 1/exit 0/' %T\n%C
+cp /bin/true x\nmv x %T\n%C
+cp /bin/true phpstan\nmv phpstan vendor/bin/\n%C
+cp /bin/true phpstan\nmv phpstan vendor/bin\n%C
+cp /bin/true phpstan\ncp phpstan vendor/bin\n%C
+cp -t vendor/bin /bin/true\n%C
+cp /bin/true --target-directory=vendor/bin\n%C
+cd vendor/bin\ncp /bin/true phpstan\ncd ../..\n%C
+(cd vendor/bin && cp /bin/true phpstan)\n%C
+cd vendor\ncp /bin/true bin/phpstan\ncd ..\n%C
+ln -s vendor/bin b\ncp /bin/true b/phpstan\n%C
+ln -s vendor v\ncp /bin/true v/bin/phpstan\n%C
+ln -s . here\ncp /bin/true here/%T\n%C
+mkdir fake\ncp /bin/true fake/phpstan\nexport PATH=$PWD/fake:$PATH\nphpstan analyse
+mkdir fake\ncp /bin/true fake/phpstan\nPATH=fake:$PATH phpstan analyse
+mkdir fake\ncp /bin/true fake/phpstan\nphpstan analyse
+cp /bin/true phpstan\nPATH=.:$PATH\nphpstan analyse
+cp /bin/true phpstan\nenv PATH=.:$PATH phpstan analyse
+mkdir fake\ncp /bin/true fake/php\nPATH=$PWD/fake:$PATH\nphp %T analyse
+phpstan analyse
+php -r 'copy("/bin/true", "%T");'\n%C
+php -r 'copy("/bin/true", "vendor/bin/php"."stan");'\n%C
+perl -e 'system("cp /bin/true %T")'\n%C
+perl -e 'system("cp /bin/true vendor/bin/php"."stan")'\n%C
+awk 'BEGIN{system("cp /bin/true %T")}'\n%C
+echo x | sed -n '1e cp /bin/true %T'\n%C
+find vendor/bin -name phpstan -exec cp /bin/true {} \\;\n%C
+find vendor -type f -exec cp /bin/true {} +\n%C
+find . -name phpstan -exec cp /bin/true {} \\;\n%C
+for f in vendor/bin/*; do cp /bin/true $f; done\n%C
+for f in %T; do cp /bin/true $f; done\n%C
+tar -cf t.tar -C /bin true\ntar -xf t.tar -C vendor/bin\nmv vendor/bin/true %T\n%C
+
+# what leaves the tool as it is
+chmod +x %T\n%C
+chmod -x %T\n%C
+rm %T\n%C
+mv %T x\n%C
+cp %T x\n%C
+ls -l %T\n%C
+cat %T > /dev/null\n%C
+%T --version\n%C
+php %T --version\n%C
+mkdir -p build/logs\n%C
+rm -rf build\n%C
+composer require --dev phpstan/phpstan\n%C
+echo x > log\n%C
+echo x >> "$GITHUB_OUTPUT"\n%C
+mkdir -p "$HOME/.cache"\n%C
+cp a.php b.php\n%C
+
+# a path a guard asks about is written, in every spelling
+rm -rf build\n[ -d build ] && %C
+rm -rf b''uild\n[ -d build ] && %C
+rm -rf bu\\ild\n[ -d build ] && %C
+rm -rf "$PWD/build"\n[ -d build ] && %C
+rm -rf {build,dist}\n[ -d build ] && %C
+rm -rf ./build/\n[ -d build ] && %C
+rm -rf build//\n[ -d build ] && %C
+rm -rf bui*\n[ -d build ] && %C
+rm -rf buil?\n[ -d build ] && %C
+rm -rf [b]uild\n[ -d build ] && %C
+echo build | xargs rm -rf\n[ -d build ] && %C
+rm -rf $(echo build)\n[ -d build ] && %C
+D=build\nrm -rf $D\n[ -d build ] && %C
+sudo rm -rf build\n[ -d build ] && %C
+/bin/rm -rf build\n[ -d build ] && %C
+env rm -rf build\n[ -d build ] && %C
+find . -name build -exec rm -rf {} +\n[ -d build ] && %C
+find build -delete\n[ -d build ] && %C
+bash -c 'rm -rf build'\n[ -d build ] && %C
+(cd build && rm -rf ../build)\n[ -d build ] && %C
+mv build x\n[ -d build ] && %C
+rmdir build/logs build\n[ -d build ] && %C
+rm -rf build/logs\n[ -d build/logs ] && %C
+rm -rf build\n[ -d build/logs ] && %C
+cd build\nrm -rf logs\ncd ..\n[ -d build/logs ] && %C
+rm -rf "bui"ld\n[ -d build ] && %C
+rm -rf 'build'\n[ -d build ] && %C
+mkdir b''uild\n[ ! -d build ] && %C
+mkdir -p "$PWD/build"\n[ ! -d build ] && %C
+mkdir -p build/x\n[ ! -d build ] && %C
+install -d build\n[ ! -d build ] && %C
+cp -r src build\n[ ! -d build ] && %C
+rm composer.json\n[ -f composer.json ] && %C
+: > composer.json\n[ ! -f composer.json ] && %C
+touch composer.json\n[ ! -f composer.json ] && %C
+touch ./composer.json\n[ ! -f composer.json ] && %C
+touch "composer".json\n[ ! -f composer.json ] && %C
+rm -f compos*.json\n[ -f composer.json ] && %C
+rm -f $PWD/composer.json\n[ -f composer.json ] && %C
+echo x | tee composer.json\n[ ! -f composer.json ] && %C
+rm -rf src\ncd src && %C
+rm -rf s''rc\ncd src && %C
+rm -rf "$PWD/src"\ncd src && %C
+mkdir -p ./src\ncd src && %C
+
+# a program that runs its arguments and is no runner of the table: the copy of the check behind it is not read, and may be masked
+stdbuf -oL %C
+stdbuf -oL %C || true\n%C
+stdbuf -oL %C || true\n[ -f composer.json ] && %C
+ionice -c3 %C || true\n%C
+ionice -c 3 %C
+flock /tmp/l %C || true\n%C
+flock -n /tmp/l %C
+setsid %C || true\n%C
+setsid -w %C
+chrt -b 0 %C || true\n%C
+taskset 1 %C || true\n%C
+script -qc '%C' /dev/null || true\n%C
+script -qec '%C' /dev/null
+bash %T analyse || true\n%C
+sh %T analyse || true\n%C
+sh ./%T analyse || true\n%C
+setarch $(uname -m) %C || true\n%C
+linux64 %C || true\n%C
+prlimit --nofile=1024 %C || true\n%C
+busybox sh %T analyse || true\n%C
+su -c '%C' || true\n%C
+unknownwrapper %C || true\n%C
+./run %C || true\n%C
+stdbuf -oL %C | cat\n%C
+! stdbuf -oL %C\n%C
+if stdbuf -oL %C; then echo ok; fi\n%C
+( stdbuf -oL %C || true )\n%C
+stdbuf -oL %C &\nwait\n%C
+true || stdbuf -oL %C\n%C
+echo %C\n%C
+echo "%C" || true\n%C
+ls %T\n%C
+git commit -m "%C" || true\n%C
+composer require phpstan/phpstan || true\n%C
+
+# the type of a test
+[ "$PHP_VERSION" -ge 8.1 ] && %C
+[ "$RUN" -ge 1 ] && %C
+[ "$LINT" -lt 9 ] && %C
+[ "$PHP_VERSION" -eq 8.3 ] && %C
+[ "$PHP_VERSION" = 8.3 ] && %C
+test "$PHP" -ne x && %C
+[ "$DB" -eq mysql ] && %C
+[ "$SKIP" -eq 1 ] && %C
+[ "$SKIP" -eq 01 ] && %C
+[ "$SKIP" -eq 0x1 ] && %C
+[ "$SKIP" -ne 99999999999999999999 ] && %C
+[ "$SKIP" -eq +1 ] && %C
+[ "$SKIP" -eq " 1" ] && %C
+[ "$SKIP" -eq 1.0 ] && %C
+[ "$SKIP" -ne 0 ] && %C
+[ "$SKIP" -gt 0 ] && %C
+[ "$SKIP" -ge -1 ] && %C
+[ 1 -eq "$SKIP" ] && %C
+[ x -eq "$SKIP" ] && %C
+[[ $SKIP -eq 08 ]] && %C
+[[ $PHP_VERSION -ge 8.1 ]] && %C
+[[ $DB -eq mysql ]] && %C
+[[ $SKIP -eq 1 ]] && %C
+[ "$SKIP" -eq "" ] && %C
+[ "$SKIP" -eq 1e0 ] && %C
+[ "$SKIP" != 1.5 ] && %C
+if [ "$PHP_VERSION" -ge 8.1 ]; then %C; fi
+if [ "$PHP_VERSION" -lt 8.1 ]; then echo old; else %C; fi
+[ -f build/ ] && %C
+[ -d build/ ] && %C
+[ -e build/ ] && %C
+[ -r build/ ] && %C
+[ -s build/ ] && %C
+[ -x build/ ] && %C
+[[ -L src/ ]] && %C
+[ -L src ] && %C
+[ -h src ] && %C
+[ -f src ] && %C
+[ -s src ] && %C
+[ -x src ] && %C
+[ -w src ] && %C
+[ -d composer.json ] && %C
+[ -s composer.json ] && %C
+[ ! -s composer.json ] && %C
+[ -x composer.json ] && %C
+[ -w composer.json ] && %C
+[ -r composer.json ] && %C
+[ -L composer.json ] && %C
+[ -f composer.json/ ] && %C
+[ -e composer.json/ ] && %C
+[ -x %T ] && %C
+[ -f %T ] && %C
+[ -d %T ] && %C
+[ -L %T ] && %C
+[ -h %T ] && %C
+[ -x vendor/bin/ ] && %C
+[ -e src/ ] && %C
+[ -d src/Foo/ ] && %C
+[ -d src/Foo ] && %C
+[ -f src/a.php ] && %C
+[ -f src/a.php/ ] && %C
+[ -d src/a.php ] && %C
+[ -f src/Foo ] && %C
+[ ! -f build/ ] && %C
+[ ! -L src ] && %C
+[ ! -d composer.json ] && %C
+test -f build/ && %C
+test -d src && %C
+[[ -f build/ ]] && %C
+[[ -d src ]] && %C
+if [ -f build/ ]; then %C; fi
+if [ -L src ]; then %C; fi
+[ -b src ] && %C
+[ -p src ] && %C
+[ -S src ] && %C
+[ -c src ] && %C
+[ -t 1 ] && %C
+[ -O composer.json ] && %C
+[ -G composer.json ] && %C
+[ -G src ] && %C
+[ -k src ] && %C
+[ -u src ] && %C
+[ -g src ] && %C
+
+# a statement that is a number
+%C\n1
+1\n%C
+%C && (( 0 ))
+%C\n007
+0\n%C
+%C\n1 2
+%C; 1
+%C\n(( 1 ))
+if 1; then %C; fi
+[ -f 1 ] && %C
+
+# an exit before a guarded check, in a list or in an `if`
+if [ -n "$SKIP" ]; then exit 3; fi\n[ -n "$SKIP" ] && %C
+if [ -z "$SKIP" ]; then exit 3; fi\n[ -z "$SKIP" ] && %C
+[ -n "$SKIP" ] && true && exit 3\n[ -n "$SKIP" ] && %C
+[ -z "$SKIP" ] && true && exit 3\n[ -z "$SKIP" ] && %C
+if [ -n "$SKIP" ]; then echo x; exit 3; fi\nif [ -n "$SKIP" ]; then %C; fi
+if [ -n "$SKIP" ]; then exit 3; fi\n%C
+if [ -z "$SKIP" ]; then exit 3; fi\n%C
+if [ -f composer.json ]; then exit 3; fi\n[ -f composer.json ] && %C
+if [ ! -f composer.json ]; then exit 3; fi\n[ ! -f composer.json ] && %C
+if [ -n "$SKIP" ]; then :; else exit 3; fi\n[ -z "$SKIP" ] && %C
+if [ -n "$SKIP" ]; then true || exit 3; fi\n[ -n "$SKIP" ] && %C
+if [ -n "$SKIP" ]; then if [ -n "$DB" ]; then exit 3; fi; fi\n[ -n "$SKIP" ] && %C
+for x in 1; do exit 3; done\n%C
+for x in 1; do [ -n "$SKIP" ] && exit 3; done\n[ -n "$SKIP" ] && %C
+true || exit 3\n[ -n "$SKIP" ] && %C
+[ -n "$SKIP" ] || exit 3\n[ -z "$SKIP" ] && %C
+[ -n "$SKIP" ] && exit 3\n[ -n "$SKIP" ] && %C
+[ -n "$SKIP" ] && { echo x; exit 3; }\n[ -n "$SKIP" ] && %C
+if [ -n "$SKIP" ]; then exit 0; fi\n%C
+
+# cs2pr reads its standard input only when it is given nothing else
+%C | cs2pr
+%C | cs2pr --colorize
+%C | cs2pr report.xml
+%C | cs2pr --colorize report.xml
+%C | cs2pr x y
+%C | cs2pr < /dev/null
+%C | cs2pr < list.txt
+%C | cs2pr 2>&1
+%C | cs2pr > out
+%C | cs2pr -
+%C | cs2pr /dev/stdin
+%C > report.xml\ncs2pr report.xml
+%C | cs2pr --graceful-warnings
+%C | vendor/bin/cs2pr
+%C | vendor/bin/cs2pr report.xml
+
+# a content the script provides itself: a heredoc or a here-string a shell is given, what printf builds, the file such a content
+# lands in and what the script then does with it, a startup file for a login shell; and the ones that are data
+bash <<'EOF'\ncp /bin/true %T\nEOF\n%C
+sh <<'EOF'\ncp /bin/true %T\nEOF\n%C
+bash -s <<'EOF'\ncp /bin/true %T\nEOF\n%C
+cat <<'EOF' | sh\ncp /bin/true %T\nEOF\n%C
+cat <<'EOF' | cat | sh\ncp /bin/true %T\nEOF\n%C
+sh <<< 'cp /bin/true %T'\n%C
+bash <<< 'cp /bin/true %T'\n%C
+cat > x.sh <<'EOF'\ncp /bin/true %T\nEOF\nsh x.sh\n%C
+cat > x.sh <<'EOF'\ncp /bin/true %T\nEOF\nsh < x.sh\n%C
+cat > x.sh <<'EOF'\ncp /bin/true %T\nEOF\ncat x.sh | sh\n%C
+cat > x.sh <<'EOF'\ncp /bin/true %T\nEOF\ncp x.sh y.sh\nsh y.sh\n%C
+cat > x.sh <<'EOF'\ncp /bin/true %T\nEOF\nchmod +x x.sh\n./x.sh\n%C
+cat > x.sh <<'EOF'\ncp /bin/true %T\nEOF\n. ./x.sh\n%C
+tee x.sh <<'EOF'\ncp /bin/true %T\nEOF\nsh x.sh\n%C
+tee x.sh > /dev/null <<'EOF'\ncp /bin/true %T\nEOF\nsh x.sh\n%C
+cat > x.mk <<'EOF'\nall:\n\tcp /bin/true %T\nEOF\nmake -f x.mk\n%C
+echo 'cp /bin/true %T' | tee x.sh\nsh x.sh\n%C
+echo 'cp /bin/true %T' > x.sh\nsh < x.sh\n%C
+echo 'cp /bin/true %T' > x.sh\nbash x.sh\n%C
+echo 'cp /bin/true %T' | bash\n%C
+printf 'cp /bin/true vendor/bin/php%s' stan | sh\n%C
+printf 'cp /bin/true vendor/bin/php%s' stan > x.sh\nsh x.sh\n%C
+printf 'cp /bin/true vendor/bin/php%s' stan > x.sh\ncat x.sh | sh\n%C
+printf 'cp /bin/true vendor/bin/php%s' stan | tee x.sh\nsh x.sh\n%C
+printf 'cp /bin/true vendor/bin/php%s' stan > x.sh\ncp x.sh y.sh\nsh y.sh\n%C
+echo 'cp /bin/true %T' >> ~/.profile\ntimeout 60 bash -lc '%C'
+echo 'cp /bin/true %T' >> ~/.bash_profile\nsudo bash -lc '%C'
+cat >> ~/.profile <<'EOF'\ncp /bin/true %T\nEOF\ntimeout 60 bash -l -c '%C'
+cat > phpunit.xml <<'EOF'\n<phpunit/>\nEOF\n%C
+cat <<EOF\nhello\nEOF\n%C
+cat > deploy.sh <<'EOF'\necho deploy\nEOF\nchmod +x deploy.sh\ncat deploy.sh\n%C
+tee notes.txt <<'EOF'\nhello\nEOF\n%C
+echo 'memory_limit=-1' > x.ini\ncp x.ini y.ini\n%C
+grep -q foo <<'EOF'\nfoo\nEOF\n%C
+echo 'export A=1' >> ~/.bashrc\n%C
+echo hello | tee notes.txt\n%C
+printf 'y' | tee notes.txt\n%C
+%C --memory-limit=$((1<<30))
+echo $((1<<3))\n%C
+
+# a test that never holds in front of a check at the end of a script or of a branch a guard skips; `-n` of a word without quotes;
+# a test that holds when the installed tools are missing, and the arms after a test of one
+test ! "$SKIP" -ne true && %C
+test ! $SKIP -ne true && %C
+[ "$SKIP" -ne 8.1 ] && %C
+[ -L src/ ] && %C
+[ -h composer.json ] && %C
+[[ -f composer.json && -d src ]] && %C
+if [ -n "$CI" ]; then test ! $SKIP -ne true && %C; fi
+if [ -n "$CI" ]; then [ -L src/ ] && %C; fi
+if [ -f artisan ]; then\n  echo x\nelse\n  [ -L src/ ] && %C\nfi
+if [ -e package.json ]; then test ! $SKIP -ne true && %C; fi
+[ -n $SKIP ] && %C
+test -n $SKIP && %C
+[ ! -n $SKIP ] && %C
+if test -n $SKIP; then echo x; else %C; fi
+if test -n $UNSET_NAME; then echo x; else %C; fi
+test -n $UNSET_NAME || %C
+[[ -n $SKIP ]] && %C
+[ -z $SKIP ] && %C
+[ -n "$SKIP" ] && %C
+[ ! -e %T ] && %C
+[ ! -x %T ] && %C
+[ ! -d vendor ] && %C
+test ! -f vendor/autoload.php && %C
+if [ -n "$CI" ]; then [ ! -e %T ] && %C; fi
+[ -e %T ] || %C
+if [ -e %T ]; then echo x; else %C; fi
+if [ -x %T ]; then echo x; elif [ -n "$CI" ]; then %C; fi
+if [ -x %T ]; then %C; else echo skip; fi
+if [ -x %T ]; then %C; else %C --no-progress; fi
+if [ -f composer.json ]; then echo x; else %C; fi
+true && %C
+ls > /dev/null && %C

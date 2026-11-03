@@ -1,0 +1,158 @@
+name: Release
+
+# Release workflow for Packagist. Packagist serves trellis-php straight from
+# the Git tags of this repository (GitHub webhook / Packagist integration), so
+# "publishing" is: gate the version, push a `vX.Y.Z` tag, and create the
+# GitHub release. There is no registry upload step and no npm.
+#
+# The version source of truth is `Trellis\Version::VERSION` in
+# src/Version.php (composer.json carries no "version" field; Packagist reads
+# tags). A release happens on a push to main whose VERSION has no tag yet, and
+# only when CHANGELOG.md's newest release heading (`## [X.Y.Z]`) matches it.
+#
+# Two jobs, so no project code ever runs next to a write token:
+# - `verify` installs the dependencies (Composer scripts included) and runs
+#   lint, static analysis and the tests with a read-only token that is not
+#   persisted in the checkout.
+# - `release` (needs `verify`) holds `contents: write`, installs nothing and
+#   runs no project code: it reads VERSION as text, validates it, and the
+#   token reaches only the two steps that push the tag and create the release.
+#
+# Both jobs run only on main: a manual dispatch from any other branch is a
+# no-op, so no unreviewed branch head is ever tagged (RUNBOOK §1).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "8.3"
+          coverage: none
+          tools: composer:v2
+
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - run: composer lint
+      - run: composer analyse
+      - run: composer test
+
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # VERSION is read as text (no PHP runs here) and must be plain X.Y.Z
+      # before it reaches a tag name, a git command or $GITHUB_OUTPUT.
+      - name: Check if version changed
+        id: version-check
+        run: |
+          VERSION=$(sed -n "s/^[[:space:]]*public const VERSION = '\([^']*\)';.*/\1/p" src/Version.php)
+          if ! printf '%s' "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::src/Version.php VERSION is not X.Y.Z"
+            exit 1
+          fi
+          if git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "Version $VERSION is already tagged, skipping."
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+            echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+            echo "Releasing $VERSION (no v$VERSION tag yet)."
+          fi
+
+      # Version gate: src/Version.php and CHANGELOG.md must agree before a tag
+      # is pushed. No CHANGELOG.md, or one with only `## [Unreleased]`, means
+      # nothing is released yet (notice only); a CHANGELOG whose newest
+      # release heading names another version fails.
+      - name: Verify version sync
+        if: steps.version-check.outputs.publish == 'true'
+        id: version-sync
+        env:
+          VERSION: ${{ steps.version-check.outputs.version }}
+        run: |
+          if [ ! -f CHANGELOG.md ]; then
+            echo "release=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No CHANGELOG.md yet — not releasing $VERSION."
+            exit 0
+          fi
+          NEWEST=$(grep -m1 -oP '^## \[\K[0-9]+\.[0-9]+\.[0-9]+[^\]]*' CHANGELOG.md || true)
+          if [ -z "$NEWEST" ]; then
+            echo "release=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::CHANGELOG.md has no release heading yet — not releasing $VERSION."
+            exit 0
+          fi
+          if [ "$NEWEST" != "$VERSION" ]; then
+            echo "::error::Version mismatch! src/Version.php=$VERSION CHANGELOG.md newest release=${NEWEST:-none}"
+            exit 1
+          fi
+          echo "release=true" >> "$GITHUB_OUTPUT"
+
+      # The checkout persisted no credentials: the token authenticates this one
+      # push only, the way actions/checkout would have configured it.
+      - name: Tag release
+        if: steps.version-sync.outputs.release == 'true'
+        env:
+          VERSION: ${{ steps.version-check.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git tag "v$VERSION"
+          AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$AUTH"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" push origin "v$VERSION"
+
+      - name: Extract changelog notes
+        if: steps.version-sync.outputs.release == 'true'
+        id: changelog
+        env:
+          VERSION: ${{ steps.version-check.outputs.version }}
+        run: |
+          # Extract the section for this version (between its heading and the next ## heading)
+          NOTES=$(awk '/^## \['"$VERSION"'\]/{found=1; next} found && /^## \[/{exit} found{print}' CHANGELOG.md)
+          # Trim leading/trailing blank lines
+          NOTES=$(echo "$NOTES" | awk 'NF{found=1} found{lines[++n]=$0} END{while(n>0 && lines[n]=="") n--; for(i=1;i<=n;i++) print lines[i]}')
+          if [ -n "$NOTES" ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            # Write to a temp file to avoid shell escaping issues
+            echo "$NOTES" > "$RUNNER_TEMP/release-notes.md"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "Warning: CHANGELOG entry for $VERSION is empty"
+          fi
+
+      - name: Create GitHub release
+        if: steps.version-sync.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version-check.outputs.version }}
+          NOTES_FOUND: ${{ steps.changelog.outputs.found }}
+        run: |
+          if [ "$NOTES_FOUND" = "true" ]; then
+            gh release create "v$VERSION" \
+              --title "v$VERSION" \
+              --notes-file "$RUNNER_TEMP/release-notes.md"
+          else
+            gh release create "v$VERSION" \
+              --title "v$VERSION" \
+              --generate-notes
+          fi

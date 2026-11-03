@@ -1,0 +1,197 @@
+# AGENTS.md
+
+> Template — copy to `<<REPO_NAME>>/AGENTS.md` and replace every `<<TOKEN>>`
+> placeholder with the repo-specific value before committing. Remove this
+> blockquote when done. This file is the canonical entry point for AI coding
+> agents working in `<<REPO_NAME>>`, following the
+> [agents.md](https://agents.md) convention.
+
+## Replaceable tokens
+
+| Token | Meaning | Example |
+|-------|---------|---------|
+| `<<REPO_NAME>>` | The repo's short name (matches its directory). | `ledger` |
+| `<<REPO_DESCRIPTION>>` | One-paragraph mission statement: what the repo does and who uses it. | `Git-native ledger for AI agents.` |
+| `<<PACKAGE_NAME>>` | The Composer package name (`vendor/name`). | `acme/ledger-cli` |
+| `<<PRIMARY_CLI>>` | The user-facing CLI binary (`vendor/bin/<name>`), if any. | `ledger` |
+| `<<TRACKER_PREFIX>>` | The repo-local debt-marker / issue tracker prefix (no trailing dash). | `ledger` |
+| `<<RUNTIME>>` | Runtime label. | `PHP 8.3` |
+| `<<LANG>>` | Primary language. | `PHP` |
+| `<<TEST_ROOT>>` | Directory the test runner discovers tests under. | `tests` |
+| `<<UPSTREAM_DOCS>>` | Optional pointer to long-form docs (SPEC.md / CLAUDE.md / nothing). | `SPEC.md` |
+
+## Mission
+
+`<<REPO_NAME>>` — `<<REPO_DESCRIPTION>>`
+
+State what `<<REPO_NAME>>` does in one paragraph: what problem it solves,
+who consumes it, what its single most important guarantee is. Avoid feature
+lists; favor the unique reason this repo exists.
+
+If `<<REPO_NAME>>` is part of a larger ecosystem, describe how it fits in
+two or three sentences. Link to the root CLAUDE.md or README if that context
+is documented elsewhere.
+
+## Commands
+
+All commands run from the repo root unless noted. `<<RUNTIME>>` and
+Composer 2 must be on PATH.
+
+```bash
+composer install              # install dependencies
+composer test                 # run all tests (Pest / PHPUnit)
+vendor/bin/pest <path/to/FileTest.php>  # run a single test file
+composer lint                 # php-cs-fixer check --diff (no writes)
+composer fix                  # php-cs-fixer fix (apply the coding standard)
+composer analyse              # phpstan analyse (phpstan.neon[.dist])
+composer check:all            # full quality-gate suite (see below)
+composer test:ci              # tests with JUnit + Clover coverage reporters
+```
+
+If `<<REPO_NAME>>` ships a CLI, also document the user-facing entry point:
+
+```bash
+vendor/bin/<<PRIMARY_CLI>> --help        # CLI top-level help
+vendor/bin/<<PRIMARY_CLI>> <command>     # the most-used command
+```
+
+### Quality gates
+
+`composer check:all` chains every gate CI also enforces:
+
+- `lint` — `php-cs-fixer check` against `.php-cs-fixer.dist.php`
+- `analyse` — `phpstan analyse` against `phpstan.neon.dist`
+- `test` — the test suite (`phpunit.xml.dist`)
+- `check:dups` — `npx jscpd` (duplicate-code detector, `.jscpd.json`)
+- `check:deps` — `composer validate --strict` and `composer audit`
+- `check:agents` — this file's references stay valid
+
+Budgets (coverage floors, baselines) ratchet in one direction only:
+coverage tightens upward, a PHPStan baseline only shrinks. Do not loosen a
+budget without filing `<<TRACKER_PREFIX>>-XXXX` and noting it in the commit
+body.
+
+## Conventions
+
+### Filenames & directories
+
+- PSR-4 autoloading: one class, interface, trait, or enum per file, named
+  `PascalCase.php` after the type it declares.
+- Directories mirror namespaces (`src/Http/Client.php` → class
+  `Vendor\Package\Http\Client`).
+- Tests are `<Name>Test.php` under `<<TEST_ROOT>>/`, mirroring `src/`.
+- YAML / NEON / JSON config keys keep the casing of their upstream schema.
+
+### Identifiers
+
+- `camelCase` for methods, functions, variables, properties.
+- `PascalCase` for classes, interfaces, traits, enums.
+- `SCREAMING_SNAKE_CASE` for class constants that are true constants.
+- Booleans read as predicates: `isOpen`, `hasPreview`.
+
+### PHP
+
+- `declare(strict_types=1);` in every file.
+- Native types on every parameter, return, and property; no untyped `mixed`
+  without narrowing (PHPStan level 9).
+- `final` classes and `readonly` properties by default.
+- PER Coding Style, 4-space indentation, 120-column soft limit
+  (PHP-CS-Fixer enforces).
+
+### Test naming
+
+- `describe('<unitUnderTest>')` + `test('verb-led behaviour description')`.
+- No `should`, no `it`.
+
+### Debt markers
+
+Every `TODO` / `FIXME` / `HACK` / `XXX` on a source line must carry a
+tracker reference on the same line. Accepted prefixes:
+
+- `<<TRACKER_PREFIX>>-XXXX` — repo-local tracker
+- `#NNN` — GitHub issue
+- A URL (any http link) — external reference
+
+CI fails on bare markers.
+
+### Log scrubbing
+
+Any structured logger in `<<REPO_NAME>>` must redact sensitive keys
+(`token`, `api_key`, `password`, `secret`, `authorization`,
+`set-cookie`). Add new redact paths in the same commit that introduces a
+new sensitive field.
+
+## Agent Workflow
+
+When an agent works in `<<REPO_NAME>>`, it should:
+
+1. **Prime context.** Read this file (`AGENTS.md`), `<<UPSTREAM_DOCS>>` if
+   present, and the most recent CHANGELOG entry to learn the current
+   release cadence.
+2. **Find unblocked work.** Use the repo's issue tracker (e.g.
+   `gh issue list`).
+3. **Make focused changes.** One concern per commit. Preserve existing
+   conventions — adapt, don't overwrite.
+4. **Run gates locally.** `composer lint && composer analyse &&
+   composer test && composer check:all` must all exit 0 before commit.
+5. **Pin debt markers.** Any new `TODO` / `FIXME` must reference a tracker
+   id created in the same change.
+6. **Commit & sync.** Commit message follows
+   `<area>: <summary>` (e.g. `quality: ratchet coverage floor`).
+7. **Record insights.** Note any convention discovered or failure
+   encountered where the project keeps such notes.
+
+### Session completion protocol
+
+Before ending a session:
+
+1. File issues for remaining work.
+2. Run `composer check:all`.
+3. Close finished issues.
+4. Record session insights.
+5. Push only when the user requests it; otherwise leave commits local.
+6. Verify `git status` is clean.
+
+## Testing & Validation Guidance
+
+### Per-change verification
+
+After every code change (before commit):
+
+```bash
+composer lint
+composer analyse
+composer test
+composer check:all
+```
+
+All four must exit 0. CI runs the same four — local greens are the
+contract.
+
+### Coverage discipline
+
+`composer test:ci` emits `coverage/clover.xml`; coverage floors only go
+**up**. Raising a floor when coverage improves is encouraged; lowering one
+requires a `<<TRACKER_PREFIX>>-XXXX` in the commit body explaining what
+tests were removed and why.
+
+### Tests live under `<<TEST_ROOT>>/`
+
+`phpunit.xml.dist` sets the test root. New tests mirror the class under
+test (`src/Foo/Bar.php` → `<<TEST_ROOT>>/Foo/BarTest.php`); fixtures live
+beside them under `Fixtures/`.
+
+### CI parity
+
+`.github/workflows/ci.yml` runs `composer check:all` and uploads
+`coverage/clover.xml` and `test-results/junit.xml`. Local `check:all`
+failures will break CI; do not push hoping CI will pass.
+
+## Further reading
+
+- `<<UPSTREAM_DOCS>>` — long-form design notes (if present)
+- `README.md` — user-facing pitch + install instructions
+- `CHANGELOG.md` — release history
+- `RUNBOOK.md` — release / triage / rollback procedure
+- `scripts/` — ratchet scripts and pre-commit hook
+- `.github/workflows/` — CI + (where applicable) release

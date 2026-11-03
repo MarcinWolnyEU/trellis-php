@@ -1,0 +1,685 @@
+gitlab-pcre-accept-eq => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ /^(*ACCEPT)zz$/'
+  script:
+    - %C
+===
+gitlab-pcre-fail-notmatch => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: '$CI_COMMIT_BRANCH !~ /(*FAIL)/'
+  script:
+    - %C
+===
+gitlab-pcre-F-notmatch => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: '$CI_COMMIT_BRANCH !~ /a(*F)/'
+  script:
+    - %C
+===
+gitlab-pcre-limit-match-raise => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ /(*LIMIT_MATCH=1000000)main/'
+  script:
+    - %C
+===
+gitlab: utf => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ /(*UTF)main/'
+  script:
+    - %C
+===
+gitlab: cr => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ /(*CR)main/'
+  script:
+    - %C
+===
+gitlab: nostartopt => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ /(*NO_START_OPT)main/'
+  script:
+    - %C
+===
+gitlab-pcre-possessive-never-notmatch => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: '$CI_COMMIT_BRANCH !~ /^a*+a$/'
+  script:
+    - %C
+===
+gitlab-pcre-possessive-plus => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ /^ma++in$/'
+  script:
+    - %C
+===
+gitlab: commit => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: '$CI_COMMIT_BRANCH !~ /(*COMMIT)zz/'
+  script:
+    - %C
+===
+gitlab: mark => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ /(*:x)main/'
+  script:
+    - %C
+===
+gitlab-pcre-dollar-newline => configured
+#file .gitlab-ci.yml
+variables:
+  X: "main\n"
+phpstan:
+  rules:
+    - if: '$X =~ /^main$/'
+  script:
+    - %C
+===
+gitlab-pcre-dollar-newline-block => configured
+#file .gitlab-ci.yml
+variables:
+  X: |
+    main
+phpstan:
+  rules:
+    - if: '$X =~ /^main$/'
+  script:
+    - %C
+===
+gitlab-pcre-dollar-newline-notmatch-never => configured
+#file .gitlab-ci.yml
+variables:
+  X: "main\n"
+phpstan:
+  rules:
+    - if: '$X !~ /^main$/'
+      when: never
+    - when: on_success
+  script:
+    - %C
+===
+gitlab-pcre-control-plain => structurally-wired
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ /^main$/'
+  script:
+    - %C
+===
+gitlab-pcre-double-quant => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ /^ma{1}{2}in$/'
+  script:
+    - %C
+===
+travis-pcre-accept => configured
+#file .travis.yml
+language: php
+if: branch =~ /^(*ACCEPT)zz$/
+script:
+  - %C
+===
+travis-pcre-possessive => configured
+#file .travis.yml
+language: php
+if: branch !~ /^a*+a$/
+script:
+  - %C
+===
+travis-pcre-branches-accept => configured
+#file .travis.yml
+language: php
+branches:
+  only:
+    - /^(*ACCEPT)zz$/
+script:
+  - %C
+===
+circleci-pcre-matches-accept => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+workflows:
+  w:
+    when:
+      matches: {pattern: "^(*ACCEPT)zz$", value: << pipeline.git.branch >>}
+    jobs:
+      - t
+===
+circleci-pcre-filter-accept => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+workflows:
+  w:
+    jobs:
+      - t:
+          filters:
+            branches:
+              only: /^(*ACCEPT)zz$/
+===
+circleci-pcre-filter-possessive-ignore => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+workflows:
+  w:
+    jobs:
+      - t:
+          filters:
+            branches:
+              ignore: /^a*+a$/
+===
+gitlab-pcre-only-refs-accept => configured
+#file .gitlab-ci.yml
+phpstan:
+  only:
+    - /^(*ACCEPT)zz$/
+  script:
+    - %C
+===
+gitlab-pcre-only-vars-possessive => configured
+#file .gitlab-ci.yml
+phpstan:
+  only:
+    variables:
+      - $CI_COMMIT_BRANCH !~ /^a*+a$/
+  script:
+    - %C
+===
+gitlab-pcre-workflow-accept => configured
+#file .gitlab-ci.yml
+workflow:
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ /^(*ACCEPT)zz$/'
+phpstan:
+  script:
+    - %C
+===
+gitlab-pattern-verbs-limit-own-job => configured
+#file .gitlab-ci.yml
+variables:
+  X: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab"
+phpstan:
+  rules:
+    - if: '$X !~ /(*NO_JIT)(*LIMIT_MATCH=1000000)^(a|aa)+c|a+b$/'
+      when: never
+    - when: on_success
+  script:
+    - %C
+===
+gitlab-pattern-verbs-limit-other-job => configured
+#file .gitlab-ci.yml
+variables:
+  X: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab"
+phpstan:
+  script:
+    - %C
+other:
+  rules:
+    - if: '$X !~ /(*NO_JIT)(*LIMIT_MATCH=1000000)^(a|aa)+c|a+b$/'
+      when: never
+    - when: on_success
+  script:
+    - echo other
+===
+gitlab-pattern-limit-depth-only-vars-other => configured
+#file .gitlab-ci.yml
+phpstan:
+  script:
+    - %C
+other:
+  only:
+    variables:
+      - $CI_COMMIT_BRANCH =~ /(*LIMIT_DEPTH=10)main/
+  script:
+    - echo other
+===
+gitlab-pattern-lookahead-except-other => configured
+#file .gitlab-ci.yml
+phpstan:
+  script:
+    - %C
+docs:
+  only:
+    - tags
+  except:
+    - /^(?!master).+@/
+  script:
+    - echo docs
+===
+gitlab-pattern-lookahead-refs-map-other => configured
+#file .gitlab-ci.yml
+phpstan:
+  script:
+    - %C
+docs:
+  only:
+    refs:
+      - /^(?=v)/
+  script:
+    - echo docs
+===
+gitlab-pattern-backref-rule-other => configured
+#file .gitlab-ci.yml
+phpstan:
+  script:
+    - %C
+other:
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ /^(a)\1$/'
+  script:
+    - echo other
+===
+gitlab-pattern-K-workflow => configured
+#file .gitlab-ci.yml
+workflow:
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ /ma\Kin/'
+    - when: always
+phpstan:
+  script:
+    - %C
+===
+gitlab-pattern-atomic-include-rules => configured
+#file .gitlab-ci.yml
+include:
+  - local: ci/extra.yml
+    rules:
+      - if: '$CI_COMMIT_BRANCH =~ /(?>main|ma)in/'
+phpstan:
+  script:
+    - %C
+#file ci/extra.yml
+extra:
+  script:
+    - echo extra
+===
+gitlab-pattern-verb-except-vars-other => configured
+#file .gitlab-ci.yml
+phpstan:
+  script:
+    - %C
+other:
+  except:
+    variables:
+      - $CI_COMMIT_MESSAGE =~ /(*COMMIT)skip/
+  script:
+    - echo other
+===
+gitlab-pattern-coverage-lookahead-other => configured
+#file .gitlab-ci.yml
+phpstan:
+  script:
+    - %C
+tests:
+  coverage: '/Lines:\s*(?=\d)(\d+)%/'
+  script:
+    - echo tests
+===
+gitlab-pattern-hidden-extended-lookahead => configured
+#file .gitlab-ci.yml
+.base:
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ /^(?!dev)/'
+phpstan:
+  script:
+    - %C
+other:
+  extends: .base
+  script:
+    - echo other
+===
+gitlab-pattern-hidden-not-extended => structurally-wired
+#file .gitlab-ci.yml
+.unused:
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ /^(?!dev)/'
+  script:
+    - echo unused
+phpstan:
+  script:
+    - %C
+===
+gitlab-pattern-reference-rules => configured
+#file .gitlab-ci.yml
+.rules:
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ /^v\d++$/'
+phpstan:
+  script:
+    - %C
+other:
+  rules: !reference [.rules, rules]
+  script:
+    - echo other
+===
+gitlab-pattern-inside-string-other => structurally-wired
+#file .gitlab-ci.yml
+phpstan:
+  script:
+    - %C
+other:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "/(?!a)b/"'
+  script:
+    - echo other
+===
+gitlab-pattern-valid-except-other => structurally-wired
+#file .gitlab-ci.yml
+phpstan:
+  script:
+    - %C
+docs:
+  except:
+    - /^release-.*$/
+  script:
+    - echo docs
+===
+gitlab-pattern-valid-rule-other => structurally-wired
+#file .gitlab-ci.yml
+phpstan:
+  script:
+    - %C
+other:
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ /^v\d+(?:\.\d+)*$/i'
+  script:
+    - echo other
+===
+gitlab-pattern-re2-only-syntax-other => structurally-wired
+#file .gitlab-ci.yml
+phpstan:
+  script:
+    - %C
+other:
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ /^(?P<v>v)\d+\z/'
+  script:
+    - echo other
+===
+gitlab-pattern-escaped-slash-flags-other => structurally-wired
+#file .gitlab-ci.yml
+phpstan:
+  script:
+    - %C
+other:
+  rules:
+    - if: '$CI_COMMIT_REF_NAME =~ /^feature\/[a-z]+$/i'
+  script:
+    - echo other
+===
+gitlab-pattern-nested-counts-other => configured
+#file .gitlab-ci.yml
+phpstan:
+  script:
+    - %C
+other:
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ /^(a{20}){60}$/'
+  script:
+    - echo other
+===
+gitlab-pattern-newline-unanchored => configured
+#file .gitlab-ci.yml
+variables:
+  X: "main\n"
+phpstan:
+  rules:
+    - if: '$X =~ /main/'
+  script:
+    - %C
+===
+gitlab-pattern-tab-value-read => structurally-wired
+#file .gitlab-ci.yml
+variables:
+  X: "a\tb"
+phpstan:
+  rules:
+    - if: '$X =~ /^a\sb$/'
+  script:
+    - %C
+===
+gitlab-pattern-utf8-value-unread => configured
+#file .gitlab-ci.yml
+variables:
+  X: "é"
+phpstan:
+  rules:
+    - if: '$X !~ /^.$/'
+      when: never
+    - when: on_success
+  script:
+    - %C
+===
+gitlab-pattern-leading-zero-count => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: '$CI_COMMIT_BRANCH !~ /^ma{01}in$/'
+      when: never
+    - when: on_success
+  script:
+    - %C
+===
+gitlab-pattern-ruby-intersection => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ /^[a-z&&m]ain$/'
+  script:
+    - %C
+===
+circleci-pattern-filter-tags-lookahead-other => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+  release:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - run: echo release
+workflows:
+  ci:
+    jobs:
+      - phpstan
+      - release:
+          filters:
+            tags:
+              only: /^v(?=\d)/
+            branches:
+              ignore: /.*/
+===
+circleci-pattern-filter-verb-other => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+  other:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - run: echo other
+workflows:
+  ci:
+    jobs:
+      - phpstan
+      - other:
+          filters:
+            branches:
+              only:
+                - main
+                - /(*UTF)dev/
+===
+circleci-pattern-step-when-backref-other => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+  other:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - when:
+          condition:
+            matches:
+              pattern: "^(a)\\1$"
+              value: << pipeline.git.branch >>
+          steps:
+            - run: echo other
+workflows:
+  ci:
+    jobs:
+      - phpstan
+      - other
+===
+circleci-pattern-unless-possessive => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+workflows:
+  ci:
+    unless:
+      matches:
+        pattern: "^a*+a$"
+        value: << pipeline.git.branch >>
+    jobs:
+      - phpstan
+===
+circleci-pattern-valid-filter-other => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+  other:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - run: echo other
+workflows:
+  ci:
+    jobs:
+      - phpstan
+      - other:
+          filters:
+            branches:
+              only: /^release-.*/
+===
+circleci-pattern-escaped-plus-then-plus => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+workflows:
+  ci:
+    when:
+      matches:
+        pattern: "^v\\++$|.*"
+        value: << pipeline.git.branch >>
+    jobs:
+      - phpstan
+===
+travis-pattern-lookahead-root => configured
+#file .travis.yml
+language: php
+if: branch =~ /^(?!dev)/
+script:
+  - %C
+===
+travis-pattern-verb-job => configured
+#file .travis.yml
+language: php
+jobs:
+  include:
+    - if: branch !~ /(*FAIL)/
+      script:
+        - %C
+===
+travis-pattern-branches-possessive => configured
+#file .travis.yml
+language: php
+branches:
+  only:
+    - /^ma++in$/
+script:
+  - %C
+===
+travis-pattern-plain => structurally-wired
+#file .travis.yml
+language: php
+if: branch =~ /^main$/
+script:
+  - %C

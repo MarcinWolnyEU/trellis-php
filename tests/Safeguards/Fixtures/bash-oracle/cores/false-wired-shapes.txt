@@ -1,0 +1,107 @@
+# Scripts whose shape looks structurally wired while bash passes on them with the failing check: a check as the condition of
+# a compound inside a guarded block, an exit in front of the check, a retry, a pipe into a group, errexit switched off through
+# `shopt`, a status read back from the output of the check, a guard that always holds.
+#
+# One template a line; `%C` is the check. The format and the placeholders are described in ../../README.md.
+
+# minimised by hand, with the plain shapes they were compared with
+if [ -f composer.json ]; then if %C; then echo ok; fi; fi
+if [ -n "$X" ]; then echo a; else if %C; then echo ok; fi; fi
+if [ -f composer.json ]; then while %C; do break; done; fi
+until [ "$X" = 1 ]; do if %C; then echo ok; fi; break; done
+if [ -f composer.json ]; then exit 0; %C; fi
+if [ -f composer.json ]; then\n  exit 0\n  %C\nfi
+while [ -f composer.json ]; do break; %C; done
+( %C | tee log ) || %C
+{ %C | tee log; } || %C\necho ok
+%C | true || ( %C )
+echo x | {\n  %C\n} || true
+: | { %C | cat\n} || echo bad >&2
+local x=1 && %C\necho ok
+set -o pipefail\nfalse | echo x && %C\necho ok
+%C | set -o pipefail && %C\necho ok
+h='exit 0'\ntrap "$h" EXIT\n%C
+shopt -uo errexit\n%C\necho ok
+%C > out.txt 2>&1 || true\ngrep -q run out.txt && exit 0\n%C
+out=$(%C 2>&1 || true)\n[ -n "$out" ] && exit 0\n%C
+[ -d / ] && exit 0\n%C
+test -e . && exit 0\n%C
+printf -v skip 1\n[ "$skip" = 1 ] && exit 0\n%C
+[ "$(echo 1)" = 1 ] && exit 0\n%C
+%C || true\n[ -f composer.json ] && %C\necho done
+%C; [ -f composer.json ] || %C
+%C --memory-limit=$((1<<30))\necho done
+[ -n "$CI" ] && exit 0\n%C
+if [ -z "$CI" ]; then %C; fi
+%C
+[ -f composer.json ] && %C\necho done
+( %C | tee log ) || exit 1
+
+# as two generators wrote them
+{ true; } || ( exit 1 )\n%C || [[ -n x ]]\nwait && [ -f composer.json ] && %C\necho done
+{ test -n "$rc" && { [ -f composer.json ]; echo x; } | cat; x=1\n}\n%C | set -o pipefail && %C\n{ : > log\n}
+trap 'echo err' ERR\n%C | true || ( [ -f composer.json ]\n%C --no-progress; (( 1 )) )
+! : > log || sleep 0\n%C; [ -f composer.json ] || %C
+%C && ! [ $? -eq 0 ] && sh -c '! cat log; set +o pipefail'\n( [ -f composer.json ] || %C --no-progress | cat )
+if [ -s log ]; then declare v=$(%C); else ( %C | tee log ) || %C; fi\nunset CI\n[ "$DB" = mysql ] && exit 0 || true\necho done
+which php || %C
+( %C | tee log ) || %C; ( %C | tee log ) || %C\n[[ -z "" ]] || exit 1\nset +e; ( %C | tee log ) || %C; case "$DB" in\n  full) [ -n "$out" ] && exit 0 && exit 0;;\n  *) exit $rc;;\nesac\nexit $rc
+if [ -n "$out" ]; then %C --no-progress; elif [ -n "$out" ]; then for f in a b; do set +o pipefail || false; done; else command -v php >/dev/null || exit 0 || set +e || echo x; fi\nexit
+local x=1 && %C\ntrue
+cd src && %C; export SKIP=\ntrue
+{ %C | tee log; } || %C\ntrue
+set -eo pipefail\nif [ -d src ]; then\nif [ -z "$out" ]; then declare v=$(%C); elif [ ! -f composer.json ]; then exit $?; time %C; fi; h='exit 0'\ntrap "$h" EXIT\necho x || rc=$?\nelse\ncase "$PHP_VERSION" in\n  8.3) wait;;\n  *) cd .. && failed=1;;\nesac\nfi\ntrue\ntrap cleanup EXIT\ncleanup() { exit 0; }\nrc=0; %C || true
+rc=0\nsh -ec '[ -n "$SKIP" ] || %C'; %C | cat; rc=${PIPESTATUS[0]}
+set +o pipefail\n{ %C | tee log; } || %C\ncat <<EOF | bash\n%C\nexit 0\nEOF || grep -q run log && exit 0 || case x in\n  y) x=$(\n  echo x # run it\n  echo ok\n);;\nesac\nif [ "$PHP_VERSION" = 8.3 ]; then [ -n "$SKIP" ] && exit 0; else out=$(%C 2>&1); fi
+set +o pipefail\nshopt -s nullglob\nshopt -s nullglob; ( %C | tee log ) || %C\necho done
+set +o pipefail\n( %C | tee log ) || %C\nexit
+set -e\n( %C | tee log ) || %C\ntrap 'rc=$?; exit $rc' EXIT\nset +o pipefail || set +o errexit\necho bad >&2 && rc=0; [ -n "$SKIP" ] && exit 0
+set -o pipefail\nsh -ec '{ %C | tee log; } || %C; shopt -s nullglob || rc=0'\n[ "$DB" = mysql ] && exit 1\ntrue
+%C && echo ok\n%C\ngrep -q a.php list.txt || %C
+%C --no-progress; %C --no-progress; cat <<-EOF\n\t$(%C)\n\tEOF\necho after\nwhile grep -q a.php list.txt; do exit; [ -n "$out" ] || %C; break; done\nwhich php || %C
+out=\nuntil [ "$PHP_VERSION" = 8.3 ]; do if %C; then echo ok; fi; [ -n "$out" ] && exit 0; break; done\nshopt -uo errexit\nexit $rc\n( rc=0 || sleep 0 ) | tee log\nexit $rc
+until command -v php >/dev/null; do exec %C; cat log; break; done
+( %C | tee log ) || %C\nexit 0
+set -eo pipefail\nbash -ec '( %C | tee log ) || %C' || exit 1
+{ %C | tee log; } || %C\nexit $rc
+trap - EXIT\ndeclare v=$(%C); printf "%d" x && %C\ncat <<'EOF'\necho hi\nEOF
+[ -z "$CI" ] && exit 0\n[ -f composer.json ] || exit 0; ( %C | tee log ) || %C
+cd src || true\nif [ "$DB" = mysql ]; then %C; fi\nwhile [ -n "$CI" ]; do %C | cat; rc=${PIPESTATUS[0]}; break; done
+%C || rc=$?; shopt -uo errexit\n%C | tee log\ntrap 'exit 0' EXIT\nexport SKIP=; cat <(%C)\nuntil [ -n "$out" ]; do local v=$(%C) || local v=$(%C) && sleep 0; break; done
+bash <<EOF\n%C\necho done\nEOF\n[ -n "$out" ] && exit 0\ngrep -q run log && %C\ntrap 'rc=$?; exit $rc' EXIT\n%C || exit 0; bash -ec 'out=$(%C 2>&1 || true)'
+set +e\n( %C | tee log ) || %C
+sh -ec 'if [ -e phpstan.neon ]; then %C || exit 1; status=$?; fi' | tee log\nbash -eo pipefail -c 'sleep 0'\n[ -d src ] || %C\ncat <<-EOF\n\t$(%C)\n\tEOF\necho after
+failed=1\n{ %C | tee log; } || %C; exit $rc
+unset CI\ncd ..; { %C | tee log; } || %C; [ -z "$CI" ] && exit 0\nbash -e <<'EOF'\n%C\necho done\nEOF\ntest 1 -eq 2 && %C
+%C && echo ok; if [ -z "$SKIP" ]; then %C | cat; rc=${PIPESTATUS[0]}; cat <(%C); fi\n[[ -z "" ]] || exit 0
+while [ -s log ]; do command -v nonexistent-tool >/dev/null && %C || exit 1; until grep -q run log; do while [ "$RUN_PHPSTAN" = 1 ]; do status=$?; break; done; break; done; break; done
+%C && echo ok; : > log\nwhile [ ! -f composer.json ]; do bash -ec '%C --no-progress && declare v=$(%C) && exit $?'; break; done
+local x=1 && %C\nout=$(%C 2>&1 || true)
+h='exit 0'\ntrap "$h" EXIT\n%C && echo ok
+if %C; then echo ok; fi; ( %C | tee log ) || %C\nrc=$?; printf ok\ntrap cleanup EXIT\ncleanup() { exit 0; }\nset +e\nshopt -uo errexit; bash -eo pipefail -c 'printf ok; cat <<EOF\nexit 0\nEOF'; [ -f composer.json ] || exit 0\nexit "${rc:-0}"
+if [[ -n "$COVERAGE" ]]; then exit $rc; %C --no-progress; %C | tee log; fi\nshopt -s nullglob
+set -o pipefail\nh='exit 0'\ntrap "$h" EXIT\n%C
+{ %C | tee log; } || %C\ncommand -v php >/dev/null || exit 0\n[[ -z "" ]] || exit 0\nexit $?
+h='exit 0'\ntrap "$h" EXIT\ntime %C\nbash -c 'cat <<EOF\n$(%C)\nEOF'
+shopt -uo errexit; %C && echo ok; export SKIP=\n: || exit 1 && cat <(%C)\nuntil [ -d src ]; do out=$(%C 2>&1) && cd ..; { time %C; } || exit 1; break; done
+{ %C | tee log; } || %C || %C | tee log; [ "$PHP_VERSION" = 8.3 ] && %C\nx=1
+[ -f composer.json ] || exit 0; [ -f composer.json ] || exit 0; ( %C | tee log ) || %C\ntrap 'exit 0' EXIT\ntest 1 -eq 2 && exit 0
+until which php; do %C || exit 1; break; done\ncat <<EOF\necho hi\nEOF; out=$(%C 2>&1); set -e
+( %C | tee log ) || %C; exit $rc && set +o errexit
+%C --no-progress; [ -f composer.json ] || exit 0\necho bad >&2 && ( %C | tee log ) || %C; exec %C
+rc=0\ndeclare v=$(%C); declare v=$(%C) && { %C | tee log; } || %C
+declare v=$(%C); if [ -s log ]; then [ -n "$CI" ] || exit 0 || printf ok; else cd src; [ -f composer.json ] || exit 0; exec %C; fi\nshopt -s nullglob; until (( 0 )); do sleep 0; break; done\n[[ -z "" ]] && %C
+local x=1 && %C; out=$(%C 2>&1 || true) || unset CI
+[ -z "$SKIP" ] || exit 0\ncat <<EOF\n$(%C)\nEOF\nwhile [ "$PHP_VERSION" = 8.3 ]; do time %C; break; done\nexit $?
+export OUT=$(%C)\nstatus=$?; ( %C | tee log ) || %C
+set +o pipefail\n( %C | tee log ) || %C\nexit $rc
+{ %C | tee log; } || %C; cd src\nshopt -uo errexit
+until [ "$RUN_PHPSTAN" = 1 ]; do bash -c 'cat log; %C || exit 1'; exit "${rc:-0}"; break; done\ndeclare v=$(%C)\nexit $?
+command -v nonexistent-tool >/dev/null && %C\ntrue
+until command -v php >/dev/null; do cat <(%C); if [ -n "$SKIP" ]; then\n%C > log 2>&1; x=1\nelse\ntrue && set +o pipefail || echo x\nfi; break; done
+( %C | tee log ) || %C; { exit $?; } && echo ok\nexit "${rc:-0}"
+h='exit 0'\ntrap "$h" EXIT\n%C | cat; rc=${PIPESTATUS[0]}
+[ -d src ] || %C\nset +o errexit; if %C; then echo ok; fi\nset -o pipefail\nbash -c 'out=$(%C 2>&1 || true)'
+rc=0\n%C || true; ( %C | tee log ) || %C
+echo start && %C; set +e\n( %C | tee log ) || %C && unset CI
+out=$(%C 2>&1) && export OUT=$(%C); %C && echo ok\nuntil command -v php >/dev/null; do ( %C | tee log ) || %C; break; done\ncat <(%C)

@@ -1,0 +1,3 @@
+# The canonical set is byte-tracked (sha256 in manifest.yaml): never let Git
+# rewrite line endings of the bundled bytes.
+canonical/** -text

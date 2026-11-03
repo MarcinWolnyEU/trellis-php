@@ -1,0 +1,18 @@
+trellis compare · fixture-sloppy → fixture-clean
+comparable: yes — measurement semantics match (SPEC §3.5)
+  caveat (configuration-unverifiable): audit configurations were not supplied: configuration compatibility could not be verified
+  caveat (source-scope-changed): source coverage differs between the two reports: the compared populations are not identical
+
+index: 54/100 → 41.25/100 (-12.75) · lower is better · scoring 0.2.0-provisional
+
+metric deltas: 20 changed of 35
+  … (+50 more)
+
+findings: 1 new · 4 resolved · 0 persistent
+  new:
+    … (+2 more)
+  resolved:
+    complexity.hotspot src/Tangled.php:3-39 — CC 12, mass 30.602, nesting 1, SLOC 37
+    duplication.clone-group src/CloneA.php:1-13 — 2 copies of 105 normalized tokens
+    duplication.clone-group src/Tangled.php:20-32 — 2 copies of 105 normalized tokens
+    … (+5 more)

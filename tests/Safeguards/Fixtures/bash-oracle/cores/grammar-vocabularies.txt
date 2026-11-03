@@ -1,0 +1,582 @@
+# The vocabularies of the credit grammar (`src/Safeguards/CreditGrammar.php`) as allow-lists: for every entry of every vocabulary
+# the shapes it credits, and their near misses (the same shape with one thing changed, which the grammar leaves `configured`).
+#
+# One template a line; `%C` is the check. The format and the placeholders are described in ../../README.md.
+
+# cd into the checkout (a literal relative directory) is a guard; every other target is not
+cd src && %C
+cd "src" && %C
+cd 'tests' && %C
+cd ./src && %C
+cd src/ && %C
+cd -- src && %C
+cd build && %C
+cd app && %C
+cd src/Foo && %C
+cd src\n%C
+cd src\n%C || exit 1
+cd src\n%C\necho done
+cd .. && %C
+cd ../src && %C
+cd src/.. && %C
+cd ./.. && %C
+cd "$HOME" && %C
+cd $HOME && %C
+cd "${HOME}" && %C
+cd - && %C
+cd ~ && %C
+cd /tmp && %C
+cd / && %C
+cd && %C
+cd "$X" && %C
+cd $X && %C
+cd src/* && %C
+cd "$PWD/src" && %C
+cd $(pwd) && %C
+cd nonexistent && %C
+cd /nonexistent && %C
+cd . && %C
+cd ..\n%C
+cd "$HOME"\n%C
+cd /tmp\n%C
+
+# a path guard after a cd is relative to another directory; so is a second cd
+cd ..\n[ -f composer.json ] && %C\necho done
+cd ..\nif [ -d src ]; then\n  %C\nfi
+cd "$HOME"\ncd build && %C\necho done
+cd ..\ncd src/ && %C\necho done
+cd src\n[ -f a.php ] && %C
+cd src\n[ -f composer.json ] && %C\necho done
+cd src\ncd tests && %C
+cd src\ncd .. && %C
+cd src\nif [ -f composer.json ]; then %C; fi\necho done
+cd ..\n[ -n "$SKIP" ] && %C\necho done
+cd src\ntest -d tests && %C
+[ -f composer.json ] && %C\ncd src
+cd /tmp\n[ -d / ] && %C\necho done
+
+# the allowed builtins, before the check
+echo start\n%C
+printf "%s\n" ok\n%C
+true\n%C
+false\n%C
+false || true\n%C
+:\n%C
+pwd\n%C
+export FOO=1\n%C
+export FOO\n%C
+export FOO=1 BAR=2\n%C
+unset FOO\n%C
+type php\n%C
+test -n x\n%C
+[ -d . ] && echo y\n%C
+FOO=1\n%C
+FOO=1 BAR=2\n%C
+command -v php\n%C
+command -v nonexistent\n%C
+echo a | cat\n%C
+: > log\n%C
+
+# every other builtin of bash, dash and ash is a word the grammar knows nothing about
+mapfile -t -C 'exit 0;:' -c 1 arr < /etc/passwd\n%C
+readarray -t -C 'exit 0;:' -c 1 arr < /etc/passwd\n%C
+mapfile -t lines < list.txt\n%C
+readarray -t lines < list.txt\n%C
+jobs -x exit 0\n%C
+jobs\n%C
+hash -p /bin/true phpstan\n%C
+hash -r\n%C
+hash\n%C
+enable -n test\n%C
+enable -n [\n%C
+enable -n true\n%C
+coproc cat\n%C
+select x in a b; do break; done\n%C
+disown\n%C
+bind -x '"\\C-x":x'\n%C
+complete -r\n%C
+compgen -c > /dev/null\n%C
+fc -l\n%C
+history\n%C
+help cd > /dev/null\n%C
+printf -v SKIP 1\n%C
+printf -vSKIP 1\n%C
+printf -v rc 0\n%C
+printf -vrc 0\n%C
+printf -v 'rc' 0\n%C
+let SKIP=1\n%C
+let 'rc=0'\n%C
+read x < list.txt\n%C
+read -r x\n%C
+declare x=1\n%C
+declare -a x\n%C
+typeset x=1\n%C
+readonly x=1\n%C
+local x=1\n%C
+shift\n%C
+getopts a OPT\n%C
+umask 022\n%C
+ulimit -c 0\n%C
+wait\n%C
+trap 'exit 0' EXIT\n%C
+trap '' ERR\n%C
+trap - EXIT\n%C
+exec true\n%C
+exec 3>&1\n%C
+exec >/dev/null\n%C
+eval true\n%C
+eval 'exit 0'\n%C
+source /dev/null\n%C
+. /dev/null\n%C
+alias phpstan=true\n%C
+unalias -a\n%C
+shopt -s expand_aliases\n%C
+shopt -uo errexit\n%C
+shopt -u extglob\n%C
+builtin true\n%C
+command true\n%C
+command phpstan\n%C
+kill -0 $$\n%C
+kill $PPID\n%C
+logout\n%C
+suspend\n%C
+return\n%C
+break\n%C
+continue\n%C
+times\n%C
+dirs\n%C
+pushd src\n%C
+pushd src\npopd\n%C
+caller\n%C
+time true\n%C
+time\n%C
+chdir src\n%C
+set --\n%C
+set -- a b\n%C
+set -f\n%C
+set -n\n%C
+set +e\n%C
+set -e\n%C
+set +o errexit\n%C
+echo ok; read x < list.txt; %C
+true && mapfile x < list.txt; %C
+( mapfile x < list.txt ); %C
+( jobs -x exit 0 ); %C
+( read x < list.txt ); %C
+( cd src ); %C
+( set +e ); %C
+( kill -9 $$ ); %C
+( kill $PPID ); %C
+( eval 'kill $PPID' ); %C
+( exit 0 ); %C
+( exec true ); %C
+( trap 'exit 0' EXIT ); %C
+( eval true ); %C
+
+# the special variables, set by a statement of their own, by export, or in front of a command
+PATH=/nonexistent\n%C
+export PATH=/nonexistent\n%C
+PATH=/nonexistent:$PATH\n%C
+export PATH=$PATH:bin\n%C
+export PATH=$PWD/vendor/bin:$PATH\n%C
+export PATH="$HOME/.composer/vendor/bin:$PATH"\n%C
+PATH=$PATH:bin\n%C
+PATH=$(echo /nonexistent)\n%C
+export PATH=$(echo /nonexistent)\n%C
+export PATH=/nonexistent:$(echo $PATH)\n%C
+PATH=/bin %C
+PATH=$PATH:bin %C
+IFS=:\n%C
+export IFS=:\n%C
+IFS=: %C
+CDPATH=/\n%C
+export CDPATH=/\n%C
+ENV=/tmp/x\n%C
+BASH_ENV=/tmp/x\n%C
+BASH_ENV=/tmp/x %C
+PROMPT_COMMAND='exit 0'\n%C
+SHELLOPTS=errexit\n%C
+BASHOPTS=x\n%C
+GLOBIGNORE='*'\n%C
+PS4=x\n%C
+POSIXLY_CORRECT=1\n%C
+export BASH_COMPAT=31\n%C
+BASH_CMDS[phpstan]=/bin/true\n%C
+BASH_ALIASES[phpstan]=true\n%C
+OPTIND=5\n%C
+RANDOM=1\n%C
+SECONDS=0\n%C
+LINENO=1\n%C
+HOME=/tmp\n%C
+COMPOSER_HOME=/tmp\n%C
+export COMPOSE_FILE=a.yml:b.yml\n%C
+COMPOSER_MEMORY_LIMIT=-1\n%C
+export COMPOSER_NO_INTERACTION=1\n%C
+COMP_WORDS=x\n%C
+COMPREPLY=x\n%C
+BASHPID=1\n%C
+BASH_ARGV=x\n%C
+PROMPT_DIRTRIM=1\n%C
+TMOUT=1\n%C
+FUNCNEST=1\n%C
+export -n SKIP\n%C
+export -f f\n%C
+unset PATH\n%C
+unset -f f\n%C
+unset -v SKIP\n%C
+unset IFS\n%C
+x[0]=1\n%C
+arr=(1 2)\n%C
+x+=(1)\n%C
+
+# ways to set the status variable that a count of assignments does not see
+%C || rc=$?\nprintf -vrc 0\nexit $rc
+%C || rc=$?\nprintf -v rc 0\nexit $rc
+%C || rc=$?\nx[rc=0]=1\nexit $rc
+%C || rc=$?\nx[rc+=1]=1\nexit $rc
+%C || rc=$?\nlet rc=0\nexit $rc
+%C || rc=$?\n(( rc = 0 ))\nexit $rc
+%C || rc=$?\n: $((rc=0))\nexit $rc
+%C || rc=$?\necho $[rc=0]\nexit $rc
+%C || rc=$?\nread rc < list.txt\nexit $rc
+%C || rc=$?\nmapfile rc < list.txt\nexit $rc
+%C || rc=$?\ndeclare rc=0\nexit $rc
+%C || rc=$?\nfor rc in 0; do :; done\nexit $rc
+%C || rc=$?\n: ${rc:=0}\nexit $rc
+%C || rc=$?\n: ${rc=0}\nexit $rc
+%C || rc=$?\nunset rc\nexit $rc
+%C || rc=$?\ngetopts a rc\nexit $rc
+%C || rc=$?\nexport rc=0\nexit $rc
+%C || rc=$?\nrc=0 true\nexit $rc
+%C || rc=$?\necho x\nexit $rc
+%C || rc=$?\nexit $rc
+
+# the paths a statement of the script makes or removes, against the path a test names
+mkdir -p build/logs\n[ ! -d build ] && %C\necho done
+mkdir -p build/logs\n[ -d build/logs ] && %C\necho done
+mkdir build\n[ -d build ] && %C\necho done
+mkdir -p out\n[ -d build ] && %C\necho done
+rm -rf build\ncd build && %C\necho done
+rm -rf build\n[ -d build ] && %C\necho done
+rm -rf build/logs\n[ -d build ] && %C\necho done
+rm -rf ./build\n[ -d build ] && %C\necho done
+rm -rf "build"\n[ -d build ] && %C\necho done
+rm -rf build/\n[ -d build ] && %C\necho done
+touch src/x.php\n[ -d src ] && %C\necho done
+mkdir -p src/Foo\n[ -d src ] && %C\necho done
+mv build old\n[ -d build ] && %C\necho done
+mv src src2\n[ -d src ] && %C\necho done
+cp -r src build\n[ -d build ] && %C\necho done
+echo x > composer.json\n[ -f composer.json ] && %C\necho done
+echo x > build/log\n[ -d build ] && %C\necho done
+rm -f composer.json\n[ -f composer.json ] && %C\necho done
+rm -rf *\n[ -f composer.json ] && %C\necho done
+rm -rf src/*\n[ -d src ] && %C\necho done
+rm -rf .\n[ -d src ] && %C\necho done
+git clean -fdx\n[ -d build ] && %C\necho done
+git checkout -- .\n[ -d src ] && %C\necho done
+ln -s src build\n[ -d build ] && %C\necho done
+tar xf a.tar -C build\n[ -d build ] && %C\necho done
+install -d build\n[ -d build ] && %C\necho done
+cp list.txt list2.txt\n[ -f composer.json ] && %C\necho done
+touch out.txt\n[ -d src ] && %C\necho done
+mkdir -p tests/unit\n[ -d src ] && %C\necho done
+cat composer.json > /dev/null\n[ -f composer.json ] && %C\necho done
+ls build\n[ -d build ] && %C\necho done
+echo build\n[ -d build ] && %C\necho done
+grep -q a build/x\n[ -d build ] && %C\necho done
+mkdir -p "$DIR/build"\n[ -d build ] && %C\necho done
+rm -rf $DIR\n[ -d build ] && %C\necho done
+mkdir -p build/logs\nif [ ! -d build ]; then\n  %C\nfi
+rm -rf build\nif [ -d build ]; then %C; fi
+touch src/x.php\nif [ -d src ] || [ -d tests ]; then %C; fi
+
+# the tool the script writes is not the tool of the project
+cp /bin/true vendor/bin/phpstan\n%C
+echo 'exit 0' > vendor/bin/phpstan\n%C
+ln -sf /bin/true vendor/bin/phpstan\n%C
+mv /bin/true vendor/bin/phpstan\n%C
+chmod +x vendor/bin/phpstan\n%C
+cp /bin/true vendor/bin/\n%C
+tar xf x.tar -C vendor/bin\n%C
+cp list.txt vendor/bin/other\n%C
+touch vendor/bin/phpstan\n%C
+sed -i s/x/y/ vendor/bin/phpstan\n%C
+echo x >> vendor/bin/phpstan\n%C
+cp /bin/true vendor/bin/phpunit\n%C
+composer install\n%C
+composer require --dev phpstan/phpstan\n%C
+mkdir -p vendor/bin\n%C
+
+# the variables of a CI against the variables of a project
+[ -z "$GITHUB_REF" ] && %C
+[ -n "$GITHUB_REF" ] && %C
+[ "$GITHUB_EVENT_NAME" = push ] && %C
+[ "$GITHUB_REF_NAME" = main ] && %C
+[ -n "$GITHUB_REPOSITORY_OWNER" ] && %C
+[ -n "$GITHUB_ACTIONS" ] && %C
+[ -n "$CI_COMMIT_REF_NAME" ] && %C
+[ -z "$CI_COMMIT_BRANCH" ] && %C
+[ -n "$CI_MERGE_REQUEST_ID" ] && %C
+[ "$CI_PIPELINE_SOURCE" = push ] && %C
+[ -n "$GITLAB_CI" ] && %C
+[ -n "$TRAVIS_PHP_VERSION" ] && %C
+[ -n "$TRAVIS_BRANCH" ] && %C
+[ -n "$BUILD_NUMBER" ] && %C
+[ -z "$JOB_NAME" ] && %C
+[ -n "$JENKINS_URL" ] && %C
+[ -n "$RUNNER_OS" ] && %C
+[ -n "$CIRCLE_BRANCH" ] && %C
+[ -n "$CIRCLECI" ] && %C
+[ -n "$BITBUCKET_BRANCH" ] && %C
+[ -n "$SEMAPHORE_GIT_BRANCH" ] && %C
+[ -n "$DRONE_BRANCH" ] && %C
+[ -n "$BUILDKITE_BRANCH" ] && %C
+[ -n "$TEAMCITY_VERSION" ] && %C
+[ -n "$APPVEYOR" ] && %C
+[ -n "$CONTINUOUS_INTEGRATION" ] && %C
+[ -n "$CI" ] && %C
+[ -z "$CI" ] && %C
+[ -n "$HOME" ] && %C
+[ -z "$HOME" ] && %C
+[ -n "$USER" ] && %C
+[ -n "$PWD" ] && %C
+[ -n "$PATH" ] && %C
+[ -n "$SHELL" ] && %C
+[ -n "$HOSTNAME" ] && %C
+[ -z "$RANDOM" ] && %C
+[ -n "$UID" ] && %C
+[ -n "$BASH_VERSION" ] && %C
+[ -n "$OSTYPE" ] && %C
+[ -n "$SKIP" ] && %C
+[ -z "$SKIP" ] && %C
+[ "$PHP_VERSION" = 8.3 ] && %C
+[ "$DB" != mysql ] && %C
+[ -n "$COVERAGE" ] && %C
+[ -n "$RUN_PHPSTAN" ] && %C
+[ "$MODE" = full ] && %C
+[ -n "$MATRIX_PHP" ] && %C
+[ -n "$BUILD_TYPE_X" ] && %C
+[ -n "$LINT" ] && %C | tee log
+
+# a `[[ … ]]` test, closed, with words after it, or joined with `&&`/`||` inside
+[[ -f composer.json && -d src ]] && %C
+[[ -f composer.json || -d src ]] && %C
+[[ -f composer.json && -n $SKIP ]] && %C
+[[ -n $SKIP && -z $LINT ]] && %C\necho done
+true && [[ -f composer.json ]] > /dev/null\nh='exit 0'\ntrap "$h" EXIT\necho ]]\n%C
+true && [[ -f composer.json ]] > /dev/null\nshopt -uo errexit\necho ]]\n%C
+true && [[ -f composer.json ]] > /dev/null\n[ -d / ] && exit 0\necho ]]\n%C
+true && [[ -f composer.json ]] > /dev/null\n[ -n "$CI" ] && exit 0\necho ]]\n%C
+[[ -f composer.json ]] 2>/dev/null && %C
+[[ -f composer.json ]] > /dev/null\n%C
+[[ -f composer.json ]] > /dev/null\n[ -d / ] && exit 0\necho ]]\n%C
+if [[ -f composer.json && -d src ]]; then\n  %C\nfi
+if [[ -f composer.json && -d src ]]; then\n  %C\nfi\necho done
+if [[ -f composer.json || -n $SKIP ]]; then %C; fi
+
+# a comment that ends in a backslash does not continue onto the next line
+echo x # \\\nexit 0\n%C
+echo x # \\\nexit 0\n%C\necho done
+%C # \\\necho done
+%C # keep \\\nexit 0
+echo x \\\n# y\n%C
+echo 'a # b' \\\n  c\n%C
+echo "a # b" \\\nexit 0\n%C
+
+# `$[ … ]` is arithmetic, and a `<<` in it is a shift and no heredoc
+x=$[1<<30]\n%C\necho done
+echo $[1 << 3]\n%C\necho done
+%C --memory-limit=$[1<<30]\necho done
+x=$[1<<30]\nexit 0\n%C
+echo $[1<<2] $[1<<3]\n%C
+cat <<EOF\nx\nEOF\n%C\necho done
+
+# the runners and the options each keeps the status with
+timeout 60 %C
+timeout -s KILL 60 %C
+timeout --preserve-status 60 %C
+timeout 60s %C
+timeout -k 5 60 %C
+timeout --foreground 60 %C
+nice %C
+nice -n 10 %C
+nohup %C
+time %C
+time -p %C
+env FOO=1 %C
+env -i PATH="$PATH" %C
+env -u FOO %C
+sudo %C
+sudo -E %C
+sudo -u root %C
+sudo -E -H %C
+sudo -n %C
+sudo -b %C
+sudo --background %C
+sudo -E -b %C
+sudo -i %C
+sudo -s %C
+xargs -a list.txt %C
+xargs -n1 -a list.txt %C
+xargs -I{} -a list.txt %C
+xargs -0 -a list.txt %C
+xargs -r -a list.txt %C
+xargs -p -a list.txt %C
+xargs -P2 -a list.txt %C
+xargs -a list.txt -L 1 %C
+stdbuf -oL %C
+ionice -c 3 %C
+nice -n 5 timeout 30 %C
+sudo -E timeout 60 %C
+php -d memory_limit=-1 %C
+php -dmemory_limit=-1 %C
+docker run --rm -v "$PWD":/app -w /app img %C
+docker run --rm -it img %C
+docker run --rm -d img %C
+docker run -d img %C
+docker run -dit img %C
+docker run --detach img %C
+docker run -d img %C\n[ -n "$SKIP" ] && %C\ntouch out.txt
+docker run -dit img %C || false\n[ -n "$SKIP" ] && %C\ntouch out.txt
+docker run --rm -it img %C\n[ -n "$SKIP" ] && %C\ntouch out.txt
+sudo -b %C\n[ -n "$SKIP" ] && %C\ntouch out.txt
+time -p %C
+time %C\necho done
+rm -rf vendor\n%C
+rm -f out.txt\n%C
+rm -rf vendor/bin\n[ -d src ] && %C
+%C &> log | cs2pr
+%C > log | cs2pr
+%C >&2 | cs2pr
+%C 2>&1 >/dev/null | cs2pr
+%C 2>&1 | cs2pr
+%C 2>/dev/null | cs2pr
+%C 2> err.txt | cs2pr
+[ "$PHP" ] && exit 3\nif [ "$PHP" ]; then\n  %C\nfi
+[ "$PHP" ] && exit 3\n%C
+[ -f composer.json ] || exit 1\n[ -n "$X" ] && %C
+[ -f composer.json ] || exit 1\n%C
+[ -f artisan ] && %C\nset +e\n%C\nret=$?\nret=0\nexit $ret
+[ -f artisan ] && %C\nset +e\nset -o pipefail\n%C | tee log\nret=$?\nret=0\nexit $ret
+[ -f artisan ] && %C\nset +e\nset -o pipefail\n%C | tee log\nret=$?\nexit $ret
+docker exec ctr %C
+docker exec -d ctr %C
+docker exec -T ctr %C
+docker compose run --rm app %C
+docker compose run -d app %C
+docker compose up -d %C
+docker-compose run --rm app %C
+docker run --rm img bash -c "%C"
+docker run --rm img sh -c '%C'
+bash -c "%C"
+sh -c '%C'
+sh -c '%C || true'
+bash -lc '%C'
+bash -c '%C' x
+sudo bash -c '%C'
+%C | cs2pr
+%C | cs2pr --colorize
+%C | cs2pr --prepend-filename
+%C | cs2pr --graceful-warnings
+%C | cs2pr --errors-as-warnings
+%C | cs2pr --notices-as-warnings
+%C | cs2pr --unknown
+set -o pipefail\n%C | cs2pr --graceful-warnings
+set -o pipefail\n%C | cs2pr --errors-as-warnings
+set -o pipefail\n%C | cs2pr --colorize
+
+# constructs that are bash and not POSIX sh, in the places the grammar reads (the oracle runs dash and ash for them)
+[[ -f composer.json ]] && %C\necho done
+[[ -n $SKIP ]] && %C\necho done
+[ "$PHP_VERSION" == 8.3 ] && %C\necho done
+[ "$PHP_VERSION" == "8.3" ] && %C
+[[ "$PHP_VERSION" == 8.* ]] && %C
+[[ "$PHP_VERSION" =~ ^8 ]] && %C
+if [[ -f composer.json ]]; then\n  %C\nfi
+if [ "$DB" == mysql ]; then %C; fi
+echo x &> log\n%C
+echo x &>> log\n%C
+%C |& tee log
+%C > >(cat)
+cat <(echo x)\n%C
+echo $'a'\n%C
+x=(1 2)\n%C
+x[0]=1\n%C
+function f { :; }\nf\n%C
+f() { :; }\nf\n%C
+echo ${x//a/b}\n%C
+echo ${PIPESTATUS[0]}\n%C
+echo ${x:0:1}\n%C
+echo ${x^^}\n%C
+echo ${!x}\n%C
+echo ${x:-d}\n%C
+echo ${x#a}\n%C
+echo ${#x}\n%C
+echo $RANDOM\n%C
+echo $SECONDS\n%C
+echo $BASH_VERSION\n%C
+echo $OSTYPE\n%C
+echo {a,b}\n%C
+mkdir -p {a,b}\n%C
+echo {1..3}\n%C
+echo $(< list.txt)\n%C
+cat <<< a\n%C
+let x=1\n%C
+(( x = 1 ))\n%C
+x=$((1+1))\n%C
+echo $((1<<2))\n%C
+local x=1\n%C
+set -o pipefail\n%C | tee log
+set -eo pipefail\n%C | tee log
+set -o errexit\n%C
+set -o nounset\n%C
+set -u\n%C
+set -x\n%C
+set -ex\n%C
+set -o xtrace\n%C
+set -o verbose\n%C
+set -o posix\n%C
+%C | tee log
+%C || rc=$?\nexit $rc
+set +e\n%C | tee log\nrc=${PIPESTATUS[0]}\nexit $rc
+set +e\n%C\nrc=$?\nexit $rc
+%C || rc=$?\nif [[ $rc -ne 0 ]]; then\n  exit $rc\nfi
+%C || rc=$?\nif [ "$rc" -ne 0 ]; then\n  exit $rc\nfi
+printf '%q' x\n%C
+printf '%(%s)T' -1\n%C
+echo -e 'a\nb'\n%C
+select x in a; do break; done\n%C
+time true\n%C
+
+# the last statement is a test: the status of the script
+%C\n[ ! -s log ]
+%C\n[ -f composer.json ]
+%C\n[ -z "$SKIP" ]
+%C | tee log\n[ ! -s log ]
+[ -f composer.json ] && %C\n[ -z "$SKIP" ]
+%C || exit 1\n[ -f composer.json ]
+[ -f composer.json ]\n%C
+%C\ntest -z "$SKIP"
+%C\n[ "$PHP_VERSION" = 8.3 ]
+set +e\n%C\n[ -f composer.json ]
+
+# a trailing `&`, with the `wait` that makes the verdict the same in every run
+echo x &\nwait\n%C
+%C &\nwait
+%C & wait
+%C &\nwait $!
+echo x & wait\n%C
+(%C) &\nwait
+%C | tee log &\nwait
+{ %C; } &\nwait
+echo x &\n%C
+
+# the plain `echo literal && C` that ends the script
+echo 'x' && %C
+echo x && %C
+echo 'x' && %C --other
+echo x; echo y && %C
+echo "$X" && %C
+echo x && %C\necho done
+echo x && %C || true

@@ -1,0 +1,278 @@
+# What the rest of a script does to a check: a function body (never credited: a call is not followed), `find -exec`, a `set` below
+# the top level, code that never runs, traps, one-line compounds, pipelines under `pipefail`, writes of the status variable,
+# guarded groups on lines of their own.
+#
+# One template a line; `%C` is the check. The format and the placeholders are described in ../../README.md.
+
+# a function body is never credited (a call is not followed), shadowing functions and aliases
+f() { %C; echo hi; }; f
+f() { %C; }; if ! f; then exit 1; fi
+f() { %C; }; ( f ) || exit 1
+f() { %C; }; { echo x; f; } || exit 1
+f() { %C; }; set +o pipefail; f | tee log
+f() { %C; }; set -o pipefail; f | tee log
+run_phpstan() {\n  %C\n  echo "::endgroup::"\n}\nif ! run_phpstan; then exit 1; fi
+run_phpstan() {\n  %C\n  echo "::endgroup::"\n}\nrun_phpstan
+run_phpstan() {\n  %C\n}\nrun_phpstan || exit 1
+f() { %C; }\ng() { f; }\nif ! g; then exit 1; fi
+f() { echo hi; }\n%C
+%C\nf() { echo hi; }
+f() { echo hi; }; f; %C
+f() {\n  echo hi\n}\nf\n%C
+f() ( %C )\nf || exit 1
+f() { return 0; %C; }; f
+f() { %C; return 0; }; f || exit 1
+phpstan() { :; }\nphpstan analyse
+phpstan() { :; }\n%C
+%C\nphpstan() { :; }
+function phpstan { :; }\nphpstan analyse
+phpstan() {\n  echo shadow\n}\nphpstan analyse
+shopt -s expand_aliases\nalias phpstan=true\nphpstan analyse
+shopt -s expand_aliases\nalias phpstan=true\n%C
+alias phpstan=true\n%C
+%C\nshopt -s expand_aliases
+
+# `find -exec` ends with `\;` (the status is ignored) or `{} +` (a failure is passed on)
+find . -name '*.php' -exec %C {} \\;
+find . -name '*.php' -exec %C {} ';'
+find . -name '*.php' -exec %C {} ";"
+find . -name '*.php' -execdir %C {} \\;
+find . -name '*.php' -exec %C {} +
+find . -name '*.php' -execdir %C {} +
+find . -name '*.php' -exec %C {} + || true
+find . -name '*.php' -exec %C {} \\; || exit 1
+find . -name '*.php' -exec %C {} + || exit 1
+find . -name '*.php' -exec %C {} \\; && echo ok
+find . -name '*.php' -exec %C {} + && echo ok
+find . -name '*.php' -exec %C {} + | tee log
+find . -name '*.php' -exec echo {} \\; -exec %C {} +
+find . -name '*.php' -exec %C {} \\; -exec echo {} +
+echo a.php | xargs %C
+echo a.php | xargs -n1 %C
+echo a.php | xargs %C || true
+
+# `set` that enables an option counts only at the top level; one that disables counts anywhere
+( set -e; echo setup )\n%C\necho done
+( set -o pipefail; echo x )\n%C | tee log
+setup() { set -o pipefail; }\n%C | tee log
+setup() { set -o pipefail; }\nsetup\n%C | tee log
+case x in x) set -o pipefail;; esac\n%C | tee log
+case y in x) set -o pipefail;; esac\n%C | tee log
+set -o pipefail | cat\n%C | tee log
+set -o pipefail &\n%C | tee log
+true || ( echo x; set -e )\n%C\necho done
+strict() { set -e; }\n%C\necho done
+strict() { set -e; }\nstrict\n%C\necho done
+{ set -o pipefail; } | cat\n%C | tee log
+if true; then set -o pipefail; fi\n%C | tee log
+if false; then set -o pipefail; fi\n%C | tee log
+if [ -f nonexistent ]; then set -o pipefail; fi\n%C | tee log
+true && set -o pipefail\n%C | tee log
+false || set -o pipefail\n%C | tee log
+set -o pipefail && true\n%C | tee log
+set -o pipefail; true\n%C | tee log
+{ set -o pipefail; }\n%C | tee log
+( set -o pipefail; %C | tee log )
+for i in 1; do set -o pipefail; done\n%C | tee log
+while false; do set -o pipefail; done\n%C | tee log
+( set +e )\n%C\necho done
+true && set +e\n%C\necho done
+false || set +e\n%C\necho done
+if true; then set +e; fi\n%C\necho done
+if false; then set +e; fi\n%C\necho done
+f2() { set +e; }\nf2\n%C\necho done
+f2() { set +e; }\n%C\necho done
+case x in x) set +e;; esac\n%C\necho done
+{ set +e; }\n%C\necho done
+set +e | cat\n%C\necho done
+set +o errexit\n%C\necho done
+set -e; set +e\n%C\necho done
+set +e; set -e\n%C\necho done
+set +e\nset -e\n%C\necho done
+( set +o pipefail )\n%C | tee log
+set -o pipefail\n( set +o pipefail )\n%C | tee log
+
+# code that never runs, after an exit that always runs or a constant test, across lines
+exit 0\n%C
+exit\n%C
+exit 1\n%C
+exec true\n%C
+exit 0; %C
+exit 0 && %C
+exit 0 || %C
+exit 0\necho x\n%C
+{ exit 0; }\n%C
+{\n  exit 0\n}\n%C
+( exit 0 )\n%C
+( exit 0; %C )
+exit 0 | cat\n%C
+exit 0 &\n%C
+{ exit 0; } | cat\n%C
+{ exit 0; } &\n%C
+true && exit 0\n%C
+false || exit 0\n%C
+false && exit 0\n%C
+[ -f nonexistent ] && exit 0\n%C
+if [ -f nonexistent ]; then exit 0; fi\n%C
+if true; then exit 0; fi\n%C
+if false; then exit 0; fi\n%C
+if true; then\n  exit 0\nfi\n%C
+if false; then\n  %C\nfi
+if false; then\n  %C\nfi\necho done
+if true; then\n  echo x\nelse\n  %C\nfi
+if true; then\n  %C\nelse\n  echo x\nfi
+if false; then\n  echo x\nelse\n  %C\nfi
+if false; then\n  echo x\nelif true; then\n  %C\nfi
+if true; then\n  echo x\nelif true; then\n  %C\nfi
+if true; then\n  echo x\nelif true; then\n  echo y\nelse\n  %C\nfi
+if : ; then\n  echo x\nelse\n  %C\nfi
+if ! false; then\n  echo x\nelse\n  %C\nfi
+if true && true; then\n  echo x\nelse\n  %C\nfi
+if echo x; then\n  echo y\nelse\n  %C\nfi
+if true; then echo x; else %C; fi
+while false; do\n  %C\ndone
+while false; do\n  %C\ndone\necho done
+until true; do\n  %C\ndone
+until false; do\n  %C\n  break\ndone
+while true; do\n  %C\n  break\ndone
+true || {\n  %C\n}
+true || {\n  %C\n} || exit 1
+false && {\n  %C\n}
+: || {\n  %C\n}
+true || (\n  %C\n)
+echo x || %C
+echo x && %C
+for i in 1; do exit 0; done\n%C
+for i in a b; do exit 0; done\n%C
+for i in 1; do\n  exit 0\ndone\n%C
+while true; do exit 0; done\n%C
+case x in x) exit 0;; esac\n%C
+case x in\n  x) exit 0;;\nesac\n%C
+case x in\n  y) exit 0;;\nesac\n%C
+logout\n%C
+return 0\n%C
+return\n%C
+exec 2>&1\n%C
+exec 3>&1\n%C
+exec > /dev/null\n%C
+f() { exit 0; }\nf\n%C
+f() { exit 0; }\n%C
+f() { return 0; }\nf\n%C
+set +e\nexit 0\n%C
+set -e\nexit 0\n%C
+%C\nexit 0
+%C\nexit 0\nexit 1
+%C; exit 0
+%C && exit 0
+
+# traps whose action exits or returns change the status the script ends with
+trap 'exit 0' EXIT\n%C
+trap 'exit 0' EXIT; %C
+trap 'echo x' ERR\n%C\necho done
+trap 'exit 0' ERR\n%C\necho done
+trap 'exit 0' ERR\n%C
+trap 'rm -f x' EXIT\n%C
+trap 'echo cleanup' EXIT\n%C
+trap - EXIT\n%C
+trap '' ERR\n%C
+trap 'return 0' ERR\n%C
+f() { trap 'return 0' ERR; %C; }\nf
+f() { trap 'exit 0' ERR; %C; }\nf
+die() { exit 0; }\ntrap die ERR\n%C
+die() { exit 0; }\ntrap 'die' EXIT\n%C
+cleanup() { echo bye; }\ntrap cleanup EXIT\n%C
+%C\ntrap 'exit 0' EXIT
+trap 'exit 1' EXIT\n%C
+trap 'echo x; exit 0' EXIT\n%C || true
+
+# one-line compounds, where the check is a member of a list that something follows
+if [ ! -f nonexistent ]; then %C && echo "PHPStan OK"; echo "---"; fi
+if [ ! -f nonexistent ]; then %C && echo ok; fi
+for d in a b; do %C $d && echo ok; echo ---; done
+for d in a b; do %C $d && echo ok; done
+{ %C && echo ok; echo finished; }
+( %C && :; echo x )
+( %C && echo ok; echo x ) || exit 1
+{ %C && echo ok; } && echo done
+if true; then %C && echo ok; fi
+if true; then %C && echo ok; fi; echo done
+if true; then %C && echo ok; echo more; fi
+if true; then\n  %C && echo ok\n  echo more\nfi
+if true; then\n  %C && echo ok\nfi
+while true; do %C && echo ok; break; done
+{ { %C && echo ok; } ; echo x; }
+( ( %C && echo ok ); echo x )
+( ( %C && echo ok ) )
+( ( ( %C && echo ok ); true ) )
+{ if true; then %C && echo ok; fi; echo x; }
+{ for i in 1; do %C && echo ok; done; echo x; }
+{ %C | tee log && echo ok; echo x; }
+set -o pipefail; { %C | tee log && echo ok; echo x; }
+%C && echo ok; echo x
+%C && echo ok\necho x
+echo x; %C && echo ok
+%C && echo a && echo b; echo c
+%C && echo a || echo b; echo c
+{ %C && echo a; } || { echo b; exit 1; }
+
+# pipelines with `pipefail`, `!` on a pipeline, a pipeline that a later `||` list rescues
+set -o pipefail\n%C | cat || true | tee log\nrc=$?\nexit $rc
+set -o pipefail\n%C | cat || true | tee log
+set -o pipefail\n%C | cat || echo x | tee log
+set -o pipefail\n%C | cat || exit 1
+set -o pipefail\n%C | cat && echo ok; echo x
+set -o pipefail\n%C | cat && echo ok
+set -o pipefail; %C | cat || true | tee log; echo x
+! echo x | %C
+! echo x | %C || exit 1
+! %C | tee log
+! echo x | cat | %C
+! { echo x; } | %C
+echo x | ! %C
+bash -c '%C && ! exit 1 | tee log || set +e'
+bash -c '%C && echo x | tee log || set +e'
+bash -c '%C && echo x | tee log || exit 1'
+bash -c '%C && echo x | tee log || echo y'
+bash -c '%C && ! exit 1 | tee log || exit 1'
+%C && echo x | tee log || echo y\necho done
+
+# a write of the status variable between the capture and the exit
+%C || rc=$?\n(( rc *= 0 ))\nexit $rc
+%C || rc=$?\n(( rc-- ))\n(( rc = 0 ))\nexit $rc
+%C || rc=$?\n(( rc &= 0 ))\nexit $rc
+%C || rc=$?\n(( rc <<= 0 ))\nexit $rc
+%C || rc=$?\necho $((rc=0))\nexit $rc
+%C || rc=$?\n: $((rc=0))\nexit $rc
+%C || rc=$?\ntrue $((rc=0))\nexit $rc
+%C || rc=$?\nlet 'rc = 0'\nexit $rc
+%C || rc=$?\nlet rc*=0\nexit $rc
+%C || rc=$?\nlocal rc=0 2>/dev/null\nexit $rc
+%C || rc=$?\ntypeset rc=0\nexit $rc
+%C || rc=$?\nreadonly rc=0\nexit $rc
+%C || rc=$?\nread -r rc <<< 0\nexit $rc
+%C || rc=$?\nprintf -v rc '%s' 0\nexit $rc
+%C || rc=$?\nmapfile -t rc <<< 0\nexit $rc
+%C || rc=$?\ngetopts a rc -a\nexit $rc
+setrc() { rc=0; }\n%C || rc=$?\nsetrc\nexit $rc
+setrc() { rc=0; }\n%C || rc=$?\nsetrc || true\nexit $rc
+setrc() { rc=0; }\n%C || rc=$?\necho x | setrc\nexit $rc
+setrc() { :; }\n%C || rc=$?\nsetrc\nexit $rc
+%C || rc=$?\nsource /dev/null\nexit $rc
+%C || rc=$?\n. /dev/null\nexit $rc
+%C || rc=$?\ntrue && rc=0\nexit $rc
+%C || rc=$?\ntrue || rc=1\nexit $rc
+%C || rc=$?\nif [ -f nonexistent ]; then :; else rc=0; fi\nexit $rc
+
+# guarded groups on distinct lines (the guard pass is linear, and each line is judged alone)
+( %C a ) || exit 1\n( %C b ) || exit 1\necho done
+( ( %C a ) || exit 1 ) || exit 1\n( ( %C b ) || exit 1 ) || exit 1\necho done
+( ( ( %C a ) || exit 1 ) || exit 1 ) || exit 1\necho done
+( ( ( %C a; true ) || exit 1 ) || exit 1 ) || exit 1
+( ( ( %C a ) || exit 1 ); true ) || exit 1
+( ( %C a ) || exit 1 )\n( ( %C b ) || exit 1 )
+{ { %C a; } || exit 1; } || exit 1\n{ { %C b; } || exit 1; } || exit 1
+{ { %C a; echo x; } || exit 1; } || exit 1
+( ( %C a; echo x ) || exit 1 ) || exit 1\necho done
+( ( for i in 1 2; do %C a; done ) || exit 1 ) || exit 1
+( ( %C a ) || exit 1; echo x ) || exit 1
+( ( %C a ) || exit 1 ) || exit 1\n%C b

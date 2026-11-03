@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Pre-commit gate. Runs the coding-standard check and static analysis so
+# broken lint/analysis never lands on main. Keep this in sync with
+# `composer check:all` (which runs the same battery plus tests and the
+# ratchets) — diverging here recreates the gate-drift these scripts exist
+# to prevent.
+set -euo pipefail
+composer lint
+composer analyse

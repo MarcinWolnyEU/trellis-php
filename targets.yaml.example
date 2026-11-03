@@ -1,0 +1,33 @@
+# trellis-php fleet declaration (SPEC §11).
+#
+# Copy to `targets.yaml` (gitignored) and edit, then run `trellis fleet`
+# (`--targets <file>` picks another declaration; `--history` records each run).
+# Each target is a PHP workspace the deterministic core audits — the same
+# measurement `trellis audit <path>` runs. A target's failure policy is the
+# declarative `policy` block of its own trellis.yaml (SPEC §6.5); per-repo
+# *allowed deltas* for canonical-config drift — a separate capability that
+# never enters the sloppiness index — live here, not inside the audited repos
+# themselves. Unknown keys are rejected; relative paths resolve against the
+# directory of this file.
+
+defaults:
+  canonicalVersion: "1.0.1" # which bundled canonical set (`trellis standards`) to compare against
+
+targets:
+  - id: billing-api
+    path: /srv/repos/billing-api
+    canonical:
+      version: "1.0.1" # per-repo override of defaults.canonicalVersion
+      allowedDeltas: # files/keys this repo is allowed to diverge on
+        - file: .php-cs-fixer.dist.php
+          reason: "PSR-12 rule set kept until the legacy modules are migrated"
+        - file: .jscpd.json
+          paths: ["threshold"] # structural allow-list within a file
+          reason: "stricter duplication threshold for the payments core"
+
+  - id: trellis-php
+    path: /srv/repos/trellis-php
+    config: ./trellis-fleet.yaml # optional: explicit trellis.yaml (default: discovered at the target root)
+
+  - id: external-repo
+    path: ../some-other-php-repo

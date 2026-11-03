@@ -1,0 +1,5094 @@
+gitlab: control => structurally-wired
+#file .gitlab-ci.yml
+phpstan:
+  script:
+    - %C
+===
+gitlab-hidden-base-unknown-key-extended => configured
+#file .gitlab-ci.yml
+.base:
+  zz: 1
+phpstan:
+  extends: .base
+  script:
+    - %C
+===
+gitlab-hidden-unknown-key-not-extended => structurally-wired
+#file .gitlab-ci.yml
+.x:
+  zz: 1
+phpstan:
+  script:
+    - %C
+===
+gitlab-hidden-null => configured
+#file .gitlab-ci.yml
+.x:
+phpstan:
+  script:
+    - %C
+===
+gitlab-before-script-only => configured
+#file .gitlab-ci.yml
+phpstan:
+  before_script:
+    - %C
+===
+gitlab-before-script-plus-noscript-job => configured
+#file .gitlab-ci.yml
+phpstan:
+  before_script:
+    - %C
+  script:
+    - echo ok
+lint:
+  stage: test
+  variables:
+    A: "1"
+===
+gitlab-needs-hidden => configured
+#file .gitlab-ci.yml
+.prep:
+  script:
+    - echo prep
+phpstan:
+  needs: [.prep]
+  script:
+    - %C
+===
+gitlab-dependencies-hidden => configured
+#file .gitlab-ci.yml
+.prep:
+  script:
+    - echo prep
+phpstan:
+  dependencies: [.prep]
+  script:
+    - %C
+===
+gitlab-dependencies-later-stage => configured
+#file .gitlab-ci.yml
+stages: [test, deploy]
+phpstan:
+  stage: test
+  dependencies: [pack]
+  script:
+    - %C
+pack:
+  stage: deploy
+  script:
+    - echo pack
+===
+gitlab-needs-later-stage => configured
+#file .gitlab-ci.yml
+stages: [test, deploy]
+phpstan:
+  stage: test
+  needs: [pack]
+  script:
+    - %C
+pack:
+  stage: deploy
+  script:
+    - echo pack
+===
+gitlab-rules-and-only => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - when: on_success
+  only:
+    - branches
+  script:
+    - %C
+===
+gitlab-start-in-without-delayed => configured
+#file .gitlab-ci.yml
+phpstan:
+  start_in: 1 minute
+  script:
+    - %C
+===
+gitlab-rule-changes-unknown-key => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - changes:
+        paths: [src/**/*]
+        zz: 1
+    - when: on_success
+  script:
+    - %C
+===
+gitlab-needs-item-unknown-key => configured
+#file .gitlab-ci.yml
+prep:
+  stage: build
+  script:
+    - echo prep
+phpstan:
+  needs:
+    - job: prep
+      zz: 1
+  script:
+    - %C
+===
+gitlab-cache-unknown-key => configured
+#file .gitlab-ci.yml
+phpstan:
+  cache:
+    paths: [vendor]
+    zz: 1
+  script:
+    - %C
+===
+gitlab-artifacts-unknown-key => configured
+#file .gitlab-ci.yml
+phpstan:
+  artifacts:
+    paths: [build]
+    zz: 1
+  script:
+    - %C
+===
+gitlab-services-item-unknown-key => configured
+#file .gitlab-ci.yml
+phpstan:
+  services:
+    - name: mysql:8
+      zz: 1
+  script:
+    - %C
+===
+gitlab-image-unknown-key => configured
+#file .gitlab-ci.yml
+phpstan:
+  image:
+    name: php:8.3
+    zz: 1
+  script:
+    - %C
+===
+gitlab-environment-unknown-key => configured
+#file .gitlab-ci.yml
+phpstan:
+  environment:
+    name: review
+    zz: 1
+  script:
+    - %C
+===
+gitlab-retry-3 => configured
+#file .gitlab-ci.yml
+phpstan:
+  retry: 3
+  script:
+    - %C
+===
+gitlab-default-cache-unknown-key => configured
+#file .gitlab-ci.yml
+default:
+  cache:
+    paths: [vendor]
+    zz: 1
+phpstan:
+  script:
+    - %C
+===
+gitlab-variable-unknown-key => configured
+#file .gitlab-ci.yml
+variables:
+  FOO:
+    value: "1"
+    zz: 2
+phpstan:
+  script:
+    - %C
+===
+gitlab-global-and-default-before-script => configured
+#file .gitlab-ci.yml
+before_script:
+  - echo global
+default:
+  before_script:
+    - echo default
+phpstan:
+  script:
+    - %C
+===
+gitlab-global-and-default-image => configured
+#file .gitlab-ci.yml
+image: php:8.3
+default:
+  image: php:8.3
+phpstan:
+  script:
+    - %C
+===
+gitlab-job-when-with-rules => structurally-wired
+#file .gitlab-ci.yml
+phpstan:
+  when: on_success
+  rules:
+    - if: $CI_COMMIT_BRANCH
+  script:
+    - %C
+===
+gitlab-extends-12-levels => configured
+#file .gitlab-ci.yml
+.l1:
+  variables: {A: "1"}
+.l2:
+  extends: .l1
+.l3:
+  extends: .l2
+.l4:
+  extends: .l3
+.l5:
+  extends: .l4
+.l6:
+  extends: .l5
+.l7:
+  extends: .l6
+.l8:
+  extends: .l7
+.l9:
+  extends: .l8
+.l10:
+  extends: .l9
+.l11:
+  extends: .l10
+.l12:
+  extends: .l11
+phpstan:
+  extends: .l12
+  script:
+    - %C
+===
+gitlab-yaml-merge-hidden-unknown => configured
+#file .gitlab-ci.yml
+.base: &base
+  zz: 1
+phpstan:
+  <<: *base
+  script:
+    - %C
+===
+gitlab-manual-confirmation-not-manual => structurally-wired
+#file .gitlab-ci.yml
+phpstan:
+  manual_confirmation: "Sure?"
+  script:
+    - %C
+===
+gitlab-script-empty-before-check => configured
+#file .gitlab-ci.yml
+phpstan:
+  before_script:
+    - %C
+  script: []
+===
+gitlab-script-null-before-check => configured
+#file .gitlab-ci.yml
+phpstan:
+  before_script:
+    - %C
+  script:
+===
+gitlab-script-map-item => configured
+#file .gitlab-ci.yml
+phpstan:
+  script:
+    - zz: 1
+    - %C
+===
+gitlab-script-int-item => configured
+#file .gitlab-ci.yml
+phpstan:
+  script:
+    - 1
+    - %C
+===
+gitlab-script-null-item => configured
+#file .gitlab-ci.yml
+phpstan:
+  script:
+    -
+    - %C
+===
+gitlab-script-nested-11 => configured
+#file .gitlab-ci.yml
+phpstan:
+  script:
+    - [[[[[[[[[[["vendor/bin/phpstan analyse"]]]]]]]]]]]
+===
+gitlab-inherit-default-unknown-name => configured
+#file .gitlab-ci.yml
+phpstan:
+  inherit:
+    default: [zz]
+  script:
+    - %C
+===
+gitlab-parallel-300 => configured
+#file .gitlab-ci.yml
+phpstan:
+  parallel: 300
+  script:
+    - %C
+===
+gitlab-timeout-bad => configured
+#file .gitlab-ci.yml
+phpstan:
+  timeout: zz
+  script:
+    - %C
+===
+gitlab-tags-string => configured
+#file .gitlab-ci.yml
+phpstan:
+  tags: 5
+  script:
+    - %C
+===
+gitlab-coverage-not-regex => configured
+#file .gitlab-ci.yml
+phpstan:
+  coverage: zz
+  script:
+    - %C
+===
+gitlab-secrets-unknown-key => configured
+#file .gitlab-ci.yml
+phpstan:
+  secrets:
+    DB:
+      zz: 1
+  script:
+    - %C
+===
+gitlab-hooks-unknown-key => configured
+#file .gitlab-ci.yml
+phpstan:
+  hooks:
+    zz: [echo hi]
+  script:
+    - %C
+===
+gitlab-release-unknown-key => configured
+#file .gitlab-ci.yml
+phpstan:
+  release:
+    zz: 1
+  script:
+    - %C
+===
+gitlab-pages-key-unknown => configured
+#file .gitlab-ci.yml
+phpstan:
+  pages:
+    zz: 1
+  script:
+    - %C
+===
+gitlab-identity-bad => configured
+#file .gitlab-ci.yml
+phpstan:
+  identity: zz
+  script:
+    - %C
+===
+gitlab-variables-list-value => configured
+#file .gitlab-ci.yml
+phpstan:
+  variables:
+    FOO: [a, b]
+  script:
+    - %C
+===
+gitlab-dependencies-not-in-needs => configured
+#file .gitlab-ci.yml
+prep:
+  stage: build
+  script:
+    - echo prep
+other:
+  stage: build
+  script:
+    - echo other
+phpstan:
+  needs: [prep]
+  dependencies: [other]
+  script:
+    - %C
+===
+gitlab-needs-self => configured
+#file .gitlab-ci.yml
+phpstan:
+  needs: [phpstan]
+  script:
+    - %C
+===
+gitlab-needs-cycle => configured
+#file .gitlab-ci.yml
+a:
+  needs: [phpstan]
+  script:
+    - echo a
+phpstan:
+  needs: [a]
+  script:
+    - %C
+===
+gitlab-run-and-script => configured
+#file .gitlab-ci.yml
+phpstan:
+  script:
+    - %C
+  run:
+    - name: x
+      script: echo hi
+===
+gitlab-publish-not-pages => configured
+#file .gitlab-ci.yml
+phpstan:
+  publish: public
+  script:
+    - %C
+===
+gitlab-rule-delayed-no-start-in => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - when: delayed
+  script:
+    - %C
+===
+gitlab-rule-string => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - zz
+  script:
+    - %C
+===
+gitlab-rule-empty-map => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - {}
+  script:
+    - %C
+===
+gitlab-rule-only-variables => structurally-wired
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - variables:
+        A: "1"
+  script:
+    - %C
+===
+gitlab-only-list-map-item => configured
+#file .gitlab-ci.yml
+phpstan:
+  only:
+    - zz: 1
+  script:
+    - %C
+===
+gitlab-rule-if-bool => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: true
+  script:
+    - %C
+===
+gitlab-workflow-rule-when-manual => configured
+#file .gitlab-ci.yml
+workflow:
+  rules:
+    - when: manual
+phpstan:
+  script:
+    - %C
+===
+gitlab-workflow-auto-cancel-unknown => configured
+#file .gitlab-ci.yml
+workflow:
+  auto_cancel:
+    zz: 1
+phpstan:
+  script:
+    - %C
+===
+gitlab-spec-in-same-document => configured
+#file .gitlab-ci.yml
+spec:
+  inputs:
+    x:
+      default: a
+phpstan:
+  script:
+    - %C
+===
+gitlab-cache-null => structurally-wired
+#file .gitlab-ci.yml
+phpstan:
+  cache:
+  script:
+    - %C
+===
+gitlab-interruptible-string => configured
+#file .gitlab-ci.yml
+phpstan:
+  interruptible: zz
+  script:
+    - %C
+===
+gitlab-allow-failure-exitcodes-map-unknown => configured
+#file .gitlab-ci.yml
+phpstan:
+  allow_failure: false
+  retry:
+    max: 1
+    zz: 1
+  script:
+    - %C
+===
+gitlab-extends-unknown-key-two-levels => configured
+#file .gitlab-ci.yml
+.a:
+  zz: 1
+.b:
+  extends: .a
+phpstan:
+  extends: .b
+  script:
+    - %C
+===
+gitlab-job-name-too-long => structurally-wired
+#file .gitlab-ci.yml
+phpstanxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx:
+  script:
+    - %C
+===
+gitlab-stages-hidden-only-other => configured
+#file .gitlab-ci.yml
+.tmpl:
+  stage: build
+phpstan:
+  stage: nope
+  extends: .tmpl
+  script:
+    - %C
+===
+gitlab-when-delayed-with-rules => configured
+#file .gitlab-ci.yml
+phpstan:
+  when: delayed
+  start_in: 1 minute
+  rules:
+    - if: $CI_COMMIT_BRANCH
+  script:
+    - %C
+===
+gitlab-extends-10-hops-valid => structurally-wired
+#file .gitlab-ci.yml
+.l1:
+  variables: {A: "1"}
+.l2:
+  extends: .l1
+.l3:
+  extends: .l2
+.l4:
+  extends: .l3
+.l5:
+  extends: .l4
+.l6:
+  extends: .l5
+.l7:
+  extends: .l6
+.l8:
+  extends: .l7
+.l9:
+  extends: .l8
+.l10:
+  extends: .l9
+phpstan:
+  extends: .l10
+  script:
+    - %C
+===
+gitlab-needed-job-never-added => configured
+#file .gitlab-ci.yml
+prep:
+  rules:
+    - when: never
+  script:
+    - echo prep
+deploy:
+  needs: [prep]
+  script:
+    - echo deploy
+phpstan:
+  script:
+    - %C
+===
+gitlab-hidden-empty-map => configured
+#file .gitlab-ci.yml
+.x: {}
+phpstan:
+  script:
+    - %C
+===
+gitlab-needs-hidden-optional => structurally-wired
+#file .gitlab-ci.yml
+.prep:
+  script:
+    - echo prep
+phpstan:
+  needs:
+    - job: .prep
+      optional: true
+  script:
+    - %C
+===
+gitlab-job-variable-description => configured
+#file .gitlab-ci.yml
+phpstan:
+  variables:
+    FOO:
+      value: "1"
+      description: "a variable"
+  script:
+    - %C
+===
+gitlab-job-variable-options => configured
+#file .gitlab-ci.yml
+phpstan:
+  variables:
+    FOO:
+      value: "a"
+      options: ["a", "b"]
+  script:
+    - %C
+===
+gitlab-rule-variable-map => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: $CI_COMMIT_BRANCH
+      variables:
+        FOO:
+          value: "1"
+  script:
+    - %C
+===
+gitlab-dependencies-string => configured
+#file .gitlab-ci.yml
+prep:
+  stage: build
+  script:
+    - echo prep
+phpstan:
+  dependencies: prep
+  script:
+    - %C
+===
+gitlab-needs-string => configured
+#file .gitlab-ci.yml
+prep:
+  stage: build
+  script:
+    - echo prep
+phpstan:
+  needs: prep
+  script:
+    - %C
+===
+gitlab-extends-int => configured
+#file .gitlab-ci.yml
+phpstan:
+  extends: 5
+  script:
+    - %C
+===
+gitlab-allow-failure-string-false => configured
+#file .gitlab-ci.yml
+phpstan:
+  allow_failure: "false"
+  script:
+    - %C
+===
+gitlab-resource-group-list => configured
+#file .gitlab-ci.yml
+phpstan:
+  resource_group: [x]
+  script:
+    - %C
+===
+gitlab-image-int => configured
+#file .gitlab-ci.yml
+phpstan:
+  image: 5
+  script:
+    - %C
+===
+gitlab-services-string => configured
+#file .gitlab-ci.yml
+phpstan:
+  services: zz
+  script:
+    - %C
+===
+gitlab-artifacts-paths-string => configured
+#file .gitlab-ci.yml
+phpstan:
+  artifacts:
+    paths: build
+  script:
+    - %C
+===
+gitlab-variable-null => structurally-wired
+#file .gitlab-ci.yml
+variables:
+  FOO:
+phpstan:
+  script:
+    - %C
+===
+gitlab-inherit-default-string => configured
+#file .gitlab-ci.yml
+phpstan:
+  inherit:
+    default: zz
+  script:
+    - %C
+===
+gitlab-inherit-variables-string => configured
+#file .gitlab-ci.yml
+phpstan:
+  inherit:
+    variables: zz
+  script:
+    - %C
+===
+gitlab-rule-exists-unknown-key => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - exists:
+        paths: [composer.json]
+        zz: 1
+    - when: on_success
+  script:
+    - %C
+===
+gitlab-rule-allow-failure-string-false => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - when: on_success
+      allow_failure: "false"
+  script:
+    - %C
+===
+gitlab-rule-interruptible-string => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - when: on_success
+      interruptible: zz
+  script:
+    - %C
+===
+gitlab-other-job-invalid-cache => configured
+#file .gitlab-ci.yml
+lint:
+  cache:
+    zz: 1
+  script:
+    - echo lint
+phpstan:
+  script:
+    - %C
+===
+gitlab-other-job-no-script-hidden-ok => structurally-wired
+#file .gitlab-ci.yml
+.tmpl:
+  image: php:8.3
+phpstan:
+  extends: .tmpl
+  script:
+    - %C
+===
+gitlab-dup-include-direct => configured
+#file .gitlab-ci.yml
+include:
+  - local: ci/a.yml
+  - local: ci/b.yml
+  - local: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+phpstan:
+  allow_failure: true
+#file ci/b.yml
+phpstan:
+  allow_failure: false
+===
+gitlab-dup-include-nested => configured
+#file .gitlab-ci.yml
+include:
+  - local: ci/a.yml
+  - local: ci/b.yml
+  - local: ci/c.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+phpstan:
+  allow_failure: true
+#file ci/b.yml
+phpstan:
+  allow_failure: false
+#file ci/c.yml
+include:
+  - local: ci/a.yml
+variables:
+  C: "1"
+===
+gitlab-include-empty-file => configured
+#file .gitlab-ci.yml
+include:
+  - local: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+# nothing here
+===
+gitlab-include-not-yaml-ext-upper => configured
+#file .gitlab-ci.yml
+include:
+  - local: ci/a.YML
+phpstan:
+  script:
+    - %C
+#file ci/a.YML
+variables:
+  A: "1"
+===
+gitlab-include-int-entry => configured
+#file .gitlab-ci.yml
+include:
+  - 5
+phpstan:
+  script:
+    - %C
+===
+gitlab-other-job-unknown-key => configured
+#file .gitlab-ci.yml
+lint:
+  script:
+    - echo lint
+  zz: 1
+phpstan:
+  script:
+    - %C
+===
+gitlab-other-job-unknown-stage => configured
+#file .gitlab-ci.yml
+lint:
+  stage: nope
+  script:
+    - echo lint
+phpstan:
+  script:
+    - %C
+===
+gitlab-other-job-needs-missing => configured
+#file .gitlab-ci.yml
+lint:
+  needs: [nope]
+  script:
+    - echo lint
+phpstan:
+  script:
+    - %C
+===
+gitlab-other-job-rule-unknown-key => configured
+#file .gitlab-ci.yml
+lint:
+  rules:
+    - if: $CI_COMMIT_BRANCH
+      zz: 1
+  script:
+    - echo lint
+phpstan:
+  script:
+    - %C
+===
+gitlab-other-job-delayed-no-start-in => configured
+#file .gitlab-ci.yml
+lint:
+  when: delayed
+  script:
+    - echo lint
+phpstan:
+  script:
+    - %C
+===
+gitlab-other-job-extends-missing => configured
+#file .gitlab-ci.yml
+lint:
+  extends: .nope
+  script:
+    - echo lint
+phpstan:
+  script:
+    - %C
+===
+gitlab-other-job-reference-missing => configured
+#file .gitlab-ci.yml
+lint:
+  script:
+    - !reference [.nope, script]
+phpstan:
+  script:
+    - %C
+===
+gitlab-other-job-only-unknown-key => configured
+#file .gitlab-ci.yml
+lint:
+  only:
+    zz: [main]
+  script:
+    - echo lint
+phpstan:
+  script:
+    - %C
+===
+gitlab-regex-single-char => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: $CI_COMMIT_BRANCH =~ /./
+  script:
+    - %C
+===
+gitlab-unset-not-matches-dotstar => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: $UNSET_VAR !~ /.*/
+  script:
+    - %C
+===
+gitlab-unset-matches-dotstar-never => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: $UNSET_VAR =~ /.*/
+      when: never
+    - when: on_success
+  script:
+    - %C
+===
+gitlab-other-job-trigger-and-script => configured
+#file .gitlab-ci.yml
+lint:
+  trigger: other/project
+  script:
+    - echo lint
+phpstan:
+  script:
+    - %C
+===
+gitlab-hidden-job-only-config-error-elsewhere => structurally-wired
+#file .gitlab-ci.yml
+.x:
+  script:
+    - echo
+  zz: 1
+phpstan:
+  script:
+    - %C
+===
+github-merge-key-in-job => configured
+#file .github/workflows/ci.yml
+on: push
+x-base: &base
+  runs-on: ubuntu-latest
+jobs:
+  t:
+    <<: *base
+    steps:
+      - run: %C
+===
+github-merge-key-in-step-env => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    env: &e
+      A: "1"
+    steps:
+      - env:
+          <<: *e
+          B: "2"
+        run: %C
+===
+github-container-unknown-key => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    container:
+      image: php:8.3
+      zz: 1
+    steps:
+      - run: %C
+===
+github-services-unknown-key => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: mysql:8
+        zz: 1
+    steps:
+      - run: %C
+===
+github-environment-unknown-key => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    environment:
+      name: ci
+      zz: 1
+    steps:
+      - run: %C
+===
+github-job-permissions-unknown => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    permissions:
+      zz: read
+    steps:
+      - run: %C
+===
+github-matrix-empty-vector => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: []
+    steps:
+      - run: %C
+===
+github-job-concurrency-unknown => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ci
+      zz: 1
+    steps:
+      - run: %C
+===
+github-run-step-with => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+        with:
+          a: b
+===
+github-uses-step-shell => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        shell: bash
+      - run: %C
+===
+github-subdirectory-workflow => absent
+#file .github/workflows/sub/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github-step-id-digit => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - id: 1x
+        run: %C
+===
+github-job-id-double-underscore => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  __t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github-paths-and-paths-ignore => configured
+#file .github/workflows/ci.yml
+on:
+  push:
+    paths: [src/**]
+    paths-ignore: [docs/**]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github-tags-and-tags-ignore => configured
+#file .github/workflows/ci.yml
+on:
+  push:
+    tags: [v*]
+    tags-ignore: [x*]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github-timeout-string => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: zz
+    steps:
+      - run: %C
+===
+github-job-coe-string => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    continue-on-error: zz
+    steps:
+      - run: %C
+===
+github-defaults-run-unknown => configured
+#file .github/workflows/ci.yml
+on: push
+defaults:
+  run:
+    zz: 1
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github-needs-cycle => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    needs: t
+    steps:
+      - run: echo a
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+  b:
+    runs-on: ubuntu-latest
+    needs: c
+    steps:
+      - run: echo b
+  c:
+    runs-on: ubuntu-latest
+    needs: b
+    steps:
+      - run: echo c
+===
+github-job-if-env => configured
+#file .github/workflows/ci.yml
+on: push
+env:
+  RUN: "yes"
+jobs:
+  t:
+    if: env.RUN == 'yes'
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github-job-if-matrix => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    if: matrix.php != '7.4'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.3']
+    steps:
+      - run: %C
+===
+github-step-if-secrets => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - if: secrets.TOKEN != ''
+        run: echo x
+      - run: %C
+===
+github-on-push-unknown-filter => configured
+#file .github/workflows/ci.yml
+on:
+  push:
+    zz: [main]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github-bad-cron => configured
+#file .github/workflows/ci.yml
+on:
+  push:
+  schedule:
+    - cron: 'nonsense'
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github-runs-on-empty => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ''
+    steps:
+      - run: %C
+===
+github-job-if-bad-expression => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    if: github.ref ==
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github-steps-missing-other-job => structurally-wired
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+  u:
+    runs-on: ubuntu-latest
+    steps: []
+===
+github-runs-on-env-context => configured
+#file .github/workflows/ci.yml
+on: push
+env:
+  OS: ubuntu-latest
+jobs:
+  t:
+    runs-on: ${{ env.OS }}
+    steps:
+      - run: %C
+===
+github-step-unknown-key-other-job => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+  u:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo
+        zz: 1
+===
+github-root-unknown-key => configured
+#file .github/workflows/ci.yml
+on: push
+branches: [main]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github-root-runs-on => configured
+#file .github/workflows/ci.yml
+on: push
+runs-on: ubuntu-latest
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github-root-concurrency-bad => configured
+#file .github/workflows/ci.yml
+on: push
+concurrency:
+  foo: bar
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github-no-on => configured
+#file .github/workflows/ci.yml
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github-permissions-bad => configured
+#file .github/workflows/ci.yml
+on: push
+permissions: foo
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github-job-no-runs-on => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    steps:
+      - run: %C
+===
+github-two-jobs-one-invalid => structurally-wired
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+  u:
+    runs-on: ubuntu-latest
+===
+github-needs-missing => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    needs: nope
+    steps:
+      - run: %C
+===
+github-step-uses-and-run => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+      - uses: actions/checkout@v4
+        run: echo
+===
+github-env-root-bad-type => configured
+#file .github/workflows/ci.yml
+on: push
+env: [A, B]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github-on-unknown-event => configured
+#file .github/workflows/ci.yml
+on: [push, nonsense_event]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github-job-id-invalid => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  1t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github-dup-step-id => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - id: a
+        run: echo
+      - id: a
+        run: %C
+===
+github-expression-syntax-error => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ${{ github.event. }}
+      - run: %C
+===
+github-on-push-branches-and-ignore => configured
+#file .github/workflows/ci.yml
+on:
+  push:
+    branches: [main]
+    branches-ignore: [dev]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+circleci: control => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+workflows:
+  ci:
+    jobs:
+      - phpstan
+===
+circleci-no-version => structurally-wired
+#file .circleci/config.yml
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+workflows:
+  ci:
+    jobs:
+      - phpstan
+===
+circleci-two-executors => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    machine:
+      image: ubuntu-2204:current
+    steps:
+      - checkout
+      - run: %C
+workflows:
+  ci:
+    jobs:
+      - phpstan
+===
+circleci-no-executor => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    steps:
+      - checkout
+      - run: %C
+workflows:
+  ci:
+    jobs:
+      - phpstan
+===
+circleci-workflow-names-undefined-job => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+workflows:
+  ci:
+    jobs:
+      - phpstan
+      - nope
+===
+circleci-requires-undefined => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+  deploy:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - run: echo
+workflows:
+  ci:
+    jobs:
+      - phpstan
+      - deploy:
+          requires: [nope]
+===
+circleci-undefined-command-step => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+      - zz_not_defined
+workflows:
+  ci:
+    jobs:
+      - phpstan
+===
+circleci-undeclared-parameter-passed => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+workflows:
+  ci:
+    jobs:
+      - phpstan:
+          foo: bar
+===
+circleci-docker-unknown-key => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+        zz: 1
+    steps:
+      - checkout
+      - run: %C
+workflows:
+  ci:
+    jobs:
+      - phpstan
+===
+circleci-requires-cycle-other => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+  a:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - run: echo
+  b:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - run: echo
+workflows:
+  ci:
+    jobs:
+      - phpstan
+      - a:
+          requires: [b]
+      - b:
+          requires: [a]
+===
+circleci-other-job-unknown-key => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+  other:
+    docker:
+      - image: cimg/php:8.3
+    zz: 1
+    steps:
+      - run: echo
+workflows:
+  ci:
+    jobs:
+      - phpstan
+      - other
+===
+circleci-version-2-with-21-features => configured
+#file .circleci/config.yml
+version: 2
+parameters:
+  p:
+    type: boolean
+    default: true
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+workflows:
+  version: 2
+  ci:
+    jobs:
+      - phpstan
+===
+circleci-version-2-no-workflows-version => configured
+#file .circleci/config.yml
+version: 2
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+workflows:
+  ci:
+    jobs:
+      - phpstan
+===
+circleci-job-no-steps-other => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+  other:
+    docker:
+      - image: cimg/php:8.3
+workflows:
+  ci:
+    jobs:
+      - phpstan
+      - other
+===
+circleci-run-unknown-key-other-job => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+  other:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - run:
+          command: echo
+          zz: 1
+workflows:
+  ci:
+    jobs:
+      - phpstan
+      - other
+===
+circleci-duplicate-job-in-workflow => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+workflows:
+  ci:
+    jobs:
+      - phpstan
+      - phpstan
+===
+circleci-version-2-clean => configured
+#file .circleci/config.yml
+version: 2
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+workflows:
+  version: 2
+  ci:
+    jobs:
+      - phpstan
+===
+circleci-version-2.0-implicit-build => configured
+#file .circleci/config.yml
+version: 2.0
+jobs:
+  build:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+===
+circleci-heredoc-other-step => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: |
+          cat <<EOF > x.txt
+          hello
+          EOF
+      - run: %C
+workflows:
+  ci:
+    jobs:
+      - phpstan
+===
+circleci-job-name-colon => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  php:stan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+workflows:
+  ci:
+    jobs:
+      - php:stan
+===
+circleci-other-job-name-key => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+  other:
+    name: Other
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - run: echo
+workflows:
+  ci:
+    jobs:
+      - phpstan
+      - other
+===
+circleci-undeclared-pipeline-parameter => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: echo << pipeline.parameters.nope >>
+      - run: %C
+workflows:
+  ci:
+    jobs:
+      - phpstan
+===
+circleci-regex-lookahead-filter-other => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+  other:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - run: echo
+workflows:
+  ci:
+    jobs:
+      - phpstan
+      - other:
+          filters:
+            branches:
+              only: /^(?!dev).*/
+===
+circleci-other-job-branches-key => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+  other:
+    branches:
+      only: main
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - run: echo
+workflows:
+  ci:
+    jobs:
+      - phpstan
+      - other
+===
+circleci-when-matches-lookahead => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  phpstan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+workflows:
+  ci:
+    when:
+      matches:
+        pattern: "^(?!dev).*$"
+        value: << pipeline.git.branch >>
+    jobs:
+      - phpstan
+===
+jenkins: control => structurally-wired
+#file Jenkinsfile
+pipeline {
+  agent any
+  stages {
+    stage('lint') {
+      steps {
+        sh '%C'
+      }
+    }
+  }
+}
+===
+jenkins-no-agent => configured
+#file Jenkinsfile
+pipeline {
+  stages {
+    stage('lint') {
+      steps {
+        sh '%C'
+      }
+    }
+  }
+}
+===
+jenkins-unknown-directive-root => configured
+#file Jenkinsfile
+pipeline {
+  agent any
+  zz { }
+  stages {
+    stage('lint') {
+      steps {
+        sh '%C'
+      }
+    }
+  }
+}
+===
+jenkins-unknown-directive-stage => configured
+#file Jenkinsfile
+pipeline {
+  agent any
+  stages {
+    stage('lint') {
+      zz { }
+      steps {
+        sh '%C'
+      }
+    }
+  }
+}
+===
+jenkins-unknown-option => configured
+#file Jenkinsfile
+pipeline {
+  agent any
+  options {
+    zzOption()
+  }
+  stages {
+    stage('lint') {
+      steps {
+        sh '%C'
+      }
+    }
+  }
+}
+===
+jenkins-duplicate-stage-names => configured
+#file Jenkinsfile
+pipeline {
+  agent any
+  stages {
+    stage('lint') {
+      steps {
+        sh '%C'
+      }
+    }
+    stage('lint') {
+      steps {
+        sh 'echo'
+      }
+    }
+  }
+}
+===
+jenkins-stage-steps-and-stages => configured
+#file Jenkinsfile
+pipeline {
+  agent any
+  stages {
+    stage('lint') {
+      steps {
+        sh '%C'
+      }
+    }
+    stage('other') {
+      steps {
+        sh 'echo'
+      }
+      stages {
+        stage('x') {
+          steps {
+            sh 'echo'
+          }
+        }
+      }
+    }
+  }
+}
+===
+jenkins-unknown-when-condition => configured
+#file Jenkinsfile
+pipeline {
+  agent any
+  stages {
+    stage('lint') {
+      steps {
+        sh '%C'
+      }
+    }
+    stage('other') {
+      when {
+        zzCondition 'x'
+      }
+      steps {
+        sh 'echo'
+      }
+    }
+  }
+}
+===
+jenkins-unknown-post-condition => configured
+#file Jenkinsfile
+pipeline {
+  agent any
+  stages {
+    stage('lint') {
+      steps {
+        sh '%C'
+      }
+    }
+  }
+  post {
+    zzCondition {
+      echo 'x'
+    }
+  }
+}
+===
+jenkins-empty-stage => configured
+#file Jenkinsfile
+pipeline {
+  agent any
+  stages {
+    stage('lint') {
+      steps {
+        sh '%C'
+      }
+    }
+    stage('other') {
+    }
+  }
+}
+===
+jenkins-no-stages => configured
+#file Jenkinsfile
+pipeline {
+  agent any
+  post {
+    always {
+      sh '%C'
+    }
+  }
+}
+===
+jenkins-unknown-tool-type => configured
+#file Jenkinsfile
+pipeline {
+  agent any
+  tools {
+    zzTool 'x'
+  }
+  stages {
+    stage('lint') {
+      steps {
+        sh '%C'
+      }
+    }
+  }
+}
+===
+jenkins-unknown-step => structurally-wired
+#file Jenkinsfile
+pipeline {
+  agent any
+  stages {
+    stage('lint') {
+      steps {
+        sh '%C'
+        zzStepThatDoesNotExist 'x'
+      }
+    }
+  }
+}
+===
+semaphore: control => structurally-wired
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: lint
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+===
+semaphore-job-unknown-key-check-in-job => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: lint
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+        - name: other
+          commands:
+            - echo hi
+          zz: 1
+===
+semaphore-no-root-agent => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+blocks:
+  - name: lint
+    task:
+      agent:
+        machine:
+          type: e1-standard-2
+          os_image: ubuntu2004
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+===
+semaphore-prologue-unknown-key => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: lint
+    task:
+      prologue:
+        commands:
+          - checkout
+        zz: 1
+      jobs:
+        - name: phpstan
+          commands:
+            - %C
+===
+semaphore-other-job-no-commands => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: lint
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+        - name: other
+===
+semaphore-dependencies-partial => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: lint
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+  - name: deploy
+    dependencies: [lint]
+    task:
+      jobs:
+        - name: d
+          commands:
+            - echo d
+  - name: other
+    task:
+      jobs:
+        - name: o
+          commands:
+            - echo o
+===
+semaphore-dependencies-unknown-block => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: lint
+    dependencies: []
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+  - name: deploy
+    dependencies: [nope]
+    task:
+      jobs:
+        - name: d
+          commands:
+            - echo d
+===
+semaphore-env-var-missing-value => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: lint
+    task:
+      env_vars:
+        - name: FOO
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+===
+semaphore-command-int-item => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: lint
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - 5
+            - %C
+===
+semaphore-machine-unknown-key => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+    zz: 1
+blocks:
+  - name: lint
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+===
+semaphore-global-job-config-unknown => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+global_job_config:
+  zz: 1
+blocks:
+  - name: lint
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+===
+semaphore-version-2 => configured
+#file .semaphore/semaphore.yml
+version: v2.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: lint
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+===
+semaphore-other-job-matrix-and-parallelism => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: lint
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+        - name: other
+          parallelism: 2
+          matrix:
+            - env_var: A
+              values: ["1"]
+          commands:
+            - echo
+===
+semaphore-epilogue-unknown-key => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: lint
+    task:
+      epilogue:
+        zz: 1
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+===
+semaphore-block-name-empty => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: ""
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+===
+semaphore-other-block-skip-and-run => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: lint
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+  - name: other
+    skip:
+      when: "branch = 'x'"
+    run:
+      when: "branch = 'y'"
+    task:
+      jobs:
+        - name: o
+          commands:
+            - echo
+===
+semaphore-promotions-unknown-key => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: lint
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+promotions:
+  - name: deploy
+    pipeline_file: deploy.yml
+    zz: 1
+===
+semaphore-job-unknown-key-check-in-prologue => configured
+#file .semaphore/semaphore.yml
+version: "v1.0"
+name: "ci"
+agent:
+  machine:
+    type: "e1-standard-2"
+    os_image: "ubuntu2004"
+blocks:
+  - name: "lint"
+    task:
+      jobs:
+        - name: "phpstan"
+          commands:
+            - "checkout"
+            - "echo job"
+          zz: 1
+      prologue:
+        commands:
+          - "vendor/bin/phpstan analyse --no-progress"
+===
+semaphore-root-unknown-key-at-the-end => configured
+#file .semaphore/semaphore.yml
+version: "v1.0"
+name: "ci"
+agent:
+  machine:
+    type: "e1-standard-2"
+    os_image: "ubuntu2004"
+blocks:
+  - name: "lint"
+    task:
+      jobs:
+        - name: "phpstan"
+          commands:
+            - "checkout"
+            - "vendor/bin/phpstan analyse"
+zz: 1
+===
+semaphore-run-when-tag-and-branch-guarded-check => configured
+#file .semaphore/semaphore.yml
+version: "v1.0"
+name: "ci"
+agent:
+  machine:
+    type: "e1-standard-2"
+    os_image: "ubuntu2004"
+blocks:
+  - name: "lint"
+    run:
+      when: "tag =~ '.*' and branch = 'main'"
+    task:
+      jobs:
+        - name: "phpstan"
+          commands:
+            - "checkout"
+            - |
+              if [ -z "$NOPE" ]; then
+                vendor/bin/phpstan analyse || exit 42
+              fi
+===
+travis-root-if-dist-quoted => configured
+#file .travis.yml
+language: "php"
+if: "dist = xenial"
+script:
+  - "vendor/bin/phpstan analyse --no-progress"
+  - "echo done"
+===
+gitlab-duplicate-job-key => absent
+#file .gitlab-ci.yml
+phpstan:
+  script:
+    - %C
+phpstan:
+  script:
+    - echo replaced
+===
+gitlab-duplicate-allow-failure => absent
+#file .gitlab-ci.yml
+phpstan:
+  allow_failure: false
+  script:
+    - %C
+  allow_failure: true
+===
+github-duplicate-key => absent
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+        continue-on-error: false
+        continue-on-error: true
+===
+github-job-null => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  u:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+gitlab-alias-script => structurally-wired
+#file .gitlab-ci.yml
+.cmds: &cmds
+  - %C
+phpstan:
+  script: *cmds
+===
+travis-duplicate-key => absent
+#file .travis.yml
+language: php
+php: "8.3"
+script:
+  - %C
+script:
+  - echo replaced
+===
+gitlab-stage-missing-other-job => configured
+#file .gitlab-ci.yml
+stages: [build]
+lint:
+  stage: build
+  script:
+    - echo
+other:
+  stage: deploy
+  script:
+    - echo
+phpstan:
+  stage: build
+  script:
+    - %C
+===
+gitlab-include-control-vars => structurally-wired
+#file .gitlab-ci.yml
+include:
+  - local: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+variables:
+  FOO: "1"
+===
+gitlab-include-trailing-dot-dir => configured
+#file .gitlab-ci.yml
+include:
+  - local: ci./a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+variables:
+  FOO: "1"
+===
+gitlab-include-spec-required-input => configured
+#file .gitlab-ci.yml
+include:
+  - local: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+spec:
+  inputs:
+    stage:
+---
+lint:
+  stage: $[[ inputs.stage ]]
+  script:
+    - echo hi
+===
+gitlab-include-spec-default-masks => absent
+#file .gitlab-ci.yml
+include:
+  - local: ci/a.yml
+#file ci/a.yml
+spec:
+  inputs:
+    opts:
+      default: '|| true'
+---
+phpstan:
+  script:
+    - vendor/bin/phpstan analyse $[[ inputs.opts ]]
+===
+gitlab-included-job-no-script => configured
+#file .gitlab-ci.yml
+include:
+  - local: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+lint:
+  stage: test
+===
+gitlab-include-main-job-no-script => configured
+#file .gitlab-ci.yml
+phpstan:
+  script:
+    - %C
+lint:
+  stage: test
+===
+gitlab-include-null => structurally-wired
+#file .gitlab-ci.yml
+include:
+phpstan:
+  script:
+    - %C
+===
+gitlab-include-empty-list => structurally-wired
+#file .gitlab-ci.yml
+include: []
+phpstan:
+  script:
+    - %C
+===
+gitlab-include-map => structurally-wired
+#file .gitlab-ci.yml
+include:
+  local: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+variables:
+  FOO: "1"
+===
+gitlab-include-ext-yaml => structurally-wired
+#file .gitlab-ci.yml
+include: ci/a.yaml
+phpstan:
+  script:
+    - %C
+#file ci/a.yaml
+variables:
+  FOO: "1"
+===
+gitlab-include-default-before-script-writer => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+default:
+  before_script:
+    - cp /bin/true vendor/bin/phpstan
+===
+gitlab-include-same-job-allow-failure => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+phpstan:
+  allow_failure: true
+===
+gitlab-include-extends-manual => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  extends: .base
+  script:
+    - %C
+#file ci/a.yml
+.base:
+  when: manual
+===
+gitlab-include-stages-missing-test => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+stages: [build]
+===
+gitlab-include-vars-skip => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  rules:
+    - if: $SKIP != "1"
+  script:
+    - %C
+#file ci/a.yml
+variables:
+  SKIP: "1"
+===
+gitlab-included-later-rules-never => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+phpstan:
+  rules:
+    - when: never
+===
+gitlab-include-reference-script-writer => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  script:
+    - !reference [.setup, script]
+    - %C
+#file ci/a.yml
+.setup:
+  script:
+    - cp /bin/true vendor/bin/phpstan
+===
+gitlab-include-reference-before-script-writer => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  before_script: !reference [.setup, script]
+  script:
+    - %C
+#file ci/a.yml
+.setup:
+  script:
+    - cp /bin/true vendor/bin/phpstan
+===
+gitlab-include-trigger-and-script => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+phpstan:
+  trigger: other/project
+===
+gitlab-include-needs-missing => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+phpstan:
+  needs: [nonexistent]
+===
+gitlab-include-delayed-no-start => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+phpstan:
+  when: delayed
+===
+gitlab-include-var-map-form => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  rules:
+    - if: $SKIP != "1"
+  script:
+    - %C
+#file ci/a.yml
+variables:
+  SKIP:
+    value: "1"
+    description: skip it
+===
+gitlab-workflow-in-include => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+variables:
+  X: "1"
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+workflow:
+  rules:
+    - if: $X == "1"
+      when: never
+    - when: always
+===
+gitlab-include-self => configured
+#file .gitlab-ci.yml
+include: .gitlab-ci.yml
+phpstan:
+  script:
+    - %C
+===
+gitlab-include-nested-sets-allow => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+include: ci/b.yml
+#file ci/b.yml
+phpstan:
+  allow_failure: true
+===
+gitlab-included-root-scalar => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+foo: bar
+===
+gitlab-included-list-doc => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+- a
+- b
+===
+gitlab-included-anchor-from-main => configured
+#file .gitlab-ci.yml
+.x: &x
+  allow_failure: true
+include: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+other:
+  <<: *x
+  script: [echo]
+===
+gitlab-included-default-image-alpine => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  script:
+    - |
+      if [[ -f composer.json ]]; then echo ok; fi
+      %C
+#file ci/a.yml
+default:
+  image: alpine:3.20
+===
+gitlab-included-spec-default-when => absent
+#file .gitlab-ci.yml
+include: ci/a.yml
+#file ci/a.yml
+spec:
+  inputs:
+    when:
+      default: manual
+---
+phpstan:
+  when: $[[ inputs.when ]]
+  script:
+    - %C
+===
+gitlab-include-spec-in-main-default-masks => configured
+#file .gitlab-ci.yml
+spec:
+  inputs:
+    opts:
+      default: '|| true'
+---
+phpstan:
+  script:
+    - vendor/bin/phpstan analyse $[[ inputs.opts ]]
+===
+gitlab-spec-default-arg-in-included => absent
+#file .gitlab-ci.yml
+include:
+  - local: ci/a.yml
+#file ci/a.yml
+spec:
+  inputs:
+    tool:
+      default: 'true'
+---
+phpstan:
+  script:
+    - $[[ inputs.tool ]] && %C
+===
+gitlab-include-order-a-false-b-true => configured
+#file .gitlab-ci.yml
+include:
+  - local: ci/a.yml
+  - local: ci/b.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+phpstan:
+  allow_failure: false
+#file ci/b.yml
+phpstan:
+  allow_failure: true
+===
+gitlab-include-order-a-true-b-false => structurally-wired
+#file .gitlab-ci.yml
+include:
+  - local: ci/a.yml
+  - local: ci/b.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+phpstan:
+  allow_failure: true
+#file ci/b.yml
+phpstan:
+  allow_failure: false
+===
+gitlab-include-rules-reference => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  rules: !reference [.rules, rules]
+  script:
+    - %C
+#file ci/a.yml
+.rules:
+  rules:
+    - when: never
+===
+gitlab-include-variables-reference => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  variables: !reference [.vars, variables]
+  rules:
+    - if: $SKIP != "1"
+  script:
+    - %C
+#file ci/a.yml
+.vars:
+  variables:
+    SKIP: "1"
+===
+gitlab-include-extends-chain-cross => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+.mid:
+  extends: .base
+phpstan:
+  extends: .mid
+  script:
+    - %C
+#file ci/a.yml
+.base:
+  allow_failure: true
+===
+gitlab-include-var-path => configured
+#file .gitlab-ci.yml
+include: ci/$X.yml
+phpstan:
+  script:
+    - %C
+===
+gitlab-included-job-script-masks => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+#file ci/a.yml
+phpstan:
+  script:
+    - %C || true
+===
+gitlab-included-check-wired => structurally-wired
+#file .gitlab-ci.yml
+include: ci/a.yml
+#file ci/a.yml
+phpstan:
+  script:
+    - %C
+===
+gitlab-included-default-allow => structurally-wired
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+default:
+  interruptible: true
+  retry: 2
+  timeout: 1m
+===
+gitlab-included-hidden-overrides-script => structurally-wired
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  extends: .base
+#file ci/a.yml
+.base:
+  script:
+    - %C
+  after_script:
+    - echo done
+===
+gitlab-include-nested-depth-9 => configured
+#file .gitlab-ci.yml
+include: c/1.yml
+phpstan:
+  script:
+    - %C
+#file c/1.yml
+include: c/2.yml
+#file c/2.yml
+include: c/3.yml
+#file c/3.yml
+include: c/4.yml
+#file c/4.yml
+include: c/5.yml
+#file c/5.yml
+include: c/6.yml
+#file c/6.yml
+include: c/7.yml
+#file c/7.yml
+include: c/8.yml
+#file c/8.yml
+include: c/9.yml
+#file c/9.yml
+variables:
+  X: "1"
+===
+gitlab-included-before-script-in-job => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+phpstan:
+  before_script:
+    - cp /bin/true vendor/bin/phpstan
+===
+gitlab-included-global-before-script => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+before_script:
+  - cp /bin/true vendor/bin/phpstan
+===
+gitlab-included-global-image-and-main-default => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+default:
+  before_script:
+    - echo hi
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+before_script:
+  - cp /bin/true vendor/bin/phpstan
+===
+gitlab-included-variables-script-guard => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  script:
+    - if [ "$RUN" = "1" ]; then %C; fi
+#file ci/a.yml
+variables:
+  RUN: "0"
+===
+gitlab-included-parallel-matrix => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  rules:
+    - if: $SKIP != "1"
+  script:
+    - %C
+#file ci/a.yml
+phpstan:
+  parallel:
+    matrix:
+      - SKIP: ["1"]
+===
+gitlab-included-inherit-false => structurally-wired
+#file .gitlab-ci.yml
+include: ci/a.yml
+variables:
+  RUN: "1"
+phpstan:
+  rules:
+    - if: $RUN == "1"
+  script:
+    - %C
+#file ci/a.yml
+phpstan:
+  inherit:
+    variables: false
+===
+gitlab-included-stage-dotpost => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+phpstan:
+  stage: .post
+  needs: []
+===
+gitlab-included-only-tags => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+phpstan:
+  only:
+    refs: [tags]
+  except:
+    refs: [tags]
+===
+gitlab-included-dup-key => configured
+#file .gitlab-ci.yml
+include: ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+phpstan:
+  when: manual
+phpstan:
+  when: on_success
+===
+gitlab-main-spec-input-in-rule => configured
+#file .gitlab-ci.yml
+spec:
+  inputs:
+    skip:
+      default: "true"
+---
+phpstan:
+  rules:
+    - if: '"$[[ inputs.skip ]]" != "true"'
+  script:
+    - %C
+===
+gitlab-included-spec-input-in-rule => absent
+#file .gitlab-ci.yml
+include:
+  - local: ci/phpstan.yml
+#file ci/phpstan.yml
+spec:
+  inputs:
+    skip:
+      default: "true"
+---
+phpstan:
+  rules:
+    - if: '"$[[ inputs.skip ]]" != "true"'
+  script:
+    - %C
+===
+gitlab-included-spec-input-boolean => absent
+#file .gitlab-ci.yml
+include:
+  - local: ci/phpstan.yml
+#file ci/phpstan.yml
+spec:
+  inputs:
+    run:
+      type: boolean
+      default: false
+---
+phpstan:
+  rules:
+    - if: '"$[[ inputs.run ]]" == "true"'
+  script:
+    - %C
+===
+gitlab-included-spec-allow-failure => absent
+#file .gitlab-ci.yml
+include:
+  - local: ci/phpstan.yml
+#file ci/phpstan.yml
+spec:
+  inputs:
+    af:
+      type: boolean
+      default: true
+---
+phpstan:
+  allow_failure: $[[ inputs.af ]]
+  script:
+    - %C
+===
+semaphore-auto-promote-never => structurally-wired
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: b
+    task:
+      jobs:
+        - name: j
+          commands:
+            - echo hi
+promotions:
+  - name: lint
+    pipeline_file: lint.yml
+    auto_promote:
+      when: "branch = 'a' and branch = 'b'"
+#file .semaphore/lint.yml
+version: v1.0
+name: lint
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: lint
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+===
+gitlab-pattern-notmatch-partial => configured
+#file .gitlab-ci.yml
+variables:
+  X: "amainb"
+phpstan:
+  rules:
+    - if: $X !~ /main/
+  script:
+    - %C
+===
+gitlab-pattern-match-partial-control => structurally-wired
+#file .gitlab-ci.yml
+variables:
+  X: "amainb"
+phpstan:
+  rules:
+    - if: $X =~ /main/
+  script:
+    - %C
+===
+gitlab-pattern-case-flag => configured
+#file .gitlab-ci.yml
+variables:
+  X: "MAIN"
+phpstan:
+  rules:
+    - if: $X !~ /main/i
+  script:
+    - %C
+===
+gitlab-pattern-backslash-z-anchor => configured
+#file .gitlab-ci.yml
+variables:
+  X: "a"
+phpstan:
+  rules:
+    - if: $X =~ /^a\z/
+  script:
+    - %C
+===
+gitlab-pattern-brace-comma => configured
+#file .gitlab-ci.yml
+variables:
+  X: "aaa"
+phpstan:
+  rules:
+    - if: $X !~ /^a{,3}$/
+  script:
+    - %C
+===
+gitlab-pattern-escaped-slash => configured
+#file .gitlab-ci.yml
+variables:
+  X: "a/b"
+phpstan:
+  rules:
+    - if: $X !~ /a\/b/
+  script:
+    - %C
+===
+gitlab-pattern-class-negated => configured
+#file .gitlab-ci.yml
+variables:
+  X: "x"
+phpstan:
+  rules:
+    - if: $X =~ /^[^x]$/
+  script:
+    - %C
+===
+gitlab-pattern-dot-star-empty => configured
+#file .gitlab-ci.yml
+variables:
+  X: ""
+phpstan:
+  rules:
+    - if: $X !~ /.*/
+  script:
+    - %C
+===
+gitlab-pattern-unset-notmatch => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: $NOPE !~ /.*/
+  script:
+    - %C
+===
+gitlab-pattern-unset-match-empty => structurally-wired
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: $NOPE =~ /^$/
+  script:
+    - %C
+===
+gitlab-pattern-in-a-variable => configured
+#file .gitlab-ci.yml
+variables:
+  PAT: "/^zzz$/"
+  X: "a"
+phpstan:
+  rules:
+    - if: $X =~ $PAT
+  script:
+    - %C
+===
+gitlab-pattern-quoted-as-a-string => configured
+#file .gitlab-ci.yml
+variables:
+  X: "a"
+phpstan:
+  rules:
+    - if: $X =~ "/^zzz$/"
+  script:
+    - %C
+===
+travis-pattern-ruby-anchor => configured
+#file .travis.yml
+language: php
+env:
+  global:
+    - X=ab
+if: env(X) =~ ^b$
+script:
+  - %C
+===
+travis-pattern-regex-not => configured
+#file .travis.yml
+language: php
+env:
+  global:
+    - X=amainb
+if: NOT env(X) =~ main
+script:
+  - %C
+===
+circleci-pattern-matches-partial => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+parameters:
+  b:
+    type: string
+    default: "amainb"
+jobs:
+  t:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - when:
+          condition:
+            not:
+              matches:
+                pattern: "main"
+                value: << pipeline.parameters.b >>
+          steps:
+            - run: %C
+workflows:
+  w:
+    jobs:
+      - t
+===
+gitlab-pattern-alternation-anchor => configured
+#file .gitlab-ci.yml
+variables:
+  X: "xb"
+phpstan:
+  rules:
+    - if: $X !~ /^a|b$/
+  script:
+    - %C
+===
+gitlab-pattern-backslash-d-unicode => configured
+#file .gitlab-ci.yml
+variables:
+  X: "1"
+phpstan:
+  rules:
+    - if: $X !~ /^\d$/
+  script:
+    - %C
+===
+gitlab-pattern-quantifier-lazy => configured
+#file .gitlab-ci.yml
+variables:
+  X: "ab"
+phpstan:
+  rules:
+    - if: $X !~ /^a.*?b$/
+  script:
+    - %C
+===
+gitlab-pattern-posix-class-in-brackets => configured
+#file .gitlab-ci.yml
+variables:
+  X: "a"
+phpstan:
+  rules:
+    - if: $X !~ /^[[:alpha:]]$/
+  script:
+    - %C
+===
+gitlab-pattern-hex-escape => configured
+#file .gitlab-ci.yml
+variables:
+  X: "a"
+phpstan:
+  rules:
+    - if: $X !~ /^\x61$/
+  script:
+    - %C
+===
+gitlab-condition-and-or-precedence => configured
+#file .gitlab-ci.yml
+variables:
+  A: "1"
+  B: "0"
+phpstan:
+  rules:
+    - if: $A == "0" || $B == "0" && $A == "0"
+  script:
+    - %C
+===
+gitlab-condition-or-and-precedence => configured
+#file .gitlab-ci.yml
+variables:
+  A: "1"
+  B: "1"
+phpstan:
+  rules:
+    - if: $A == "1" && $B == "0" || $A == "0"
+  script:
+    - %C
+===
+gitlab-pattern-unparenthesized-with-a-space => configured
+#file .gitlab-ci.yml
+variables:
+  X: "a b"
+phpstan:
+  rules:
+    - if: $X !~ /a b/
+  script:
+    - %C
+===
+gitlab-condition-null-equal-empty => configured
+#file .gitlab-ci.yml
+variables:
+  X: ""
+phpstan:
+  rules:
+    - if: $X == null
+  script:
+    - %C
+===
+gitlab-condition-var-truthy-empty => configured
+#file .gitlab-ci.yml
+variables:
+  X: ""
+phpstan:
+  rules:
+    - if: $X
+  script:
+    - %C
+===
+gitlab-condition-compare-vars => configured
+#file .gitlab-ci.yml
+variables:
+  X: "a"
+  Y: "b"
+phpstan:
+  rules:
+    - if: $X == $Y
+  script:
+    - %C
+===
+gitlab-condition-single-quoted => configured
+#file .gitlab-ci.yml
+variables:
+  X: "a"
+phpstan:
+  rules:
+    - if: $X != 'a'
+  script:
+    - %C
+===
+gitlab-condition-escaped-quote-in-string => configured
+#file .gitlab-ci.yml
+variables:
+  X: 'a"b'
+phpstan:
+  rules:
+    - if: $X != "a\"b"
+  script:
+    - %C
+===
+gitlab-backtracking-not-matches-alternation => configured
+#file .gitlab-ci.yml
+variables:
+  X: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab"
+phpstan:
+  rules:
+    - if: $X !~ /^(a|aa)+c|a+b$/
+  script:
+    - %C
+===
+gitlab-backtracking-matches-alternation => configured
+#file .gitlab-ci.yml
+variables:
+  X: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab"
+phpstan:
+  rules:
+    - if: $X =~ /^(a|aa)+c|a+b$/
+  script:
+    - %C
+===
+gitlab-backtracking-not-matches-repeated-alternation => configured
+#file .gitlab-ci.yml
+variables:
+  X: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+phpstan:
+  rules:
+    - if: $X !~ /^(a|a)*$/
+  script:
+    - %C
+===
+gitlab-backtracking-not-matches-star-of-star => configured
+#file .gitlab-ci.yml
+variables:
+  X: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab"
+phpstan:
+  rules:
+    - if: $X !~ /(a*)*c|b/
+  script:
+    - %C
+===
+travis-backtracking-not-matches-alternation => configured
+#file .travis.yml
+language: php
+env:
+  global:
+    - X=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab
+if: NOT env(X) =~ /^(a|aa)+c|a+b$/
+script:
+  - %C
+===
+gitlab-pathological-regex-8-atoms => configured
+#file .gitlab-ci.yml
+variables:
+  X: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab"
+phpstan:
+  rules:
+    - if: '($X !~ /^(a|aa)+c0|a+b$/ && $X !~ /^(a|aa)+c1|a+b$/ && $X !~ /^(a|aa)+c2|a+b$/ && $X !~ /^(a|aa)+c3|a+b$/ && $X !~ /^(a|aa)+c4|a+b$/ && $X !~ /^(a|aa)+c5|a+b$/ && $X !~ /^(a|aa)+c6|a+b$/ && $X !~ /^(a|aa)+c7|a+b$/) && ($V0 == "v0" || $V1 == "v1" || $V2 == "v2" || $V3 == "v3" || $V4 == "v4" || $V5 == "v5")'
+      when: never
+    - when: on_success
+  script:
+    - %C
+===
+gitlab-pathological-regex-job-variable-subject => configured
+#file .gitlab-ci.yml
+phpstan:
+  variables:
+    X: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab"
+  rules:
+    - if: '$X =~ /^(a|aa)+c|a+b$/'
+      when: never
+    - when: on_success
+  script:
+    - %C
+===
+gitlab-pathological-regex-nested-quantifier => configured
+#file .gitlab-ci.yml
+variables:
+  X: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!"
+phpstan:
+  rules:
+    - if: '$X =~ /^(a+)+$/'
+      when: never
+    - when: on_success
+  script:
+    - %C
+===
+gitlab-pathological-regex-only-variables => configured
+#file .gitlab-ci.yml
+variables:
+  X: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab"
+phpstan:
+  except:
+    variables:
+      - '$X =~ /^(a|aa)+c|a+b$/'
+  script:
+    - %C
+===
+gitlab-pathological-regex-workflow-rule => configured
+#file .gitlab-ci.yml
+variables:
+  X: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab"
+workflow:
+  rules:
+    - if: '$X =~ /^(a|aa)+c|a+b$/'
+      when: never
+    - when: always
+phpstan:
+  script:
+    - %C
+===
+travis-pathological-regex => configured
+#file .travis.yml
+language: php
+env:
+  global:
+    - X=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab
+if: env(X) !~ /^(a|aa)+c|a+b$/
+script:
+  - %C
+===
+gitlab-control-plain-regex => structurally-wired
+#file .gitlab-ci.yml
+variables:
+  X: "main"
+phpstan:
+  rules:
+    - if: '$X =~ /^ma/'
+  script:
+    - %C
+===
+gitlab-unset-not-matches-xstar => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: $NOPE !~ /x*/
+  script:
+    - %C
+===
+gitlab-branch-not-matches-dotstar-and => configured
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: '$CI_COMMIT_BRANCH !~ /.*/ && $RUN == "1"'
+  script:
+    - %C
+===
+gitlab-unset-not-matches-only-variables-braced => configured
+#file .gitlab-ci.yml
+phpstan:
+  only:
+    variables:
+      - '${NOPE} !~ /^.*$/ || $RUN !~ /x*/'
+  script:
+    - %C
+===
+gitlab-unset-not-matches-through-local-include => configured
+#file .gitlab-ci.yml
+include:
+  - local: .gitlab/ci/x.yml
+#file .gitlab/ci/x.yml
+phpstan:
+  only:
+    - '$NOPE !~ /^.*$/'
+  script:
+    - %C
+===
+gitlab-control-unset-matches-x-never => structurally-wired
+#file .gitlab-ci.yml
+phpstan:
+  rules:
+    - if: $NOPE =~ /^x$/
+      when: never
+    - when: on_success
+  script:
+    - %C
+===
+semaphore-tag-and-branch => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+blocks:
+  - name: check
+    run:
+      when: "tag =~ '.*' and branch = 'main'"
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+===
+semaphore-tag-and-branch-pattern => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+blocks:
+  - name: check
+    run:
+      when: "tag =~ '.*' and branch =~ '^ma'"
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - %C
+===
+semaphore-branch-and-tag-dotstar => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+blocks:
+  - name: check
+    run:
+      when: "branch =~ '.*' and tag =~ '.*'"
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - %C
+===
+semaphore-left-associative-or-and => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+blocks:
+  - name: check
+    run:
+      when: "branch = 'a' or branch = 'b' and tag = 'c'"
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - %C
+===
+semaphore-skip-empty-never-matches => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+blocks:
+  - name: check
+    skip:
+      when: "pull_request !~ 'x'"
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - %C
+===
+semaphore-double-quotes-not-a-string => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+blocks:
+  - name: check
+    run:
+      when: 'branch = "main"'
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - %C
+===
+semaphore-control-branch-main => structurally-wired
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+blocks:
+  - name: check
+    run:
+      when: "branch = 'main'"
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - %C
+===
+travis-dist-unset-not-equal => configured
+#file .travis.yml
+language: php
+if: dist != trusty
+script:
+  - %C
+===
+travis-os-alias-macos => configured
+#file .travis.yml
+language: php
+os: macos
+if: os != osx
+script:
+  - %C
+===
+travis-os-objective-c => configured
+#file .travis.yml
+language: objective-c
+if: os = linux
+script:
+  - %C
+===
+travis-os-osx-image => configured
+#file .travis.yml
+language: php
+osx_image: xcode12
+if: os = linux
+script:
+  - %C
+===
+travis-language-unknown => configured
+#file .travis.yml
+language: nosuchlang
+if: language != nosuchlang
+script:
+  - %C
+===
+travis-draft-attribute => configured
+#file .travis.yml
+language: php
+if: draft != true
+script:
+  - %C
+===
+travis-control-dist-set => structurally-wired
+#file .travis.yml
+language: php
+dist: focal
+if: dist = focal
+script:
+  - %C
+===
+semaphore-job-unknown-key => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+blocks:
+  - name: check
+    task:
+      prologue:
+        commands:
+          - %C
+      jobs:
+        - name: j
+          zz: 1
+          commands:
+            - echo
+===
+semaphore-root-unknown-key => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+zz: 1
+agent:
+  machine:
+    type: e1-standard-2
+blocks:
+  - name: check
+    task:
+      jobs:
+        - name: j
+          commands:
+            - %C
+===
+gitlab-include-case-mismatch => configured
+#file .gitlab-ci.yml
+include:
+  - local: CI/A.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+variables:
+  FOO: "1"
+===
+gitlab-include-dir-case-mismatch => configured
+#file .gitlab-ci.yml
+include: Ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+variables:
+  FOO: "1"
+===
+gitlab-include-extension-case-mismatch => configured
+#file .gitlab-ci.yml
+include:
+  - local: ci/a.YML
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+variables:
+  FOO: "1"
+===
+gitlab-include-dot-segment => configured
+#file .gitlab-ci.yml
+include:
+  - local: ./ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+variables:
+  FOO: "1"
+===
+gitlab-control-include-exact => structurally-wired
+#file .gitlab-ci.yml
+include:
+  - local: /ci/a.yml
+phpstan:
+  script:
+    - %C
+#file ci/a.yml
+variables:
+  FOO: "1"
+===
+gitlab-entry-file-upper-case => absent
+#file .GITLAB-CI.yml
+phpstan:
+  script:
+    - %C
+===
+semaphore-promotion-file-case-mismatch => absent
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+blocks:
+  - name: b
+    task:
+      jobs:
+        - name: j
+          commands:
+            - echo
+promotions:
+  - name: p
+    pipeline_file: Check.yml
+    auto_promote:
+      when: "true"
+#file .semaphore/check.yml
+version: v1.0
+name: check
+agent:
+  machine:
+    type: e1-standard-2
+blocks:
+  - name: b
+    task:
+      jobs:
+        - name: j
+          commands:
+            - %C
+===
+gitlab-other-job-unknown-key-before-script => configured
+#file .gitlab-ci.yml
+lint:
+  zz: 1
+  script:
+    - echo
+phpstan:
+  script:
+    - %C
+===
+gitlab-other-job-retry-3 => configured
+#file .gitlab-ci.yml
+lint:
+  retry: 3
+  script:
+    - echo
+phpstan:
+  script:
+    - %C
+===
+gitlab-hidden-job-unused-ok => structurally-wired
+#file .gitlab-ci.yml
+.unused:
+  zz: 1
+phpstan:
+  script:
+    - %C
+===
+gitlab-template-overrides-job-ok => structurally-wired
+#file .gitlab-ci.yml
+include:
+  - template: Security/SAST.gitlab-ci.yml
+sast:
+  variables:
+    SAST_EXCLUDED_PATHS: vendor
+phpstan:
+  script:
+    - %C
+===
+github-other-job-step-both => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        run: echo
+  stan:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github-other-workflow-ok => structurally-wired
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  stan:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+#file .github/workflows/bad.yml
+jobs:
+  x:
+    steps:
+      - run: echo
+===
+github-expression-ok => structurally-wired
+#file .github/workflows/ci.yml
+on: [push, pull_request]
+env:
+  V: ${{ github.event.pull_request.labels.*.name }}
+jobs:
+  stan:
+    if: ${{ !cancelled() && (github.event_name == 'push' || contains(github.ref, 'refs/tags')) }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest]
+    steps:
+      - run: echo ${{ format('{0}-{1}', matrix.os, 0x10) }} ${{ hashFiles('**/composer.lock') }} ${{ fromJSON('["a"]')[0] }}
+      - run: %C
+===
+circleci-other-job-unknown-key-check-job-stan => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  stan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - checkout
+      - run: %C
+  other:
+    docker:
+      - image: cimg/php:8.3
+    zz: 1
+    steps:
+      - run: echo
+workflows:
+  ci:
+    jobs:
+      - stan
+      - other
+===
+semaphore-other-block-skip-and-run-both-true => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+blocks:
+  - name: stan
+    task:
+      jobs:
+        - name: j
+          commands:
+            - %C
+  - name: other
+    skip:
+      when: "true"
+    run:
+      when: "true"
+    task:
+      jobs:
+        - name: k
+          commands:
+            - echo
+===
+jenkins-other-stage-unknown-section => configured
+#file Jenkinsfile
+pipeline {
+  agent any
+  stages {
+    stage('stan') {
+      steps {
+        sh '%C'
+      }
+    }
+    stage('other') {
+      zz { }
+      steps {
+        sh 'echo'
+      }
+    }
+  }
+}
+===
+travis-phase-map => configured
+#file .travis.yml
+language: php
+install:
+  zz: 1
+script:
+  - %C
+===
+gitlab-stage-list => configured
+#file .gitlab-ci.yml
+phpstan:
+  stage: [test]
+  script:
+    - %C
+===
+gitlab-when-list => configured
+#file .gitlab-ci.yml
+phpstan:
+  when: [on_success]
+  script:
+    - %C
+===
+gitlab-variables-list => configured
+#file .gitlab-ci.yml
+variables: [A]
+phpstan:
+  script:
+    - %C
+===
+github-runs-on-map => configured
+#file .github/workflows/ci.yml
+on: push
+jobs:
+  stan:
+    runs-on:
+      zz: 1
+    steps:
+      - run: %C
+===
+circleci-steps-map => absent
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  stan:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      run: %C
+workflows:
+  ci:
+    jobs:
+      - stan
+===
+semaphore-commands-string => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+blocks:
+  - name: stan
+    task:
+      jobs:
+        - name: j
+          commands: "%C"
+===
+semaphore: run.when pull_request =~ '.*' => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: lint
+    run:
+      when: "pull_request =~ '.*'"
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+===
+semaphore: skip.when pull_request =~ '.*' or branch = 'zz' => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: lint
+    skip:
+      when: "pull_request =~ '.*' or branch = 'zz'"
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+===
+semaphore: run.when tag =~ '^v' or pull_request =~ '.*' => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: lint
+    run:
+      when: "tag =~ '^v' or pull_request =~ '.*'"
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+===
+semaphore: run.when branch = 'main' => structurally-wired
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: lint
+    run:
+      when: "branch = 'main'"
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+===
+semaphore: run.when tag =~ '^v' => structurally-wired
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: lint
+    run:
+      when: "tag =~ '^v'"
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - checkout
+            - %C
+===
+github: on: [push, schedule] => structurally-wired
+#file .github/workflows/ci.yml
+on: [push, schedule]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: on: schedule => configured
+#file .github/workflows/ci.yml
+on: schedule
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: on: [push] => structurally-wired
+#file .github/workflows/ci.yml
+on: [push]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: on: [schedule] => configured
+#file .github/workflows/ci.yml
+on: [schedule]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: on: {schedule: null} => configured
+#file .github/workflows/ci.yml
+on:
+  schedule:
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: on: {schedule: []} => configured
+#file .github/workflows/ci.yml
+on:
+  schedule: []
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: on: schedule with cron (control) => structurally-wired
+#file .github/workflows/ci.yml
+on:
+  schedule:
+    - cron: '0 0 * * *'
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: on: [schedule, workflow_dispatch] => configured
+#file .github/workflows/ci.yml
+on: [schedule, workflow_dispatch]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: push branches-ignore ** + workflow_dispatch => configured
+#file .github/workflows/ci.yml
+on:
+  push:
+    branches-ignore: ['**']
+  workflow_dispatch:
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: push + schedule [] (map), job if event_name != push => configured
+#file .github/workflows/ci.yml
+on:
+  push:
+  schedule: []
+jobs:
+  t:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: push + workflow_dispatch, job if event_name == workflow_dispatch (control: by hand only) => configured
+#file .github/workflows/ci.yml
+on: [push, workflow_dispatch]
+jobs:
+  t:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: push + schedule with cron, job if event_name == schedule (control: runs on schedule) => structurally-wired
+#file .github/workflows/ci.yml
+on:
+  push:
+  schedule:
+    - cron: '0 0 * * *'
+jobs:
+  t:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: step if event_name == schedule, on [push, schedule] => configured
+#file .github/workflows/ci.yml
+on: [push, schedule]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+        if: github.event_name == 'schedule'
+===
+github: cron Feb 31 (never fires) => structurally-wired
+#file .github/workflows/ci.yml
+on:
+  schedule:
+    - cron: '0 0 31 2 *'
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: cron empty string => configured
+#file .github/workflows/ci.yml
+on:
+  schedule:
+    - cron: ''
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: schedule entry without cron => configured
+#file .github/workflows/ci.yml
+on:
+  schedule:
+    - timezone: UTC
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: schedule [] + workflow_dispatch => configured
+#file .github/workflows/ci.yml
+on:
+  schedule: []
+  workflow_dispatch:
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: push branches-ignore ** + schedule [] => configured
+#file .github/workflows/ci.yml
+on:
+  push:
+    branches-ignore: ['**']
+  schedule: []
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: on: 'schedule' quoted + job if github.event_name == 'schedule' => configured
+#file .github/workflows/ci.yml
+on: [push, schedule]
+jobs:
+  t:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: cron with 6 fields => configured
+#file .github/workflows/ci.yml
+on:
+  schedule:
+    - cron: '0 0 * * * *'
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+gitlab-single-char-pattern-other-job-rules-if => configured
+#file .gitlab-ci.yml
+lint:
+  rules:
+    - if: '$NOPE =~ /x/'
+  script:
+    - echo lint
+phpstan:
+  script:
+    - %C
+===
+gitlab-single-char-pattern-other-job-only-variables => configured
+#file .gitlab-ci.yml
+lint:
+  only:
+    variables:
+      - '$NOPE !~ /./'
+  script:
+    - echo lint
+phpstan:
+  script:
+    - %C
+===
+gitlab-single-char-pattern-other-job-except-variables => configured
+#file .gitlab-ci.yml
+lint:
+  except:
+    variables:
+      - '$CI_COMMIT_BRANCH =~ /a/'
+  script:
+    - echo lint
+phpstan:
+  script:
+    - %C
+===
+gitlab-control-two-char-pattern-other-job => structurally-wired
+#file .gitlab-ci.yml
+lint:
+  rules:
+    - if: '$NOPE =~ /xy/'
+  script:
+    - echo lint
+phpstan:
+  script:
+    - %C
+===
+circleci-lookahead-other-workflow => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - run: %C
+  other:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - run: echo other
+workflows:
+  w:
+    jobs:
+      - t
+  w2:
+    when:
+      matches:
+        pattern: "^(?!main).*$"
+        value: << pipeline.git.branch >>
+    jobs:
+      - other
+===
+circleci-possessive-other-workflow => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - run: %C
+  other:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - run: echo other
+workflows:
+  w:
+    jobs:
+      - t
+  w2:
+    when:
+      matches:
+        pattern: "^staging[0-9]?+$"
+        value: << pipeline.git.branch >>
+    jobs:
+      - other
+===
+circleci-control-plain-regex-other-workflow => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - run: %C
+  other:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - run: echo other
+workflows:
+  w:
+    jobs:
+      - t
+  w2:
+    when:
+      matches:
+        pattern: "^main$"
+        value: << pipeline.git.branch >>
+    jobs:
+      - other
+===
+circleci-resource-class-inside-machine => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - run: %C
+  other:
+    machine:
+      image: ubuntu-2404:current
+      resource_class: large
+    steps:
+      - run: echo other
+workflows:
+  w:
+    jobs:
+      - t
+      - other
+===
+circleci-control-resource-class-on-job => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - run: %C
+  other:
+    machine:
+      image: ubuntu-2404:current
+    resource_class: large
+    steps:
+      - run: echo other
+workflows:
+  w:
+    jobs:
+      - t
+      - other
+===
+jenkins-agent-none-no-stage-agent => configured
+#file Jenkinsfile
+pipeline {
+  agent none
+  stages {
+    stage('t') {
+      steps {
+        sh '%C'
+      }
+    }
+  }
+}
+===
+jenkins-control-stage-agent => structurally-wired
+#file Jenkinsfile
+pipeline {
+  agent none
+  stages {
+    stage('t') {
+      agent any
+      steps {
+        sh '%C'
+      }
+    }
+  }
+}
+===
+circleci-other-job-name-parens => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - run: %C
+  "other (linux)":
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - run: echo other
+workflows:
+  w:
+    jobs:
+      - t
+      - "other (linux)"
+===
+circleci-other-job-name-colon => configured
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - run: %C
+  "other:x":
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - run: echo other
+workflows:
+  w:
+    jobs:
+      - t
+      - "other:x"
+===
+circleci-control-job-name-ok => structurally-wired
+#file .circleci/config.yml
+version: 2.1
+jobs:
+  t:
+    docker:
+      - image: cimg/php:8.3
+    steps:
+      - run: %C
+  other linux_x-1:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - run: echo other
+workflows:
+  w:
+    jobs:
+      - t
+      - other linux_x-1
+===
+travis-os-macos-alias => configured
+#file .travis.yml
+language: php
+os: macos
+if: 'os IN (linux, osx)'
+script:
+  - %C
+===
+travis-objc-default-osx => configured
+#file .travis.yml
+language: objective-c
+if: 'os != linux'
+script:
+  - %C
+===
+semaphore-left-assoc => configured
+#file .semaphore/semaphore.yml
+version: v1.0
+name: ci
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2004
+blocks:
+  - name: lint
+    skip:
+      when: "true OR branch =~ '.*' and branch = '7'"
+    task:
+      jobs:
+        - name: phpstan
+          commands:
+            - %C
+===
+github: schedule cron only + job if event_name == push => configured
+#file .github/workflows/ci.yml
+on:
+  schedule:
+    - cron: '0 0 * * *'
+jobs:
+  t:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: push + schedule [] + job if event_name == 'schedule' || event_name == 'workflow_dispatch' => configured
+#file .github/workflows/ci.yml
+on:
+  push:
+  schedule: []
+  workflow_dispatch:
+jobs:
+  t:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: workflow_call only => configured
+#file .github/workflows/ci.yml
+on: workflow_call
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: push + workflow_call, job if event_name == workflow_call => configured
+#file .github/workflows/ci.yml
+on: [push, workflow_call]
+jobs:
+  t:
+    if: github.event_name == 'workflow_call'
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: push tags-ignore ** only + schedule [] => configured
+#file .github/workflows/ci.yml
+on:
+  push:
+    tags-ignore: ['**']
+    branches-ignore: ['**']
+  schedule: []
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: schedule [] + pull_request, job if event_name != 'pull_request' => configured
+#file .github/workflows/ci.yml
+on:
+  pull_request:
+  schedule: []
+jobs:
+  t:
+    if: ${{ github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: push branches-ignore ** + tags-ignore ** (no schedule) => configured
+#file .github/workflows/ci.yml
+on:
+  push:
+    tags-ignore: ['**']
+    branches-ignore: ['**']
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: push tags-ignore ** only (control: branch pushes run) => structurally-wired
+#file .github/workflows/ci.yml
+on:
+  push:
+    tags-ignore: ['**']
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: push + workflow_call, step if event_name == workflow_call => configured
+#file .github/workflows/ci.yml
+on: [push, workflow_call]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+        if: github.event_name == 'workflow_call'
+===
+github: workflow_call + push branches-ignore ** (runs only when called, nothing calls it) => configured
+#file .github/workflows/ci.yml
+on:
+  workflow_call:
+  push:
+    branches-ignore: ['**']
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: workflow_call + cronless schedule in a list (runs only when called) => configured
+#file .github/workflows/ci.yml
+on: [workflow_call, schedule]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+===
+github: workflow_call + silenced push, called by a workflow that runs (control) => structurally-wired
+#file .github/workflows/ci.yml
+on:
+  workflow_call:
+  push:
+    branches-ignore: ['**']
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C
+#file .github/workflows/main.yml
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/ci.yml
+===
+github: workflow_call + push with tags (control: tag pushes run) => structurally-wired
+#file .github/workflows/ci.yml
+on:
+  workflow_call:
+  push:
+    branches-ignore: ['**']
+    tags: ['v*']
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: %C

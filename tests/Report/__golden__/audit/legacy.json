@@ -1,0 +1,316 @@
+{
+  "schemaVersion": "1.0.0",
+  "analyzerVersion": "1.0.0",
+  "scoringVersion": "0.2.0-provisional",
+  "repo": {
+    "root": "/tmp/trellis-fixture-clone-pair",
+    "identity": "fixture-clone-pair"
+  },
+  "sourceCoverage": {
+    "production": {
+      "files": 2,
+      "sloc": 26
+    },
+    "test": {
+      "files": 0,
+      "sloc": 0
+    }
+  },
+  "completeness": "complete",
+  "metrics": {
+    "complexity.cc.max.production": {
+      "id": "complexity.cc.max.production",
+      "state": "complete",
+      "value": 10,
+      "unit": "cc"
+    },
+    "complexity.cc.max.test": {
+      "id": "complexity.cc.max.test",
+      "state": "not-applicable",
+      "unit": "cc"
+    },
+    "complexity.cc.p50.production": {
+      "id": "complexity.cc.p50.production",
+      "state": "complete",
+      "value": 10,
+      "unit": "cc"
+    },
+    "complexity.cc.p50.test": {
+      "id": "complexity.cc.p50.test",
+      "state": "not-applicable",
+      "unit": "cc"
+    },
+    "complexity.cc.p90.production": {
+      "id": "complexity.cc.p90.production",
+      "state": "complete",
+      "value": 10,
+      "unit": "cc"
+    },
+    "complexity.cc.p90.test": {
+      "id": "complexity.cc.p90.test",
+      "state": "not-applicable",
+      "unit": "cc"
+    },
+    "complexity.functions.production": {
+      "id": "complexity.functions.production",
+      "state": "complete",
+      "value": 2,
+      "unit": "count",
+      "detail": {
+        "files": 2,
+        "sloc": 26
+      }
+    },
+    "complexity.functions.test": {
+      "id": "complexity.functions.test",
+      "state": "complete",
+      "value": 0,
+      "unit": "count",
+      "detail": {
+        "files": 0,
+        "sloc": 0
+      }
+    },
+    "complexity.nesting.max.production": {
+      "id": "complexity.nesting.max.production",
+      "state": "complete",
+      "value": 1,
+      "unit": "depth"
+    },
+    "complexity.nesting.max.test": {
+      "id": "complexity.nesting.max.test",
+      "state": "complete",
+      "value": 0,
+      "unit": "depth"
+    },
+    "duplication.density.production": {
+      "id": "duplication.density.production",
+      "state": "complete",
+      "value": 1,
+      "unit": "ratio",
+      "numerator": 26,
+      "denominator": 26
+    },
+    "duplication.density.test": {
+      "id": "duplication.density.test",
+      "state": "not-applicable",
+      "unit": "ratio"
+    },
+    "duplication.duplicated-lines.production": {
+      "id": "duplication.duplicated-lines.production",
+      "state": "complete",
+      "value": 26,
+      "unit": "lines"
+    },
+    "duplication.duplicated-lines.test": {
+      "id": "duplication.duplicated-lines.test",
+      "state": "complete",
+      "value": 0,
+      "unit": "lines"
+    },
+    "duplication.groups.production": {
+      "id": "duplication.groups.production",
+      "state": "complete",
+      "value": 1,
+      "unit": "count"
+    },
+    "duplication.groups.test": {
+      "id": "duplication.groups.test",
+      "state": "complete",
+      "value": 0,
+      "unit": "count"
+    },
+    "erosion.eroded-count.production": {
+      "id": "erosion.eroded-count.production",
+      "state": "complete",
+      "value": 0,
+      "unit": "count"
+    },
+    "erosion.eroded-count.test": {
+      "id": "erosion.eroded-count.test",
+      "state": "complete",
+      "value": 0,
+      "unit": "count"
+    },
+    "erosion.eroded-share.production": {
+      "id": "erosion.eroded-share.production",
+      "state": "complete",
+      "value": 0,
+      "unit": "ratio"
+    },
+    "erosion.eroded-share.test": {
+      "id": "erosion.eroded-share.test",
+      "state": "not-applicable",
+      "unit": "ratio"
+    },
+    "erosion.mass.production": {
+      "id": "erosion.mass.production",
+      "state": "complete",
+      "value": 40.8,
+      "unit": "mass"
+    },
+    "erosion.mass.test": {
+      "id": "erosion.mass.test",
+      "state": "complete",
+      "value": 0,
+      "unit": "mass"
+    },
+    "graph.edges.external": {
+      "id": "graph.edges.external",
+      "state": "complete",
+      "value": 0,
+      "unit": "count"
+    },
+    "graph.edges.local": {
+      "id": "graph.edges.local",
+      "state": "complete",
+      "value": 0,
+      "unit": "count"
+    },
+    "graph.edges.unresolved": {
+      "id": "graph.edges.unresolved",
+      "state": "complete",
+      "value": 0,
+      "unit": "count"
+    },
+    "graph.files": {
+      "id": "graph.files",
+      "state": "complete",
+      "value": 2,
+      "unit": "count"
+    },
+    "import-cycle.density": {
+      "id": "import-cycle.density",
+      "state": "complete",
+      "value": 0,
+      "unit": "ratio",
+      "numerator": 0,
+      "denominator": 2
+    },
+    "import-cycle.groups": {
+      "id": "import-cycle.groups",
+      "state": "complete",
+      "value": 0,
+      "unit": "count"
+    },
+    "import-cycle.modules": {
+      "id": "import-cycle.modules",
+      "state": "complete",
+      "value": 0,
+      "unit": "count"
+    }
+  },
+  "score": {
+    "index": 16,
+    "direction": "lower-is-better",
+    "partial": false,
+    "contributions": [
+      {
+        "dimension": "complexity-erosion",
+        "points": 0,
+        "metricIds": [
+          "erosion.eroded-count.production",
+          "erosion.eroded-share.production"
+        ]
+      },
+      {
+        "dimension": "duplication",
+        "points": 16,
+        "metricIds": [
+          "duplication.density.production",
+          "duplication.groups.production"
+        ]
+      },
+      {
+        "dimension": "import-cycle",
+        "points": 0,
+        "metricIds": [
+          "import-cycle.density",
+          "import-cycle.groups"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "kind": "duplication.clone-group",
+      "path": "src/CloneA.php",
+      "range": {
+        "start": {
+          "line": 1
+        },
+        "end": {
+          "line": 13
+        }
+      },
+      "summary": "2 copies of 105 normalized tokens",
+      "facts": {
+        "members": [
+          {
+            "path": "src/CloneA.php",
+            "startLine": 1,
+            "endLine": 13
+          },
+          {
+            "path": "src/CloneB.php",
+            "startLine": 1,
+            "endLine": 13
+          }
+        ],
+        "tokenCount": 105,
+        "lineOverlap": {
+          "version": 1,
+          "overlaps": false,
+          "memberIndexes": [],
+          "spans": []
+        }
+      }
+    }
+  ],
+  "safeguards": [
+    {
+      "id": "pre-commit-hook",
+      "evidence": "absent",
+      "locations": []
+    },
+    {
+      "id": "agent-hooks",
+      "evidence": "absent",
+      "locations": []
+    },
+    {
+      "id": "lint-script",
+      "evidence": "absent",
+      "locations": []
+    },
+    {
+      "id": "typecheck-script",
+      "evidence": "absent",
+      "locations": []
+    },
+    {
+      "id": "test-script",
+      "evidence": "absent",
+      "locations": []
+    },
+    {
+      "id": "coverage-budget",
+      "evidence": "absent",
+      "locations": []
+    },
+    {
+      "id": "file-size-budget",
+      "evidence": "absent",
+      "locations": []
+    },
+    {
+      "id": "duplication-budget",
+      "evidence": "absent",
+      "locations": []
+    }
+  ],
+  "run": {
+    "auditedAt": "2026-01-01T00:00:00.000Z",
+    "durationMs": 7
+  }
+}

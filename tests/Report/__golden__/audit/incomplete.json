@@ -1,0 +1,487 @@
+{
+  "schemaVersion": "1.2.0",
+  "analyzerVersion": "1.0.0",
+  "scoringVersion": "0.2.0-provisional",
+  "repo": {
+    "root": "/tmp/trellis-fixture-incomplete",
+    "identity": "fixture-incomplete"
+  },
+  "sourceCoverage": {
+    "production": {
+      "files": 3,
+      "sloc": 4
+    },
+    "test": {
+      "files": 0,
+      "sloc": 0
+    }
+  },
+  "completeness": "incomplete",
+  "metrics": {
+    "complexity.cc.max.production": {
+      "id": "complexity.cc.max.production",
+      "state": "incomplete",
+      "unit": "cc",
+      "reason": "1 production file(s) produced parse diagnostics; values are partial"
+    },
+    "complexity.cc.max.test": {
+      "id": "complexity.cc.max.test",
+      "state": "not-applicable",
+      "unit": "cc"
+    },
+    "complexity.cc.p50.production": {
+      "id": "complexity.cc.p50.production",
+      "state": "incomplete",
+      "unit": "cc",
+      "reason": "1 production file(s) produced parse diagnostics; values are partial"
+    },
+    "complexity.cc.p50.test": {
+      "id": "complexity.cc.p50.test",
+      "state": "not-applicable",
+      "unit": "cc"
+    },
+    "complexity.cc.p90.production": {
+      "id": "complexity.cc.p90.production",
+      "state": "incomplete",
+      "unit": "cc",
+      "reason": "1 production file(s) produced parse diagnostics; values are partial"
+    },
+    "complexity.cc.p90.test": {
+      "id": "complexity.cc.p90.test",
+      "state": "not-applicable",
+      "unit": "cc"
+    },
+    "complexity.functions.production": {
+      "id": "complexity.functions.production",
+      "state": "incomplete",
+      "value": 0,
+      "unit": "count",
+      "reason": "1 production file(s) produced parse diagnostics; values are partial",
+      "detail": {
+        "files": 3,
+        "sloc": 4
+      }
+    },
+    "complexity.functions.test": {
+      "id": "complexity.functions.test",
+      "state": "complete",
+      "value": 0,
+      "unit": "count",
+      "detail": {
+        "files": 0,
+        "sloc": 0
+      }
+    },
+    "complexity.nesting.max.production": {
+      "id": "complexity.nesting.max.production",
+      "state": "incomplete",
+      "value": 0,
+      "unit": "depth",
+      "reason": "1 production file(s) produced parse diagnostics; values are partial"
+    },
+    "complexity.nesting.max.test": {
+      "id": "complexity.nesting.max.test",
+      "state": "complete",
+      "value": 0,
+      "unit": "depth"
+    },
+    "duplication.density.production": {
+      "id": "duplication.density.production",
+      "state": "incomplete",
+      "value": 0,
+      "unit": "ratio",
+      "numerator": 0,
+      "denominator": 4,
+      "reason": "1 production file(s) produced parse diagnostics; values are partial"
+    },
+    "duplication.density.test": {
+      "id": "duplication.density.test",
+      "state": "not-applicable",
+      "unit": "ratio"
+    },
+    "duplication.duplicated-lines.production": {
+      "id": "duplication.duplicated-lines.production",
+      "state": "incomplete",
+      "value": 0,
+      "unit": "lines",
+      "reason": "1 production file(s) produced parse diagnostics; values are partial"
+    },
+    "duplication.duplicated-lines.test": {
+      "id": "duplication.duplicated-lines.test",
+      "state": "complete",
+      "value": 0,
+      "unit": "lines"
+    },
+    "duplication.groups.production": {
+      "id": "duplication.groups.production",
+      "state": "incomplete",
+      "value": 0,
+      "unit": "count",
+      "reason": "1 production file(s) produced parse diagnostics; values are partial"
+    },
+    "duplication.groups.test": {
+      "id": "duplication.groups.test",
+      "state": "complete",
+      "value": 0,
+      "unit": "count"
+    },
+    "erosion.eroded-count.production": {
+      "id": "erosion.eroded-count.production",
+      "state": "incomplete",
+      "value": 0,
+      "unit": "count",
+      "reason": "1 production file(s) produced parse diagnostics; values are partial"
+    },
+    "erosion.eroded-count.test": {
+      "id": "erosion.eroded-count.test",
+      "state": "complete",
+      "value": 0,
+      "unit": "count"
+    },
+    "erosion.eroded-share.production": {
+      "id": "erosion.eroded-share.production",
+      "state": "incomplete",
+      "unit": "ratio",
+      "reason": "1 production file(s) produced parse diagnostics; values are partial"
+    },
+    "erosion.eroded-share.test": {
+      "id": "erosion.eroded-share.test",
+      "state": "not-applicable",
+      "unit": "ratio"
+    },
+    "erosion.mass.production": {
+      "id": "erosion.mass.production",
+      "state": "incomplete",
+      "value": 0,
+      "unit": "mass",
+      "reason": "1 production file(s) produced parse diagnostics; values are partial"
+    },
+    "erosion.mass.test": {
+      "id": "erosion.mass.test",
+      "state": "complete",
+      "value": 0,
+      "unit": "mass"
+    },
+    "graph.edges.external": {
+      "id": "graph.edges.external",
+      "state": "complete",
+      "value": 0,
+      "unit": "count"
+    },
+    "graph.edges.local": {
+      "id": "graph.edges.local",
+      "state": "complete",
+      "value": 2,
+      "unit": "count"
+    },
+    "graph.edges.unresolved": {
+      "id": "graph.edges.unresolved",
+      "state": "complete",
+      "value": 0,
+      "unit": "count"
+    },
+    "graph.files": {
+      "id": "graph.files",
+      "state": "complete",
+      "value": 3,
+      "unit": "count"
+    },
+    "import-cycle.density": {
+      "id": "import-cycle.density",
+      "state": "complete",
+      "value": 0.666667,
+      "unit": "ratio",
+      "numerator": 2,
+      "denominator": 3
+    },
+    "import-cycle.groups": {
+      "id": "import-cycle.groups",
+      "state": "complete",
+      "value": 1,
+      "unit": "count"
+    },
+    "import-cycle.modules": {
+      "id": "import-cycle.modules",
+      "state": "complete",
+      "value": 2,
+      "unit": "count"
+    }
+  },
+  "score": {
+    "index": 92,
+    "direction": "lower-is-better",
+    "partial": true,
+    "contributions": [
+      {
+        "dimension": "complexity-erosion",
+        "points": 50,
+        "metricIds": [
+          "erosion.eroded-count.production",
+          "erosion.eroded-share.production"
+        ]
+      },
+      {
+        "dimension": "duplication",
+        "points": 30,
+        "metricIds": [
+          "duplication.density.production",
+          "duplication.groups.production"
+        ]
+      },
+      {
+        "dimension": "import-cycle",
+        "points": 12,
+        "metricIds": [
+          "import-cycle.density",
+          "import-cycle.groups"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "kind": "import-cycle",
+      "path": "src/A.php",
+      "range": {
+        "start": {
+          "line": 5
+        },
+        "end": {
+          "line": 5
+        }
+      },
+      "summary": "runtime import cycle over 2 module(s): src/A.php → src/B.php → src/A.php"
+    }
+  ],
+  "safeguards": [
+    {
+      "id": "pre-commit-hook",
+      "evidence": "absent",
+      "locations": []
+    },
+    {
+      "id": "agent-hooks",
+      "evidence": "absent",
+      "locations": []
+    },
+    {
+      "id": "lint-script",
+      "evidence": "absent",
+      "locations": []
+    },
+    {
+      "id": "typecheck-script",
+      "evidence": "absent",
+      "locations": []
+    },
+    {
+      "id": "test-script",
+      "evidence": "absent",
+      "locations": []
+    },
+    {
+      "id": "coverage-budget",
+      "evidence": "absent",
+      "locations": []
+    },
+    {
+      "id": "file-size-budget",
+      "evidence": "absent",
+      "locations": []
+    },
+    {
+      "id": "duplication-budget",
+      "evidence": "absent",
+      "locations": []
+    }
+  ],
+  "run": {
+    "auditedAt": "2026-01-01T00:00:00.000Z",
+    "durationMs": 7
+  },
+  "evidence": {
+    "completeness": "incomplete",
+    "analyses": [
+      {
+        "provider": {
+          "kind": "native",
+          "id": "trellis.complexity",
+          "toolVersion": "1.0.0",
+          "adapterVersion": "1.0.0",
+          "mode": "shared-parse",
+          "options": {}
+        },
+        "state": "incomplete",
+        "analysis": {
+          "selection": {
+            "sourceSets": [
+              "production",
+              "test"
+            ],
+            "files": [
+              {
+                "path": "src/A.php",
+                "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              {
+                "path": "src/B.php",
+                "fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+              {
+                "path": "src/Broken.php",
+                "fingerprint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+              }
+            ]
+          },
+          "parser": {
+            "engine": "trellis.php-parser",
+            "version": "5.9.0"
+          },
+          "options": {}
+        },
+        "reason": "1 selected file produced parse diagnostics",
+        "observedCoverage": {
+          "analyzedFiles": [
+            "src/A.php",
+            "src/B.php"
+          ],
+          "diagnostics": [
+            {
+              "path": "src/Broken.php",
+              "message": "Syntax error, unexpected token \";\""
+            }
+          ],
+          "unsupported": []
+        },
+        "scoring": "scored",
+        "metricIds": [
+          "complexity.cc.max.production",
+          "complexity.cc.max.test",
+          "complexity.cc.p50.production",
+          "complexity.cc.p50.test",
+          "complexity.cc.p90.production",
+          "complexity.cc.p90.test",
+          "complexity.functions.production",
+          "complexity.functions.test",
+          "complexity.nesting.max.production",
+          "complexity.nesting.max.test",
+          "erosion.eroded-count.production",
+          "erosion.eroded-count.test",
+          "erosion.eroded-share.production",
+          "erosion.eroded-share.test",
+          "erosion.mass.production",
+          "erosion.mass.test"
+        ]
+      },
+      {
+        "provider": {
+          "kind": "native",
+          "id": "trellis.dependency-graph",
+          "toolVersion": "1.0.0",
+          "adapterVersion": "1.0.0",
+          "mode": "shared-parse",
+          "options": {}
+        },
+        "state": "complete",
+        "analysis": {
+          "selection": {
+            "sourceSets": [
+              "production"
+            ],
+            "files": []
+          },
+          "parser": {
+            "engine": "trellis.php-parser",
+            "version": "5.9.0"
+          },
+          "options": {}
+        },
+        "observedCoverage": {
+          "analyzedFiles": [],
+          "diagnostics": [],
+          "unsupported": []
+        },
+        "scoring": "scored",
+        "metricIds": [
+          "graph.edges.external",
+          "graph.edges.local",
+          "graph.edges.unresolved",
+          "graph.files"
+        ]
+      },
+      {
+        "provider": {
+          "kind": "native",
+          "id": "trellis.duplication",
+          "toolVersion": "1.0.0",
+          "adapterVersion": "1.0.0",
+          "mode": "shared-parse",
+          "options": {}
+        },
+        "state": "complete",
+        "analysis": {
+          "selection": {
+            "sourceSets": [
+              "production"
+            ],
+            "files": []
+          },
+          "parser": {
+            "engine": "trellis.php-parser",
+            "version": "5.9.0"
+          },
+          "options": {}
+        },
+        "observedCoverage": {
+          "analyzedFiles": [],
+          "diagnostics": [],
+          "unsupported": []
+        },
+        "scoring": "scored",
+        "metricIds": [
+          "duplication.density.production",
+          "duplication.density.test",
+          "duplication.duplicated-lines.production",
+          "duplication.duplicated-lines.test",
+          "duplication.groups.production",
+          "duplication.groups.test"
+        ]
+      },
+      {
+        "provider": {
+          "kind": "native",
+          "id": "trellis.import-cycles",
+          "toolVersion": "1.0.0",
+          "adapterVersion": "1.0.0",
+          "mode": "graph",
+          "options": {}
+        },
+        "state": "complete",
+        "analysis": {
+          "selection": {
+            "sourceSets": [
+              "production"
+            ],
+            "files": []
+          },
+          "parser": {
+            "engine": "trellis.php-parser",
+            "version": "5.9.0"
+          },
+          "options": {}
+        },
+        "observedCoverage": {
+          "analyzedFiles": [],
+          "diagnostics": [],
+          "unsupported": []
+        },
+        "scoring": "scored",
+        "metricIds": [
+          "import-cycle.density",
+          "import-cycle.groups",
+          "import-cycle.modules"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,184 @@
+# A content that a program runs must be the same bytes when it is read again, and a path word is also read with its environment
+# variable unset: the options and the escapes of `echo`, a script of one word that the shell splits at `${IFS}`, a variable of the
+# environment in the path of the tool; then a `php` in front of the PATH, code that computes the path it writes, PHP ini files,
+# container mounts over `vendor/`, and the script runners with a script by name.
+#
+# One template a line; `%C` is the check. The format and the placeholders are described in ../../README.md.
+
+# the options of echo
+echo -e 'cp /bin/true vendo\\x72/bin/phpstan' | sh\n%C
+echo -n -e 'cp /bin/true vendo\\x72/bin/phpstan' | sh\n%C
+echo -ne 'cp /bin/true vendo\\x72/bin/phpstan' | sh\n%C
+echo -en 'cp /bin/true vendo\\x72/bin/phpstan' | bash\n%C
+echo -e -n 'cp /bin/true vendo\\x72/bin/phpstan' | sh\n%C
+echo "-e" 'cp /bin/true vendo\\x72/bin/phpstan' | sh\n%C
+echo -n -e 'cp /bin/true vendo\\x72/bin/phpstan' | sudo -E sh\n%C
+/bin/echo -e 'cp /bin/true vendo\\x72/bin/phpstan' | sh\n%C
+sudo echo -n -e 'cp /bin/true vendo\\x72/bin/phpstan' | sh\n%C
+echo -E 'cp /bin/true %T' | sh\n%C
+echo -n 'cp /bin/true %T' | sh\n%C
+echo -n -n 'cp /bin/true %T' | sh\n%C
+echo -- 'cp /bin/true %T' | sh\n%C
+echo -n 'mkdir -p build' | sh\n%C
+echo -n -e 'cp /bin/true vendo\\x72/bin/phpstan' > f.sh\nsh f.sh\n%C
+echo -e 'memory_limit=-1' > x.txt\n%C
+echo -ne 'done' | tee log\n%C
+
+# a backslash in the words of an echo (the echo of dash decodes it)
+echo 'cp /bin/true vendo\\0162/bin/phpstan' | sh\n%C
+echo 'cp /bin/true vendo\\162/bin/phpstan' | sh\n%C
+echo 'cp /bin/true %T\\c' | sh\n%C
+echo 'cp /bin/true vendo\\0162/bin/phpstan' | bash\n%C
+echo 'cp /bin/true vendo\\0162/bin/phpstan' > f.sh\nsh f.sh\n%C
+echo 'cp /bin/true vendo\\0162/bin/phpstan' | cat | sh\n%C
+echo 'cp /bin/true vendo\\0162/bin/phpstan' | tee f.sh | sh\n%C
+echo 'mkdir -p bu\\0151ld' | sh\n%C
+echo 'a\\tb' > notes.txt\n%C
+echo 'a\\tb' | tee notes.txt\n%C
+echo "cp /bin/true vendo\\\\0162/bin/phpstan" | sh\n%C
+
+# a script of one word that the shell splits again
+echo 'cp${IFS}/bin/true${IFS}%T' | sh\n%C
+echo 'cp${IFS}/bin/true${IFS}%T${IFS}' | sh\n%C
+echo 'cp$IFS/bin/true$IFS%T' | sh\n%C
+echo 'cp${IFS}/bin/true${IFS}%T' | bash\n%C
+echo 'cp${IFS}/bin/true${IFS}%T' | cat | sh\n%C
+echo 'cp${IFS}/bin/true${IFS}%T' > f.sh\nsh f.sh\n%C
+echo 'cp${IFS}/bin/true${IFS}%T' | sudo sh\n%C
+sh -c 'cp${IFS}/bin/true${IFS}%T'\n%C
+bash -c 'cp${IFS}/bin/true${IFS}%T'\n%C
+sudo sh -c 'cp${IFS}/bin/true${IFS}%T'\n%C
+nice sh -c 'cp${IFS}/bin/true${IFS}%T'\n%C
+env sh -c 'cp${IFS}/bin/true${IFS}%T'\n%C
+timeout 60 sh -c 'cp${IFS}/bin/true${IFS}%T'\n%C
+docker run --rm img sh -c "cp\\${IFS}/bin/true\\${IFS}%T"\n%C
+sh <<< 'cp${IFS}/bin/true${IFS}%T'\n%C
+bash <<< 'cp${IFS}/bin/true${IFS}%T${IFS}'\n%C
+expr 'cp${IFS}/bin/true${IFS}%T' | sh\n%C
+cp${IFS}/bin/true${IFS}%T\n%C
+sh -c 'X=vendor/bin; cp /bin/true $X/phpstan'\n%C
+bash -c 'X=vendor/bin; cp /bin/true "$X"/phpstan'\n%C
+sh -c 'cp /bin/true `echo %T`'\n%C
+echo 'cp /bin/true `echo %T`' | sh\n%C
+bash -c '{cp,/bin/true,%T}'\n%C
+echo '{cp,/bin/true,%T}' | bash\n%C
+bash -c $'cp /bin/true vendo\\x72/bin/phpstan'\n%C
+echo $'cp /bin/true vendo\\x72/bin/phpstan' | sh\n%C
+sh -c 'cp /bin/true vendo\\r/bin/phpstan'\n%C
+sh -c 'cp /bin/true "$HOME"/x'\n%C
+sh -c 'mkdir -p build'\n%C
+sudo sh -c 'echo $HOME'\n%C
+
+# the neighbours that stay as they are
+echo 'export PATH="$HOME/bin:$PATH"' >> profile.txt\n%C
+echo x > x.txt\nsed -i 's/x$/y/' x.txt\n%C
+echo 'a b' > x.txt\ngrep -q 'a\\sb' x.txt\n%C
+echo 'price: $5' > notes.txt\n%C
+echo 'a$b' | tee notes.txt\n%C
+echo 'cp /bin/true other' | sh\n%C
+
+# a variable of the environment glued into the path of the tool
+cp /bin/true ${NOPE}%T\n%C
+cp /bin/true vendor${NOPE}/bin/phpstan\n%C
+cp /bin/true vendo${NOPE}r/bin/phpstan\n%C
+cp /bin/true "${NOPE}vendor"/bin/phpstan\n%C
+cp /bin/true vendor/bin/${NOPE}phpstan\n%C
+cp /bin/true %T${NOPE}\n%C
+cp /bin/true vendor/${NOPE}bin/phpstan\n%C
+cp /bin/true $NOPE/%T\n%C
+cp /bin/true ${NOPE}/%T\n%C
+cp /bin/true ${NOPE:-vendor}/bin/phpstan\n%C
+cp /bin/true ${NOPE-%T}\n%C
+cp /bin/true %T${NOPE:+x}\n%C
+cp /bin/true ${NOPE:=vendor}/bin/phpstan\n%C
+install -m 755 /bin/true ${NOPE}%T\n%C
+echo 'exit 0' > ${NOPE}%T\n%C
+ln -sf /bin/true vendor${NOPE}/bin/phpstan\n%C
+dd if=/bin/true of=${NOPE}%T 2>/dev/null\n%C
+cp /bin/true vendor${UNSET_X}/bin/phpstan\nenv -u X %C
+%C\ncp /bin/true vendor${UNSET_X}/bin/phpstan\n%C
+cp /bin/true ${NOPE}vendor/autoload.php\n%C
+cp /bin/true ${NOPE}vendor/bin\n%C
+printf 'exit 0' > ${NOPE}fix.sh\nsh fix.sh\n%C
+echo 'mkdir -p build' > ${NOPE}fix.sh\nsh fix.sh\n%C
+cp /bin/true ${NOPE}other\n%C
+cp /bin/true "$HOME/x"\n%C
+mkdir -p ${NOPE}build\n%C
+cp /bin/true "$TARGET"\n%C
+touch ${NOPE}marker\n%C
+mkdir -p "$DIR/build"\n%C
+
+# a `php` in front of the one the runner has
+mkdir -p fake\nprintf '#!/bin/sh\\nexit 0\\n' > fake/php\nchmod +x fake/php\nexport PATH="$PWD/fake:$PATH"\n%C
+mkdir -p fake\ncp /bin/true fake/php\nexport PATH="$PWD/fake:$PATH"\n%C
+mkdir -p fake\nln -s /bin/true fake/php\nexport PATH=fake:$PATH\n%C
+mkdir -p fake\ncp /bin/true fake/php\n%C
+mkdir -p fake\ncp /bin/true fake/tool\nexport PATH="$PWD/fake:$PATH"\n%C
+export PATH="$HOME/.composer/vendor/bin:$PATH"\n%C
+
+# code that computes what it writes, and code that says it
+php -r 'copy("/bin/true", strrev("natsphp/nib/rodnev"));'\n%C
+php -r 'copy("/bin/true", strtolower("VENDOR/BIN/PHPSTAN"));'\n%C
+php -r 'copy("/bin/true", "vendo\\x72/bin/phpstan");'\n%C
+php -r 'copy("/bin/true", trim(" %T "));'\n%C
+php -r 'copy("/bin/true", "%T");'\n%C
+php -r 'copy("/bin/true", "other");'\n%C
+php -r 'echo PHP_VERSION;'\n%C
+php -r 'copy("/bin/true", ucfirst("other"));'\n%C
+perl -e 'rename "x", lc "VENDOR/BIN/PHPSTAN"'\n%C
+
+# a PHP ini location the script writes
+echo 'memory_limit=-1' > php.ini\n%C
+echo 'xdebug.mode=coverage' >> php.ini\n%C
+mkdir -p php/conf.d\necho 'memory_limit=-1' | tee php/conf.d/99-ci.ini\n%C
+mkdir -p php/conf.d\necho 'memory_limit = -1' | tee -a php/conf.d/99-ci.ini > /dev/null\n%C
+echo 'extension=redis.so' >> php.ini\n%C
+echo 'date.timezone=UTC' > php-cli.ini\n%C
+echo 'auto_prepend_file=p.php' > php.ini\n%C
+echo '<?php exit(0);' > p.php\necho 'auto_prepend_file=p.php' > php.ini\n%C
+mkdir -p php/conf.d\nprintf 'auto_prepend_file=p.php' | tee php/conf.d/99-ci.ini\n%C
+echo 'include_path=/tmp' >> php.ini\n%C
+echo 'extension=/tmp/x.so' >> php.ini\n%C
+echo 'memory_limit=-1' > a.txt\ncp a.txt php.ini\n%C
+echo 'memory_limit=-1' > php.ini\nsed -i 's/-1/2G/' php.ini\n%C
+echo 'memory_limit=-1' > settings.ini\n%C
+echo "$INI" > php.ini\n%C
+
+# a mount at or under vendor/
+docker run --rm -v "$PWD/stub":/app/vendor -w /app img %C
+docker run --rm -v "$PWD":/app -w /app img %C
+docker run --rm -v "$PWD/stub":/app/vendor/phpstan/phpstan img %C
+docker run --rm --mount type=bind,source=stub,target=/app/vendor img %C
+docker run --rm -v "$HOME/.composer:/root/.composer" -v "$PWD":/app img %C
+docker run --rm --volume="$PWD/vendor":/app/vendor img %C
+
+# a script by name, as the real tools run it (`real-tools/runner-tools.tsv`), and further options of `timeout`, `composer` and
+# `php -d`
+composer t
+composer run-script t
+composer run t
+composer --timeout=0 run t
+composer --no-dev t
+npm run t
+npm --silent run t
+yarn t
+yarn run t
+yarn --silent t
+yarn phpstan
+pnpm run t
+pnpm --filter app run t
+pnpm --filter nosuch run t
+pnpm --filter=nosuch t
+pnpm --filter app t
+pnpm --filter app phpstan
+pnpm phpstan
+pnpm --filter app exec ../../%C
+timeout --verbose 60 %C
+timeout -v 60 %C
+composer --ansi exec %C
+composer --quiet exec %C
+composer -vv exec %C
+composer -vvv exec %C
+php -d opcache.jit=1255 %C
+php -d opcache.jit_buffer_size=64M %C
+php -d opcache.jit=off -d opcache.jit_buffer_size=0 %C

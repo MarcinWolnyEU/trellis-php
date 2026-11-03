@@ -1,0 +1,6 @@
+{
+    "_comment": "Coverage floors enforced by scripts/check-coverage.php against the Clover project totals written by `pest --coverage-clover` (pcov): functions = covered methods / methods (PHPUnit counts a method covered only when every executable line in it ran — stricter than Bun's any-hit function count), lines = covered statements / statements. Optionally, `packages` keys (repo-relative path prefixes such as `src/Metrics/`) declare per-package floors checked against matching file rows. The ratchet only goes UP — raise floors as coverage improves; lowering requires deleting tests, which should be a conscious decision with a tracker reference. The script never auto-edits this file: loosening requires an explicit commit by a human. Baselined per templates/l5-toolkit/README.md §(b) on the full suite (1502 tests) over every src/ module except the CLI wave's just-started src/Cli + src/Fleet (no tests yet): observed functions 83.41% / lines 95.99% → floor(observed).",
+    "functions": 83,
+    "lines": 95,
+    "packages": {}
+}

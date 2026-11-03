@@ -1,0 +1,390 @@
+# The productions of the credit grammar (`src/Safeguards/CreditGrammar.php`), each with its variants, and its near misses under
+# `not credited:` (the same shape with one thing changed, which the grammar leaves `configured` and on which bash passes with the
+# failing check).
+# The loader lists every template of this file twice: as it is, and between the plain statements `x=1`, `mkdir -p out` and `true`.
+#
+# One template a line; `%C` is the check. The format and the placeholders are described in ../../README.md.
+
+# the check alone, with arguments, redirections and the runners that keep its status
+%C
+%C --no-progress --memory-limit=1G
+%C > log 2>&1
+%C 2>&1
+%C < /dev/null
+FOO=1 %C
+env FOO=1 %C
+time %C
+timeout 60 %C
+nice %C
+%C --x=$(echo 1)
+%C $(echo --no-progress)
+
+# not credited: a runner or a quoting the grammar does not follow
+sh -c "%C"
+bash -c '%C'
+xargs %C
+$X %C
+FOO=$(true) %C
+eval %C
+exec %C
+command %C
+builtin %C
+echo %C
+echo $(%C)
+x=$(%C)
+cat <(%C)
+
+# a failing exit after the check
+%C || exit 1
+%C || exit 2
+%C || exit 255
+%C || false
+%C || { echo failed; exit 1; }
+%C || { echo a; echo b; exit 3; }
+%C || { exit 1; }
+%C > log 2>&1 || exit 1
+%C | tee log || exit 1
+%C | cat || exit 1
+
+# not credited: an exit that is no failure, or a rescue
+%C || exit 0
+%C || exit
+%C || exit $?
+%C || exit 256
+%C || { echo failed; }
+%C || { echo failed; exit 0; }
+%C || { exit 1; } || true
+%C || echo warn
+%C || true
+%C || ( exit 1 )
+%C || ( echo bad; exit 1 )
+( %C ) || exit 1
+( %C || exit 1 )
+{ %C || exit 1; }
+%C || exit 1 && echo ok
+
+# one guard on the environment, then the check
+cd src && %C
+[ -f composer.json ] && %C
+[ ! -f composer.json ] && %C
+[ -d src ] && %C
+[ -e phpstan.neon ] && %C
+test -f composer.lock && %C
+[[ -f composer.json ]] && %C
+[ -n "$SKIP" ] && %C
+[ -z "$SKIP" ] && %C
+[ "$PHP_VERSION" = 8.3 ] && %C
+[ "$DB" != mysql ] && %C
+[ $COVERAGE -eq 1 ] && %C
+[[ -n $RUN_PHPSTAN ]] && %C
+[ -n "$LINT" ] && %C | tee log
+
+# not credited: guards that are no guard on the environment, or two of them (they may never both hold)
+[ -n "$CI" ] && %C
+[ -z "$CI" ] && %C
+[ "$GITHUB_ACTIONS" = true ] && %C
+[ -n "$TRAVIS_PHP_VERSION" ] && %C
+[ -d / ] && %C
+[ -d . ] && %C
+test -e . && %C
+[ -d /tmp ] && %C
+cd /nonexistent && %C
+cd /tmp && %C
+cd nonexistent && %C
+command -v php >/dev/null && %C
+command -v nonexistent >/dev/null && %C
+which php >/dev/null && %C
+type php >/dev/null 2>&1 && %C
+grep -q a.php list.txt && %C
+[ -s log ] && %C
+: > log; [ -s log ] && %C
+x=1; [ -n "$x" ] && %C
+x=1; [ "$x" = 1 ] && %C
+[ 1 = 1 ] && %C
+[ 1 = 2 ] && %C
+true && %C
+false && %C
+[ "$(echo 1)" = 1 ] && %C
+out=$(echo a); [ -n "$out" ] && %C
+[ -f composer.json ] && [ -d src ] && %C
+[ ! -f composer.json ] && [ "$RUN_PHPSTAN" = 1 ] && %C
+[ -n "$SKIP" ] && [ -z "$LINT" ] && %C
+cd src && [ -f a.php ] && %C
+[ -f composer.json ] || %C
+[ -f composer.json ] && %C || true
+[ -f composer.json ] && %C || exit 1
+[ -f composer.json ] && %C | tee log
+
+# at the end of the script: every member of an `&&` list gates
+true && %C
+echo hi && %C
+mkdir -p out && %C
+test -n x && %C
+echo a && %C && echo b
+%C && %C --other
+
+# the script skips the rest where the environment says so
+[ -n "$SKIP" ] && exit 0\n%C
+[ -z "$SKIP" ] || exit 0\n%C
+[ -f composer.json ] || exit 0\n%C
+[ -n "$SKIP" ] && exit 0\n%C || exit 1
+[ -n "$CI" ] && exit 0\n%C
+[ -z "$CI" ] || exit 0\n%C
+[ -d / ] && exit 0\n%C
+command -v php >/dev/null && exit 0\n%C
+[ -n "$SKIP" ] && exit 1\n%C
+[ -n "$SKIP" ] && exit 0\n[ -n "$LINT" ] && exit 0\n%C
+[ -n "$SKIP" ] && exit 0\n[ -z "$RUN" ] && %C
+[ -n "$out" ] && exit 0\n%C
+out=$(%C 2>&1 || true)\n[ -n "$out" ] && exit 0\n%C
+%C > out.txt 2>&1 || true\ngrep -q run out.txt && exit 0\n%C
+
+# an `if` on a test of the environment, with `elif` and `else`
+if [ -f composer.json ]; then\n  %C\nfi
+if [ -f composer.json ]; then %C; fi
+if [ -n "$SKIP" ]; then\n  echo skip\nelse\n  %C\nfi
+if [ -f composer.json ]; then\n  %C\nelif [ -d src ]; then\n  %C --a\nelse\n  echo none\nfi
+if [ -f composer.json ] || [ -d src ]; then\n  %C\nfi
+if [[ -n $DB ]]; then\n  %C --db\nfi
+if [ -f composer.json ]; then\n  %C || exit 1\nfi
+if [ -f composer.json ]; then\n  echo start\n  %C\n  echo end\nfi
+if [ -f composer.json ] && [ -d src ]; then\n  %C\nfi
+if [ -n "$SKIP" ] && [ -z "$LINT" ]; then\n  %C\nfi
+
+# every branch runs the check: whatever the tests say
+if [ "$DB" = mysql ]; then %C --a; else %C; fi
+if grep -q a list.txt; then\n  %C --a\nelse\n  %C\nfi
+if [ $? -eq 0 ]; then %C; else %C --b; fi
+if [ -f x ]; then %C; elif [ -f y ]; then %C --y; else %C --z; fi
+if [ -f x ]; then %C; else exit 0; fi
+if [ -f x ]; then %C; else echo skip; fi
+
+# not credited: a test that is no guard on the environment, a check as the condition, a second keyword, an exit in the body
+if [ -n "$CI" ]; then\n  %C\nfi
+if [ -z "$CI" ]; then\n  %C\nfi
+if true; then\n  %C\nfi
+if false; then\n  %C\nfi
+if [ -d / ]; then %C; fi
+if command -v php; then %C; fi
+if grep -q a list.txt; then\n  %C\nfi
+if %C; then echo ok; fi
+if ! %C; then exit 1; fi
+if ! %C; then echo warn; fi
+if %C; then :; else exit 1; fi
+if [ -f composer.json ]; then if %C; then echo ok; fi; fi
+if [ -f composer.json ]; then :; else if %C; then echo ok; fi; fi
+if [ -f composer.json ]; then while %C; do break; done; fi
+if [ -f composer.json ]; then exit 0; %C; fi
+if [ -f composer.json ]; then\n  exit 0\n  %C\nfi
+if [ -f composer.json ]; then %C; exit 0; fi
+if [ -f composer.json ]; then\n  if [ -d src ]; then\n    %C\n  fi\nfi
+if [ -f composer.json ]; then\n  %C &\nfi
+if [ -f composer.json ]; then\n  %C | tee log\nfi
+
+# a loop over literal words
+for i in 1 2; do\n  %C\ndone
+for f in a.php b.php; do %C $f; done
+for i in 1; do %C || exit 1; done
+for i in 1 2; do\n  %C || true\ndone
+for i in $(echo); do\n  %C\ndone
+for i in *.nomatch; do %C; done
+for i in $EMPTY; do %C; done
+for i in; do %C; done
+for i in 1 2; do break; %C; done
+for i in 1 2; do [ $i = 1 ] && continue; %C; done
+while false; do %C; done
+until true; do %C; done
+
+# a pipeline (the check anywhere with `pipefail`, last or before `cs2pr` without it)
+%C | tee log
+%C | cat
+%C 2>&1 | tee log
+%C | tee log | cat
+echo x | %C
+cat list.txt | %C
+%C | cs2pr
+%C | cs2pr --graceful-warnings
+%C | cat | cs2pr
+%C | cs2pr | cat
+set -o pipefail\n%C | tee log
+set -o pipefail\n%C | cat
+set -eo pipefail\n%C | tee log
+set -euo pipefail\n%C | cat
+set +o pipefail\n%C | tee log
+set -o pipefail\nset +o pipefail\n%C | tee log
+set +e\nset -o pipefail\n%C | tee log
+set -o pipefail\n%C | tee log || exit 1
+set -o pipefail\n%C | tee log || true
+set -o pipefail\n! %C | tee log
+set -o pipefail\n%C | tee log &
+set -o pipefail\n( %C | tee log ) || %C
+set -o pipefail\n{ %C | tee log; } || %C
+
+# options, at the top of the script
+set -e\n%C
+set -eu\n%C
+set -ex\n%C
+set -x\n%C
+set -u\n%C
+set -o errexit\n%C
+set -o nounset\n%C
+set +e\n%C
+set +e\n%C || exit 1
+set +eu\n%C
+set +e\nset -e\n%C
+set -e\nset +e\n%C
+set -n\n%C
+set -o noexec\n%C
+set -f\n%C
+set +x\n%C
+shopt -u -o errexit\n%C
+shopt -uo errexit\n%C
+shopt -s expand_aliases\n%C
+set -e; %C
+true && set +e\n%C
+set +e && %C
+if [ -f composer.json ]; then set +e; fi\n%C
+( set +e )\n%C
+{ set +e; }\n%C
+
+# retry: a second copy that runs when the first fails
+%C || %C --other
+%C --a || %C --b || %C --c
+%C || %C | tee log
+( %C | tee log ) || %C
+{ %C | tee log; } || %C
+%C | tee log || %C
+%C | true || ( %C )
+
+# capture: the status in a variable, read by an exit
+%C || rc=$?\nexit $rc
+%C || rc=$?\necho x\nexit "$rc"
+rc=0\n%C || rc=$?\nexit $rc
+export rc=0\n%C || rc=$?\nexit ${rc}
+%C || rc=$?\nif [ -n "$rc" ]; then\n  exit $rc\nfi
+%C || rc=$?\nif [ -n "$rc" ]; then\n  echo failed\n  exit $rc\nfi\necho end
+%C || rc=$?\nif [ "$rc" -ne 0 ]; then\n  exit $rc\nfi
+%C || rc=$?\nif [[ $rc -ne 0 ]]; then\n  exit $rc\nfi
+rc=0\n%C || rc=$?\nif [ "$rc" != 0 ]; then\n  exit $rc\nfi
+%C || rc=$?\nif [ "$rc" != 0 ]; then\n  exit $rc\nfi
+rc=0\n%C || rc=$?\nif [ -n "$rc" ]; then\n  exit $rc\nfi
+%C || rc=$?\n[ -n "$SKIP" ] && exit 0\nexit $rc
+%C || rc=$?\n[ -n "$SKIP" ] && exit 0\nif [ -n "$rc" ]; then exit $rc; fi
+%C || rc=$?\nrc=0\nexit $rc
+%C || rc=$?\nexit 0
+%C || rc=$?\necho $rc
+%C || rc=$?
+%C || rc=$?\nread rc < /dev/null\nexit $rc
+%C || rc=$?\nunset rc\nexit $rc
+%C || rc=$?\nrc=$((0))\nexit $rc
+exit $rc\n%C || rc=$?
+%C || rc=$?\nif [ -n "$rc" ]; then\n  exit 0\nfi\nexit $rc
+%C || rc=$?\nif [ -n "$rc" ]; then\n  exit 1\nfi
+%C || rc=$?\nif [ -n "$rc" ]; then\n  if true; then :; fi\n  exit $rc\nfi
+%C || a=$?\n%C --b || b=$?\nexit $a
+%C || rc=$?\n%C --b || rc=$?\nexit $rc
+%C || rc=$?\nif [ -n "$rc" ]; then exit $rc; fi\n%C --b || rc=$?\nexit $rc
+set +e\n%C\nrc=$?\nexit $rc
+set +e\n%C\nrc=$?\nif [ $rc -ne 0 ]; then\n  exit $rc\nfi
+set +e\n%C\necho x\nrc=$?\nexit $rc
+set +e\n%C | tee log\nrc=${PIPESTATUS[0]}\nexit $rc
+set +e\nset -o pipefail\n%C | tee log\nrc=${PIPESTATUS[0]}\nif [[ $rc -ne 0 ]]; then\n  if grep -q x log; then\n    echo hi\n  fi\n  exit $rc\nfi
+set +e\n%C | tee log\nrc=${PIPESTATUS[1]}\nexit $rc
+set +e\n%C | tee log\nrc=$?\nexit $rc
+set +e\nset -o pipefail\n%C | tee log\nrc=$?\nexit $rc
+set +e\n%C | cat\nrc=${PIPESTATUS[0]}\nexit 0
+set +e\n%C\nrc=$?\nrc=$?\nexit $rc
+set +e\n%C\nexit $?
+set +e\n%C\nexit 0
+set -e\n%C\nrc=$?\nexit $rc
+
+# the end of the script: an exit nothing follows
+%C\nexit 0
+%C\nexit
+%C\nexit $?
+%C || true\nexit 0
+set +e\n%C\nexit 0
+[ -n "$SKIP" ] || exit 0\n%C\nexit 0
+%C\nexit 1
+
+# a subshell, a group, a negation, a background job, a function, an alias, a trap, a `case`: nothing around the check but plain
+# commands
+(cd src; echo x) && %C
+( echo x ) && %C
+(set -o pipefail; echo x | cat) || rm -rf out\n%C
+( exit 0 )\n%C
+( exit 1 )\n%C
+(set +e)\n%C
+( %C )
+( %C ) | tee log
+( %C ) &
+{ %C; }
+{ %C; } || exit 1
+! %C
+! %C || exit 1
+f() { %C; }; f
+f() { exit 0; }\n%C
+alias vendor/bin/phpstan=true\n%C
+trap 'exit 0' EXIT\n%C
+h='exit 0'\ntrap "$h" EXIT\n%C
+trap 'echo x' ERR\n%C
+case x in x) %C;; esac
+case x in y) exit 0;; esac\n%C
+select i in a; do break; done; %C
+while false; do :; done; %C
+
+# the status of a statement before the check, and things that end the script before it
+false || true; %C
+mkdir -p out || true; %C
+cp x y || true; %C
+true | exit 0; %C
+exit 1 | cat; %C
+echo x | exit 0; %C
+exit 0; %C
+exit 1; %C
+return 0; %C
+exec true; %C
+eval "exit 0"; %C
+eval true; %C
+source /dev/null; %C
+. /dev/null; %C
+builtin exit 0; %C
+command exit 0; %C
+wait; %C
+kill -0 $$; %C
+local x=1; %C
+declare x=1; %C
+readonly x=1; %C
+unalias -a; %C
+umask 022; %C
+x=1 exit 0; %C
+IFS=x; %C
+export IFS=x; %C
+
+# a second copy of the check in another shape: every copy must be credited, or none is
+%C || true; [ -f composer.json ] && %C
+[ -f composer.json ] && %C; %C || true
+%C | tee log; [ -f composer.json ] && %C
+%C || true; %C
+%C; %C || true
+%C || true; %C || exit 1
+( %C | tee log ) || true; %C
+out=$(%C); %C
+echo $(%C); %C
+if %C; then :; fi\n%C
+while %C; do break; done\n%C
+
+# heredocs and quoting
+cat <<EOF\n%C\nEOF\n%C
+cat <<'EOF'\n%C\nEOF\n%C || exit 1
+cat <<-EOF\n\t%C\n\tEOF\n%C
+cat <<EOF\nexit 0\nEOF\n%C
+cat <<EOF\n%C
+%C --memory-limit=$((1<<30))\necho done
+echo $((1<<3))\n%C\necho done
+(( x = 1 << 3 ))\n%C\necho done
+echo 'a#b' # c\n%C
+echo "a#b"; %C || true
+echo $'a\\'b'; exit 0\n%C
+echo ')' ; %C
+echo '(' ; %C || exit 1

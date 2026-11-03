@@ -1,0 +1,1148 @@
+{
+  "schemaVersion": "1.2.0",
+  "analyzerVersion": "1.0.0",
+  "scoringVersion": "0.2.0-provisional",
+  "repo": {
+    "root": "/tmp/trellis-fixture-clone-pair",
+    "identity": "fixture-clone-pair"
+  },
+  "sourceCoverage": {
+    "production": {
+      "files": 2,
+      "sloc": 26
+    },
+    "test": {
+      "files": 0,
+      "sloc": 0
+    }
+  },
+  "completeness": "complete",
+  "metrics": {
+    "complexity.cc.max.production": {
+      "id": "complexity.cc.max.production",
+      "state": "complete",
+      "value": 10,
+      "unit": "cc"
+    },
+    "complexity.cc.max.test": {
+      "id": "complexity.cc.max.test",
+      "state": "not-applicable",
+      "unit": "cc"
+    },
+    "complexity.cc.p50.production": {
+      "id": "complexity.cc.p50.production",
+      "state": "complete",
+      "value": 10,
+      "unit": "cc"
+    },
+    "complexity.cc.p50.test": {
+      "id": "complexity.cc.p50.test",
+      "state": "not-applicable",
+      "unit": "cc"
+    },
+    "complexity.cc.p90.production": {
+      "id": "complexity.cc.p90.production",
+      "state": "complete",
+      "value": 10,
+      "unit": "cc"
+    },
+    "complexity.cc.p90.test": {
+      "id": "complexity.cc.p90.test",
+      "state": "not-applicable",
+      "unit": "cc"
+    },
+    "complexity.functions.production": {
+      "id": "complexity.functions.production",
+      "state": "complete",
+      "value": 2,
+      "unit": "count",
+      "detail": {
+        "files": 2,
+        "sloc": 26
+      }
+    },
+    "complexity.functions.test": {
+      "id": "complexity.functions.test",
+      "state": "complete",
+      "value": 0,
+      "unit": "count",
+      "detail": {
+        "files": 0,
+        "sloc": 0
+      }
+    },
+    "complexity.nesting.max.production": {
+      "id": "complexity.nesting.max.production",
+      "state": "complete",
+      "value": 1,
+      "unit": "depth"
+    },
+    "complexity.nesting.max.test": {
+      "id": "complexity.nesting.max.test",
+      "state": "complete",
+      "value": 0,
+      "unit": "depth"
+    },
+    "duplication.density.production": {
+      "id": "duplication.density.production",
+      "state": "complete",
+      "value": 1,
+      "unit": "ratio",
+      "numerator": 26,
+      "denominator": 26
+    },
+    "duplication.density.test": {
+      "id": "duplication.density.test",
+      "state": "not-applicable",
+      "unit": "ratio"
+    },
+    "duplication.duplicated-lines.production": {
+      "id": "duplication.duplicated-lines.production",
+      "state": "complete",
+      "value": 26,
+      "unit": "lines"
+    },
+    "duplication.duplicated-lines.test": {
+      "id": "duplication.duplicated-lines.test",
+      "state": "complete",
+      "value": 0,
+      "unit": "lines"
+    },
+    "duplication.groups.production": {
+      "id": "duplication.groups.production",
+      "state": "complete",
+      "value": 1,
+      "unit": "count"
+    },
+    "duplication.groups.test": {
+      "id": "duplication.groups.test",
+      "state": "complete",
+      "value": 0,
+      "unit": "count"
+    },
+    "erosion.eroded-count.production": {
+      "id": "erosion.eroded-count.production",
+      "state": "complete",
+      "value": 0,
+      "unit": "count"
+    },
+    "erosion.eroded-count.test": {
+      "id": "erosion.eroded-count.test",
+      "state": "complete",
+      "value": 0,
+      "unit": "count"
+    },
+    "erosion.eroded-share.production": {
+      "id": "erosion.eroded-share.production",
+      "state": "complete",
+      "value": 0,
+      "unit": "ratio"
+    },
+    "erosion.eroded-share.test": {
+      "id": "erosion.eroded-share.test",
+      "state": "not-applicable",
+      "unit": "ratio"
+    },
+    "erosion.mass.production": {
+      "id": "erosion.mass.production",
+      "state": "complete",
+      "value": 40.8,
+      "unit": "mass"
+    },
+    "erosion.mass.test": {
+      "id": "erosion.mass.test",
+      "state": "complete",
+      "value": 0,
+      "unit": "mass"
+    },
+    "graph.edges.external": {
+      "id": "graph.edges.external",
+      "state": "complete",
+      "value": 0,
+      "unit": "count"
+    },
+    "graph.edges.local": {
+      "id": "graph.edges.local",
+      "state": "complete",
+      "value": 0,
+      "unit": "count"
+    },
+    "graph.edges.unresolved": {
+      "id": "graph.edges.unresolved",
+      "state": "complete",
+      "value": 0,
+      "unit": "count"
+    },
+    "graph.files": {
+      "id": "graph.files",
+      "state": "complete",
+      "value": 2,
+      "unit": "count"
+    },
+    "import-cycle.density": {
+      "id": "import-cycle.density",
+      "state": "complete",
+      "value": 0,
+      "unit": "ratio",
+      "numerator": 0,
+      "denominator": 2
+    },
+    "import-cycle.groups": {
+      "id": "import-cycle.groups",
+      "state": "complete",
+      "value": 0,
+      "unit": "count"
+    },
+    "import-cycle.modules": {
+      "id": "import-cycle.modules",
+      "state": "complete",
+      "value": 0,
+      "unit": "count"
+    }
+  },
+  "score": {
+    "index": 16,
+    "direction": "lower-is-better",
+    "partial": false,
+    "contributions": [
+      {
+        "dimension": "complexity-erosion",
+        "points": 0,
+        "metricIds": [
+          "erosion.eroded-count.production",
+          "erosion.eroded-share.production"
+        ]
+      },
+      {
+        "dimension": "duplication",
+        "points": 16,
+        "metricIds": [
+          "duplication.density.production",
+          "duplication.groups.production"
+        ]
+      },
+      {
+        "dimension": "import-cycle",
+        "points": 0,
+        "metricIds": [
+          "import-cycle.density",
+          "import-cycle.groups"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "kind": "duplication.clone-group",
+      "path": "src/CloneA.php",
+      "range": {
+        "start": {
+          "line": 1
+        },
+        "end": {
+          "line": 13
+        }
+      },
+      "summary": "2 copies of 105 normalized tokens",
+      "facts": {
+        "members": [
+          {
+            "path": "src/CloneA.php",
+            "startLine": 1,
+            "endLine": 13
+          },
+          {
+            "path": "src/CloneB.php",
+            "startLine": 1,
+            "endLine": 13
+          }
+        ],
+        "tokenCount": 105,
+        "lineOverlap": {
+          "version": 1,
+          "overlaps": false,
+          "memberIndexes": [],
+          "spans": []
+        }
+      }
+    }
+  ],
+  "safeguards": [
+    {
+      "id": "pre-commit-hook",
+      "evidence": "absent",
+      "locations": []
+    },
+    {
+      "id": "agent-hooks",
+      "evidence": "absent",
+      "locations": []
+    },
+    {
+      "id": "lint-script",
+      "evidence": "absent",
+      "locations": []
+    },
+    {
+      "id": "typecheck-script",
+      "evidence": "absent",
+      "locations": []
+    },
+    {
+      "id": "test-script",
+      "evidence": "absent",
+      "locations": []
+    },
+    {
+      "id": "coverage-budget",
+      "evidence": "absent",
+      "locations": []
+    },
+    {
+      "id": "file-size-budget",
+      "evidence": "absent",
+      "locations": []
+    },
+    {
+      "id": "duplication-budget",
+      "evidence": "absent",
+      "locations": []
+    }
+  ],
+  "run": {
+    "auditedAt": "2026-01-01T00:00:00.000Z",
+    "durationMs": 7
+  },
+  "evidence": {
+    "completeness": "complete",
+    "analyses": [
+      {
+        "provider": {
+          "kind": "external",
+          "id": "jscpd",
+          "toolVersion": "5.2.1",
+          "adapterVersion": "0.1.0",
+          "mode": "exact",
+          "options": {
+            "max-size": "1mb",
+            "min-lines": 5,
+            "min-tokens": 50,
+            "no-gitignore": true,
+            "reporters": "json",
+            "skip-comments": true,
+            "workers": 1
+          }
+        },
+        "state": "complete",
+        "analysis": {
+          "selection": {
+            "sourceSets": [
+              "production"
+            ],
+            "files": [
+              {
+                "path": "src/Clone00A.php",
+                "fingerprint": "b9747464df73c604880a2efd3e7877ffa420493d139d1cf677a6057439877c2b"
+              },
+              {
+                "path": "src/Clone00B.php",
+                "fingerprint": "aaddaa910a06d61645157057ea1f921d0e0499c54bb3b860c55dedf9abea0bb8"
+              },
+              {
+                "path": "src/Clone01A.php",
+                "fingerprint": "4acb4c21bd3a1f477dd9d3b46e73ba931b32254d44791f76c774e6e2bbcd268e"
+              },
+              {
+                "path": "src/Clone01B.php",
+                "fingerprint": "6e519761af01514006ac90421f7650f789b27410b92c2747d434aafa6ba3d7db"
+              },
+              {
+                "path": "src/Clone02A.php",
+                "fingerprint": "e3156f5d7a5914915fcf14c8d58f74215b0659903dc5b00ac17ade0ea9f3b4b7"
+              },
+              {
+                "path": "src/Clone02B.php",
+                "fingerprint": "d4e21da7bf83685ec8cb37c0456242e30d471d653c600d0a1a8650ca05ced9a9"
+              },
+              {
+                "path": "src/Clone03A.php",
+                "fingerprint": "5fee533a3b6cf541eb32992b48541b0875c190fde3d584eb805b202bd936bff6"
+              },
+              {
+                "path": "src/Clone03B.php",
+                "fingerprint": "f43981fae2c56e8508680f421a945edbb7830f096ca534b749f8cfc7a6a901e5"
+              },
+              {
+                "path": "src/Clone04A.php",
+                "fingerprint": "8a18309f0945e66a7e3fb7f5593d57acb6ca6c1395ba06ca5cd973843239d3d0"
+              },
+              {
+                "path": "src/Clone04B.php",
+                "fingerprint": "dec61bedb463e8fec1292ad9b0b3245482bf72afefb644692ec613656816f368"
+              },
+              {
+                "path": "src/Clone05A.php",
+                "fingerprint": "87be90986d59b641abb80bc0d1c71a088c88fda886cb379b81901fadda4ec833"
+              },
+              {
+                "path": "src/Clone05B.php",
+                "fingerprint": "1781dfec0080e31039447493b0d54fd04ffd09fb742a22e201be3913eeea4cd6"
+              },
+              {
+                "path": "src/Clone06A.php",
+                "fingerprint": "1dab31e1f52eb3ddf5d17c40aadab6a752fe29a36ded17f352964baa0d4782d5"
+              },
+              {
+                "path": "src/Clone06B.php",
+                "fingerprint": "97b6b3fc2207f5d7268a8404495f441ae310f07ebd5f169c3d93b623e4ccec79"
+              },
+              {
+                "path": "src/Clone07A.php",
+                "fingerprint": "b7345aeee7e8440753541028d3da82f2ea97425d2db8f4a9c4a380ba62b6e606"
+              },
+              {
+                "path": "src/Clone07B.php",
+                "fingerprint": "9ef2b63bb387ac87fb8d21f78606c87ff3f5ad55cb4ab2ae65b93e9597a5d710"
+              },
+              {
+                "path": "src/Clone08A.php",
+                "fingerprint": "036cd7833980e134c67019d330ab2ee14e935267882b7fe124cd449f7a38c877"
+              },
+              {
+                "path": "src/Clone08B.php",
+                "fingerprint": "a26b55ea6e64ff7cf7b438f6f2fda7e470458bce862c74d57b7e864a9f9afd27"
+              },
+              {
+                "path": "src/Clone09A.php",
+                "fingerprint": "ca832885627954232fa9bb11ababfffa5918c24382078fbf59a3505d467edc9f"
+              },
+              {
+                "path": "src/Clone09B.php",
+                "fingerprint": "3fac0e90399c19aa4128ed08e62b1a15b1ad673b38febbf3b7608dde75a7a5b6"
+              },
+              {
+                "path": "src/Clone10A.php",
+                "fingerprint": "df47808c75adfafb516cec1d920f17f82c0ecb805a7af6fefe7e3b4ca6388417"
+              },
+              {
+                "path": "src/Clone10B.php",
+                "fingerprint": "8d06e835065832bbdc8f272ec299119d1b1ee6a424c5e832d571d26145a1815e"
+              },
+              {
+                "path": "src/Clone11A.php",
+                "fingerprint": "3674673d72e8dcb96f3479da2e39a5980e384f24973e244a7937b8b84f9b4219"
+              },
+              {
+                "path": "src/Clone11B.php",
+                "fingerprint": "9280dd018f63b84a7aa1978bf6c827c4ef2d995dc264b2aef5404e79b9e1855b"
+              }
+            ]
+          },
+          "parser": {
+            "engine": "jscpd.tokenizer",
+            "version": "5.2.1"
+          },
+          "options": {
+            "min-tokens": 50
+          }
+        },
+        "observedCoverage": {
+          "analyzedFiles": [
+            "src/Clone00A.php",
+            "src/Clone00B.php",
+            "src/Clone01A.php",
+            "src/Clone01B.php",
+            "src/Clone02A.php",
+            "src/Clone02B.php",
+            "src/Clone03A.php",
+            "src/Clone03B.php",
+            "src/Clone04A.php",
+            "src/Clone04B.php",
+            "src/Clone05A.php",
+            "src/Clone05B.php",
+            "src/Clone06A.php",
+            "src/Clone06B.php",
+            "src/Clone07A.php",
+            "src/Clone07B.php",
+            "src/Clone08A.php",
+            "src/Clone08B.php",
+            "src/Clone09A.php",
+            "src/Clone09B.php",
+            "src/Clone10A.php",
+            "src/Clone10B.php",
+            "src/Clone11A.php",
+            "src/Clone11B.php"
+          ],
+          "bySourceSet": {
+            "production": 24
+          },
+          "diagnostics": [],
+          "unsupported": []
+        },
+        "metrics": [
+          {
+            "id": "provider.jscpd.duplication.clone-pairs",
+            "state": "complete",
+            "value": 11,
+            "unit": "count"
+          }
+        ],
+        "findings": [
+          {
+            "kind": "provider.jscpd.clone-pair",
+            "path": "src/Clone00A.php",
+            "range": {
+              "start": {
+                "line": 1
+              },
+              "end": {
+                "line": 13
+              }
+            },
+            "summary": "jscpd exact clone pair"
+          },
+          {
+            "kind": "provider.jscpd.clone-pair",
+            "path": "src/Clone01A.php",
+            "range": {
+              "start": {
+                "line": 1
+              },
+              "end": {
+                "line": 13
+              }
+            },
+            "summary": "jscpd exact clone pair"
+          },
+          {
+            "kind": "provider.jscpd.clone-pair",
+            "path": "src/Clone02A.php",
+            "range": {
+              "start": {
+                "line": 1
+              },
+              "end": {
+                "line": 13
+              }
+            },
+            "summary": "jscpd exact clone pair"
+          },
+          {
+            "kind": "provider.jscpd.clone-pair",
+            "path": "src/Clone03A.php",
+            "range": {
+              "start": {
+                "line": 1
+              },
+              "end": {
+                "line": 13
+              }
+            },
+            "summary": "jscpd exact clone pair"
+          },
+          {
+            "kind": "provider.jscpd.clone-pair",
+            "path": "src/Clone04A.php",
+            "range": {
+              "start": {
+                "line": 1
+              },
+              "end": {
+                "line": 13
+              }
+            },
+            "summary": "jscpd exact clone pair"
+          },
+          {
+            "kind": "provider.jscpd.clone-pair",
+            "path": "src/Clone05A.php",
+            "range": {
+              "start": {
+                "line": 1
+              },
+              "end": {
+                "line": 13
+              }
+            },
+            "summary": "jscpd exact clone pair"
+          },
+          {
+            "kind": "provider.jscpd.clone-pair",
+            "path": "src/Clone06A.php",
+            "range": {
+              "start": {
+                "line": 1
+              },
+              "end": {
+                "line": 13
+              }
+            },
+            "summary": "jscpd exact clone pair"
+          },
+          {
+            "kind": "provider.jscpd.clone-pair",
+            "path": "src/Clone07A.php",
+            "range": {
+              "start": {
+                "line": 1
+              },
+              "end": {
+                "line": 13
+              }
+            },
+            "summary": "jscpd exact clone pair"
+          },
+          {
+            "kind": "provider.jscpd.clone-pair",
+            "path": "src/Clone08A.php",
+            "range": {
+              "start": {
+                "line": 1
+              },
+              "end": {
+                "line": 13
+              }
+            },
+            "summary": "jscpd exact clone pair"
+          },
+          {
+            "kind": "provider.jscpd.clone-pair",
+            "path": "src/Clone09A.php",
+            "range": {
+              "start": {
+                "line": 1
+              },
+              "end": {
+                "line": 13
+              }
+            },
+            "summary": "jscpd exact clone pair"
+          },
+          {
+            "kind": "provider.jscpd.clone-pair",
+            "path": "src/Clone10A.php",
+            "range": {
+              "start": {
+                "line": 1
+              },
+              "end": {
+                "line": 13
+              }
+            },
+            "summary": "jscpd exact clone pair"
+          },
+          {
+            "kind": "provider.jscpd.clone-pair",
+            "path": "src/Clone11A.php",
+            "range": {
+              "start": {
+                "line": 1
+              },
+              "end": {
+                "line": 13
+              }
+            },
+            "summary": "jscpd exact clone pair"
+          }
+        ],
+        "cloneEvidence": [
+          {
+            "kind": "pair",
+            "matchMode": "exact",
+            "members": [
+              {
+                "path": "src/Clone00A.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              },
+              {
+                "path": "src/Clone00B.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "kind": "pair",
+            "matchMode": "exact",
+            "members": [
+              {
+                "path": "src/Clone01A.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              },
+              {
+                "path": "src/Clone01B.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "kind": "pair",
+            "matchMode": "exact",
+            "members": [
+              {
+                "path": "src/Clone02A.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              },
+              {
+                "path": "src/Clone02B.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "kind": "pair",
+            "matchMode": "exact",
+            "members": [
+              {
+                "path": "src/Clone03A.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              },
+              {
+                "path": "src/Clone03B.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "kind": "pair",
+            "matchMode": "exact",
+            "members": [
+              {
+                "path": "src/Clone04A.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              },
+              {
+                "path": "src/Clone04B.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "kind": "pair",
+            "matchMode": "exact",
+            "members": [
+              {
+                "path": "src/Clone05A.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              },
+              {
+                "path": "src/Clone05B.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "kind": "pair",
+            "matchMode": "exact",
+            "members": [
+              {
+                "path": "src/Clone06A.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              },
+              {
+                "path": "src/Clone06B.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "kind": "pair",
+            "matchMode": "exact",
+            "members": [
+              {
+                "path": "src/Clone07A.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              },
+              {
+                "path": "src/Clone07B.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "kind": "pair",
+            "matchMode": "exact",
+            "members": [
+              {
+                "path": "src/Clone08A.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              },
+              {
+                "path": "src/Clone08B.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "kind": "pair",
+            "matchMode": "exact",
+            "members": [
+              {
+                "path": "src/Clone09A.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              },
+              {
+                "path": "src/Clone09B.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "kind": "pair",
+            "matchMode": "exact",
+            "members": [
+              {
+                "path": "src/Clone10A.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              },
+              {
+                "path": "src/Clone10B.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "kind": "group",
+            "matchMode": "exact",
+            "members": [
+              {
+                "path": "src/Clone11A.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              },
+              {
+                "path": "src/Clone11B.php",
+                "range": {
+                  "start": {
+                    "line": 1
+                  },
+                  "end": {
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "scoring": "advisory",
+        "metricIds": []
+      },
+      {
+        "provider": {
+          "kind": "native",
+          "id": "trellis.complexity",
+          "toolVersion": "1.0.0",
+          "adapterVersion": "1.0.0",
+          "mode": "shared-parse",
+          "options": {}
+        },
+        "state": "complete",
+        "analysis": {
+          "selection": {
+            "sourceSets": [
+              "production"
+            ],
+            "files": []
+          },
+          "parser": {
+            "engine": "trellis.php-parser",
+            "version": "5.9.0"
+          },
+          "options": {}
+        },
+        "observedCoverage": {
+          "analyzedFiles": [],
+          "diagnostics": [],
+          "unsupported": []
+        },
+        "scoring": "scored",
+        "metricIds": [
+          "complexity.cc.max.production",
+          "complexity.cc.max.test",
+          "complexity.cc.p50.production",
+          "complexity.cc.p50.test",
+          "complexity.cc.p90.production",
+          "complexity.cc.p90.test",
+          "complexity.functions.production",
+          "complexity.functions.test",
+          "complexity.nesting.max.production",
+          "complexity.nesting.max.test",
+          "erosion.eroded-count.production",
+          "erosion.eroded-count.test",
+          "erosion.eroded-share.production",
+          "erosion.eroded-share.test",
+          "erosion.mass.production",
+          "erosion.mass.test"
+        ]
+      },
+      {
+        "provider": {
+          "kind": "native",
+          "id": "trellis.dependency-graph",
+          "toolVersion": "1.0.0",
+          "adapterVersion": "1.0.0",
+          "mode": "shared-parse",
+          "options": {}
+        },
+        "state": "complete",
+        "analysis": {
+          "selection": {
+            "sourceSets": [
+              "production"
+            ],
+            "files": []
+          },
+          "parser": {
+            "engine": "trellis.php-parser",
+            "version": "5.9.0"
+          },
+          "options": {}
+        },
+        "observedCoverage": {
+          "analyzedFiles": [],
+          "diagnostics": [],
+          "unsupported": []
+        },
+        "scoring": "scored",
+        "metricIds": [
+          "graph.edges.external",
+          "graph.edges.local",
+          "graph.edges.unresolved",
+          "graph.files"
+        ]
+      },
+      {
+        "provider": {
+          "kind": "native",
+          "id": "trellis.duplication",
+          "toolVersion": "1.0.0",
+          "adapterVersion": "1.0.0",
+          "mode": "shared-parse",
+          "options": {}
+        },
+        "state": "complete",
+        "analysis": {
+          "selection": {
+            "sourceSets": [
+              "production"
+            ],
+            "files": []
+          },
+          "parser": {
+            "engine": "trellis.php-parser",
+            "version": "5.9.0"
+          },
+          "options": {}
+        },
+        "observedCoverage": {
+          "analyzedFiles": [],
+          "diagnostics": [],
+          "unsupported": []
+        },
+        "scoring": "scored",
+        "metricIds": [
+          "duplication.density.production",
+          "duplication.density.test",
+          "duplication.duplicated-lines.production",
+          "duplication.duplicated-lines.test",
+          "duplication.groups.production",
+          "duplication.groups.test"
+        ]
+      },
+      {
+        "provider": {
+          "kind": "native",
+          "id": "trellis.import-cycles",
+          "toolVersion": "1.0.0",
+          "adapterVersion": "1.0.0",
+          "mode": "graph",
+          "options": {}
+        },
+        "state": "complete",
+        "analysis": {
+          "selection": {
+            "sourceSets": [
+              "production"
+            ],
+            "files": []
+          },
+          "parser": {
+            "engine": "trellis.php-parser",
+            "version": "5.9.0"
+          },
+          "options": {}
+        },
+        "observedCoverage": {
+          "analyzedFiles": [],
+          "diagnostics": [],
+          "unsupported": []
+        },
+        "scoring": "scored",
+        "metricIds": [
+          "import-cycle.density",
+          "import-cycle.groups",
+          "import-cycle.modules"
+        ]
+      }
+    ]
+  }
+}

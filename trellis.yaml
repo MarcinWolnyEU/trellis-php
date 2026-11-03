@@ -1,0 +1,25 @@
+# trellis-php's own audit configuration (SPEC §6.5) — dogfooding the
+# deterministic audit. Keys stay in the schema's casing.
+source:
+  exclude:
+    # Fixed validation fixtures (corpus/): intentional clones, erosion,
+    # cycles, and parse failures — audit inputs, not product source.
+    - "corpus/**"
+policy:
+  # `composer check:dups` (the peer of upstream's jscpd gate, and the
+  # code-quality gate) dogfoods the native audit: the self-audit fails with
+  # exit 2 when the index or a budget is exceeded.
+  # The sloppiness index stays below 10 (0–100, lower is better).
+  maxIndex: 9
+  budgets:
+    # 0.03 mirrors the canonical .jscpd.json `threshold: 3` (%), which — like
+    # this budget — scopes production source only.
+    duplication.density.production: { max: 0.03 }
+    # Ratchet: no production function above cyclomatic complexity 10.
+    erosion.eroded-count.production: { max: 0 }
+    # Ratchet: only the known runtime cycle in Contract\Schema (Schema ⇄
+    # DefaultSchema, 4 modules).
+    import-cycle.groups: { max: 1 }
+    # Ratchet: only the known production clone group (the zod aliases
+    # min/gte/gt and max/lte/lt of Contract\Schema\NumberSchema).
+    duplication.groups.production: { max: 1 }

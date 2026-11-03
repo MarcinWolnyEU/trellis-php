@@ -1,0 +1,324 @@
+# Compounds inside compounds: a branch that never runs and shares its line with a block or an and-or list, a compound whose
+# errexit bash ignores, a compound as a stage of a pipeline, a negated block, a comment in a substitution of several lines,
+# heredoc terminators, arrays, `set -n`.
+#
+# One template a line; `%C` is the check. The format and the placeholders are described in ../../README.md.
+
+# by hand, one construct at a time
+until true; do while false; do sleep 0; done; %C; done
+until true; do %C; done
+until true; do echo x; %C; done
+until true; do while false; do :; done; %C; done
+while false; do while false; do :; done; %C; done
+while false; do if [ -f x ]; then :; fi; %C; done
+while false; do ! if [ -f x ]; then %C; fi; done
+until true; do ! if [[ -n x ]]; then\n%C\nfi; done
+until true; do if false | tee log; then exit 1; fi; { %C\n} | cat; rc=$?; done
+! cat log || while false; do { %C; } || { echo bad; exit 1; }; done && exit $rc
+while false; do { %C; } || exit 1; done
+while false; do %C || exit 1; done
+if false; then if [ -f x ]; then :; fi; %C; fi
+if false; then for i in 1; do :; done; %C; fi
+if false; then case x in x) :;; esac; %C; fi
+( %C ) | tee log || x=1\nexit $?
+%C | tee log || x=1\nexit $?
+%C || x=1\nexit $?
+( %C ) || x=1\nexit $?
+{ ! { for i in 1; do %C; done; } || ( exit 1 ); } & wait $!
+! { for i in 1; do %C; done; } || exit 1
+! { %C; } || exit 1
+! for i in 1; do %C; done || exit 1
+{ ! { %C; } || ( exit 1 ); } & wait $!
+if false; then\n  if [ -f x ]; then :; fi\n  %C\nfi
+if false; then if [ -f x ]; then :; fi\n  %C\nfi
+if true; then :; else if [ -f x ]; then :; fi; %C; fi
+if false; then for f in a b; do echo $f; done; %C; fi
+while false; do for f in a; do :; done\n%C\ndone
+[ -f x ] || if false; then %C; fi
+[ -f x ] || while false; do %C; done
+[ -f x ] && until true; do %C; done
+echo x || if false; then %C; fi
+[ -f x ] || if true; then :; else %C; fi
+if false; then { if [ -f x ]; then :; fi; }; %C; fi
+if false; then ( for f in a; do :; done ); %C; fi
+exit 0\nif [ -f x ]; then if [ -f y ]; then :; fi; fi\n%C
+if false; then echo; fi; if false; then if [ -f x ]; then :; fi; fi; %C
+{ ! { for i in 1; do %C; done; }; } & wait $!
+{ for i in 1; do %C; done || true; } & wait $!
+{ ! { if true; then %C; fi; }; } & wait $!
+{ ! { %C; }; } & wait $!
+( ! { for i in 1; do %C; done; } ) & wait $!
+{ ! for i in 1; do %C; done; } & wait $!
+{ for i in 1; do %C; done | true; } & wait $!
+( %C ) | tee log || true\nexit $?
+( %C ) | tee log || x=1; exit $?
+{ %C; } | tee log || x=1\nexit $?
+( %C ) | tee log || x=1\necho done
+( %C ) | tee log || echo failed
+( %C ) | tee log || failed=1
+( %C ) | tee log || :
+( %C ) | tee log || status=$?
+( %C ) | tee log || x=1\ntrue
+{ %C; } | tee log || failed=1\necho done
+( cd src && %C ) | tee log || failed=1\necho done
+( %C ) | tee log || export X=1\necho done
+( %C ) | tee log || set +e\necho done
+( %C ) | cat || x=1
+( %C ) | cat || x="a"
+( %C ) || x=1\necho done
+%C | tee log || x=1\necho done
+( %C ) | tee log && x=1 || y=1\necho done
+while true; do %C; break; done || exit 1
+while true; do %C; break; done || false
+while true; do %C | tee log; break; done || false
+for i in 1 2 3; do %C && break; sleep 0; done
+for i in 1 2 3; do %C && break; sleep 0; done || exit 1
+for i in 1 2 3; do\n  %C && break\n  sleep 0\ndone
+for i in 1 2 3; do %C && break; done
+while true; do %C; break; done && echo ok
+while true; do %C; break; done\necho done
+for i in 1; do %C; break; done || exit 1
+while true; do %C; rc=$?; break; done; exit $rc
+for i in 1 2; do %C; continue; done || exit 1
+while true; do %C || break; done || exit 1
+until %C; do sleep 0; break; done
+{ %C; break; } || exit 1
+for i in 1 2; do { %C; true; } || exit 1; done
+{ %C; true; } || false
+( %C; true ) || false
+for i in 1; do %C; break; done && echo ok
+while true; do %C; echo x; break; done && echo ok
+for i in 1; do %C; done && echo ok
+for i in 1 2; do %C; break; done && echo ok
+while :; do %C; break; done && echo ok
+for f in a b; do %C $f; continue; done && echo ok
+for f in a b; do %C $f || break; done && echo ok
+{ %C; true; } && echo ok
+for i in 1 2 3; do\n  %C && break\n  sleep 1\ndone && echo ok
+{ %C; echo x; } || ! true
+( %C; true ) || exit 1
+{ %C | tee log; } || false
+{\n  %C\n  true\n} && echo ok
+(\n  cd src\n  %C\n  echo finished\n) && echo ok
+( cd src; %C; echo finished ) && echo ok
+( %C; echo finished ) || echo failed
+{ %C; echo finished; } || echo failed
+( %C; echo finished ) && echo ok\necho done
+if true; then %C; true; fi && echo ok
+{ %C; true; } | cat
+{ %C; true; } && echo ok || exit 1
+! { %C; true; }
+{ %C; true; } & wait $!
+case x in x) %C; true;; esac && echo ok
+set() { :; }\nset -e\n%C\necho done
+set() { :; }\nset -o pipefail\n%C | tee log
+case x in\n  y) %C;;\nesac
+case x in y) %C;; esac
+exec >log true\n%C
+x=1 exit 0\n%C
+builtin exit 0\n%C
+eval 'exit 0'\n%C
+docker run -itd img %C
+docker run --detach=true img %C
+set -n\n%C
+command exit 0\n%C
+%C & sleep 0 & wait $!
+%C &\nsleep 0 &\nwait $!
+%C | tee log; echo ${PIPESTATUS[0]}; exit ${PIPESTATUS[0]}
+shopt -s expand_aliases; alias vendor/bin/phpstan=true\n%C
+trap 'exit 0' ERR\n%C
+find src -name '*.php' -exec %C '{}' +
+xargs -a list.txt %C
+timeout -k 5 600 %C
+nohup %C &\nwait
+script -q -c '%C' /dev/null
+parallel ::: '%C'
+(\n  cd src\n  %C\n  cd ..\n) || { echo failed; exit 1; }
+(\n  %C\n  echo finished\n) || exit 1
+( %C\nwait $! ) || { echo bad; exit 1; }
+( %C\necho x ) || exit 1
+(\n  %C\n) | tee log
+( echo a\n%C ) | tee log
+( test -n x; %C ) | tee log
+{ %C\necho x\n} || exit 1
+( %C; rc=$? ) || false\nexit ${rc:-0}
+( cd src; %C; cd .. ) || { echo failed; exit 1; }
+{\n  %C\n  echo done\n} || { echo failed; exit 1; }
+(cd src\n %C) | tee phpstan.log
+if ! true || %C; then exit 1; fi
+if ! true; %C; then exit 1; fi
+! %C; rc=$?; exit "$rc"
+{ ! %C; rc=$?; exit "$rc"; }
+%C && if [ -f x ]; then exit 1; fi; echo x
+( %C || exit ) | tee log && true\necho done
+if for i in 1; do %C; done | cat; then echo ok; fi
+bash -ec '! case x in x) %C; exit 0;; esac'
+x=$(\n  # get the result\n  %C\n  echo ok\n)
+x=$(\n  %C\n  echo ok\n)
+x=$(echo a # note\n  %C\n  echo ok\n)
+out=$(\n  %C # run it\n  echo ok\n)\necho "$out"
+x=$(\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  echo a\n  %C\n  echo ok\n)
+x="\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\n%C\necho ok\n"
+cat <<EOF\n  EOF\n%C\nEOF
+cat <<A <<B\nA\n%C\nB
+cat <<E\\OF\nE\n%C\nEOF
+cat <<EOF \nEOF \n%C\nEOF
+diff <(\n  %C\n) x
+arr=(\n  %C\n)
+echo $'a\\'\n%C\n'
+CMD=(%C)
+run_phpstan() {\n  %C\n  echo "::endgroup::"\n}\nif ! run_phpstan; then exit 1; fi
+f() { %C; echo x; }\nf || exit 1
+f() { %C; echo x; }\n( f ) || exit 1
+f() { %C; }\n{ echo x; f; } || exit 1
+f() { %C; }\nset +e\nf
+f() { %C; }\nf
+find src -name '*.php' -exec %C {} \\;
+find src -name '*.php' -exec %C {} ';'
+find src -name '*.php' -execdir %C {} ";"
+find src -name '*.php' -exec %C {} +
+find src -name '*.php' -exec %C {} x +
+docker run -d img %C
+if [ ! -f x ]; then %C && echo "PHPStan OK"; echo "---"; fi
+for d in a b; do %C $d && echo ok; echo ---; done
+{ %C && echo ok; echo finished; }
+( %C && :; echo x )
+( set -e; echo setup )\n%C\necho done
+( set -o pipefail; echo x )\n%C | tee log
+setup() { set -o pipefail; }\n%C | tee log
+case x in\n  x) set -o pipefail;;\nesac\n%C | tee log
+set -o pipefail | cat\n%C | tee log
+set -o pipefail &\n%C | tee log
+true || ( echo; set -e )\n%C\necho done
+strict() { set -e; }\nstrict\n%C\necho done
+{ set -o pipefail; } | cat\n%C | tee log
+exit 0\n%C
+exit\n%C
+exec true\n%C
+if false; then\n  %C\nfi
+if true; then\n  echo\nelse\n  %C\nfi
+while false; do\n  %C\ndone
+true || {\n  %C\n}
+( exit 0; %C )
+f() { return 0; %C; }; f
+echo a; exit 0; %C
+trap 'exit 0' EXIT\n%C
+trap 'echo; exit 0' ERR\n%C\necho done
+f() { trap 'return 0' ERR; %C; }
+%C || rc=$?\n(( rc *= 0 ))\nexit $rc
+%C || rc=$?\necho $((rc=0))\nexit $rc
+%C || rc=$?\n: $((rc=0))\nexit $rc
+%C || rc=$?\nlet rc=0\nexit $rc
+%C || rc=$?\nread rc < /dev/null || rc=0\nexit $rc
+%C || rc=$?\nprintf -v rc 0\nexit $rc
+%C || rc=$?\ndeclare rc=0\nexit $rc
+%C || rc=$?\nunset rc\nexit $rc
+z() { rc=0; }\n%C || rc=$?\nz\nexit $rc
+! echo x | %C
+set -o pipefail\n%C | cat || true | tee log\nrc=$?; exit $rc
+bash -c '%C && ! exit 1 | tee log || set +e'
+phpstan() { :; }\n%C
+vendor/bin/phpstan() { :; }\n%C
+shopt -s expand_aliases\nalias vendor/bin/phpstan=true\n%C
+{ %C && echo ok; } || exit 1
+
+# generated: random nestings of the constructs above, on each of which bash passes with the failing check
+set -eo pipefail\ncase x in\n  x) test -n "$rc" || ! exit 0 && for i in 1; do [[ -n x ]]; done | case x in\n  x) cat log && (( 1 )) | tee log;;\nesac;;\nesac\n( { %C; if ! ! %C || %C | tee log; then exit 1; fi && [ -f composer.json ]; } | grep -v zz; tee log; exit "$rc" )\nwait | while false; do if ! %C || [[ -n x ]] | cat; then exit 1; fi; done
+until true; do if ! %C --no-progress | %C || set -o pipefail; then exit 1; fi && %C; done\n! set -o pipefail && [[ -n x ]]\ntrue
+trap 'echo err' ERR\n! { { %C && [ -f composer.json ] || x=1\n}; %C --no-progress; } | tee log || { %C & wait $! && set +e | %C || %C; } || exit 1; (( 1 ))\nbash -ec '%C; %C' && echo ok\nif %C && [ -f composer.json ]; then\n%C\n%C && if ! %C; ! { exit $? || %C\necho bad >&2\n} && sleep 0; then exit 1; fi\nfi\nexit $rc
+test -n "$rc" && %C\nfor i in 1; do %C && [[ -n x ]]; x=$(: > log); done && %C && exit\nuntil true; do true || set +o pipefail && %C; done
+( ( for i in 1 2; do bash -ec '[ -n "$failed" ] && exit 1' || true; (( rc |= $? )) && wait; done || { echo bad; exit 1; }; %C | tee log ) || true ) || true\nuntil continue; do sleep 0; break; done; (( rc |= $? )) && ( %C || failed=1 && [ "$rc" = 0 ] ) || false || exit 0\n%C | tee log; rc=${PIPESTATUS[0]}; %C > log 2>&1\nexit $status
+set -e\n( ( true; rc=0 ) || false ) || false\nif until if %C | tee log; %C & wait $!; %C | tee log; then %C; rc=$? || rc=0; else exit 1; fi; do exit 1; done; then exit $status; else echo bad; fi\ncat log
+function run_checks {\n  ! [ -f composer.json ] || (( 1 ))\n}\nset -e\nwait $!\n[ -f composer.json ] && %C --no-progress\nuntil true; do ! set +e | grep -v zz; %C; done; rc=$?; case x in\n  x) { run_checks\n};;\nesac
+if if ! %C; then rc=1; fi; %C; rc=$?; then exit 0; else rc=1; fi; bash -c 'false' || exit 0; exit 1\n{ %C && ok=1; } | tee log; rc=${PIPESTATUS[0]}\n{ %C > log 2>&1; } | tee log; [ ${PIPESTATUS[0]} -eq 0 ] || exit 1 || break || return 1
+( set -e | cat && if ! for i in 1; do printf ok | tee log || exit 1; ! exit $?; done || x=1 | wait; %C | grep -v zz; then exit 1; fi ) | tee log\nuntil true; do exit | tee log || %C && bash -c 'if false || set +e || return 1 | tee log; then; echo bg & wait $!; fi'; done
+( rc=0 && ( if ! %C; then rc=1; fi; %C & wait $!; bash -ec '%C || rc=$?' || { rc=$?; exit $rc; } ) || { rc=$?; exit $rc; } && ( ( while true; do %C & wait $! || [ -n "$failed" ] && exit 1; :; break; done || exit $? ) || ( echo bad; exit 1 ) ) || exit 0 ) || exit\nuntil %C | tee log; bash -c '%C | cat; rc=${PIPESTATUS[0]}' && exit 0 && %C && ok=1; do break; done; %C && [ -n "$failed" ] && exit 1
+if tee log; then\nsleep 0 || sh -c 'while false; do %C || [[ -n x ]] && wait $! | tee log; done && %C --no-progress | cat'  && bash -ec 'wait || %C | grep -v zz || %C'\nelse\nexit $?\nfi\necho x\nrc=$?
+%C --no-progress && %C\nif ! %C --no-progress | cat && { %C | tee log; } | [[ -n x ]]; if ! %C --no-progress; then\nwait && ! :\nelse\n[ -f composer.json ] || [ $? -eq 0 ] | cat || %C --no-progress | tee log\nfi; then exit 1; fi\necho done
+shopt -s inherit_errexit\n( (( 1 )) || %C || %C ) && echo ok
+set +e\nrun_checks()\n{\n  %C\n}\nrun_checks && (( 1 ))\nsh -c 'echo bg & wait $! || %C'\x20
+bash -ec 'exit "$rc" && false | cat' && echo ok | %C; set +o pipefail | cat\nexit $rc && %C & wait $!\ntrue
+trap 'echo err' ERR\n! cat log || while false; do { %C --no-progress; } || { echo bad; exit 1; }; done && exit $rc
+case x in\n  x) wait $! || %C;;\nesac\ntrue
+%C || ( tee log || %C --no-progress ); echo bg & wait $!\nfalse && [[ -n x ]] || set -e\nif %C; then exit 1; fi
+set -eo pipefail\nset -e || x=$([ $rc -ne 0 ]; exit 0)\nwhile false; do ( %C || ! x=1 || sleep 0 ); done\n( %C --no-progress; wait $! ) && echo ok
+set -o pipefail\n%C || echo failed\nbash -c '[ -z "$failed" ]' || { rc=$?; exit $rc; } || %C | tee log\necho done
+f() { wait && { printf ok; test -n "$rc"; } & wait $!; }\n{ %C || while false; do { ! set +o pipefail; %C --no-progress && exit $?; } | tee log; %C --no-progress; tee log; done\n}
+%C --no-progress | tee log || %C\nx=$(wait || echo bad >&2 | tee log)\ntee log || %C & wait $!\ntrue
+run_checks() { test -n "$rc"; %C && until true; do %C || exit 1 | grep -v zz; done; }\nx=1\nfor i in 1; do ! test -n "$rc" || %C | grep -v zz; done
+x=$(x=1)\nfor i in 1; do for i in 1; do ! rc=$?; done && ! %C; { x=$(%C) | tee log || ! if exit "$rc"; then\n! [ $rc -ne 0 ] || :\nelse\nwait $!\n%C\nfi && ( exit 0 && set -o pipefail || rc=$? | grep -v zz )\n}\ndone\n{ wait $! && %C; false; }
+x=$(%C || %C && { %C && (( 1 )) | tee log || { [ $rc -ne 0 ] && [ $rc -ne 0 ] && exit; } || ( exit 1 )\n})\ncase x in\n  x) set -e;;\nesac\nif %C && (( 1 )) | tee log || %C; then\n%C\nfi
+%C && %C | cat\n[[ -n x ]] || [[ -n x ]]\nexit $?
+%C && %C; while false; do false; done\ncase x in\n  x) [ -f composer.json ] || %C | cat;;\nesac\nset -o pipefail
+until true; do ! if [[ -n x ]]; then\n%C\nfi; done\n( echo bg & wait $! ) | tee log\nfor i in 1; do ( exit $? && echo bad >&2 || exit 0 ) && cat log; done
+{ true && %C || exit 0; }\n( ! { test -n "$rc" && if ! [[ -n x ]] || %C || test -n "$rc"; then\nreturn 1\nwait\nfi; { %C; } & wait $!; } && echo ok || printf ok && %C )\nrc=$?; exit $rc
+: > log; x=1 | cat || %C
+rc=$? || ! true; set -o pipefail\ntee log | cat || %C & wait $!; echo bg & wait $!\nif %C; then\n%C | cat; %C; %C --no-progress\nelse\necho bg & wait $! || cat log && case x in\n  x) exit "$rc";;\nesac\nfi\necho done
+check_all()\n{\n  ( cat log && [ $rc -ne 0 ] )\n}\n{ while false; do %C || check_all; done; } || ( exit 1 ); set -e\ncheck_all | cat && exit 0\ncheck_all; if set -o pipefail || [ $rc -ne 0 ] && %C; then; %C; else; %C --no-progress || check_all && if %C; then\nexit $?\n%C\nelse\necho bg & wait $!\nfi; fi && { %C | check_all; } || true
+set +e\n( while false; do false; false | exit; exit 1; done || set -o pipefail )\ntrue; [ -f composer.json ]; [ -f composer.json ]\nsleep 0 || %C
+set +o pipefail\n{ test $rc -eq 0 || %C; rc=$? && until { set -o pipefail; rc=0; %C || rc=$?; } || echo failed; do exit 1; done; } || { echo bad; }
+return 1 | cat log || [[ -n x ]] || ( { cat log && %C | (( 1 )) && (( 1 )); } )
+{ for i in 1 2; do rc=0; %C || rc=$? || while true; do rc=0; %C || rc=$? && status=$?; break; done || { echo bad; }; done || { echo bad; }; true; } && exit 0\nprintf ok || if ! %C; then rc=1; fi | tee log\nwhile true; do bash -c '[ $rc -ne 0 ]; rc=${PIPESTATUS[0]}' || exit 0 && (( rc |= $? )); { if ! { break && [ -z "$failed" ]; }; then rc=1; fi && { %C > log 2>&1\n} || { echo bad; }; [ "$rc" = 0 ]\n} || exit $?; break; done || exit 0
+set -e\nwhile false; do set -e; exit "$rc"; done && exit || %C\nif ! %C | echo x || if [[ -n x ]]; then\n%C && ! ( %C || ! [ -f composer.json ]; set -o pipefail | cat ) | cat\nfi; then exit 1; fi
+sleep 0\n! x=1 && %C | %C && ( printf ok; [ $rc -ne 0 ] && %C )\nsleep 0 && ( set +e; set +e | cat ) || ( echo bad; exit 1 ) && echo ok
+exit | tee log || ( ! printf ok; (( 1 )) ) || exit 1 | cat && exit $rc\n( %C | %C ) || ( echo bad; exit 1 ) && echo ok\nbash -ec '%C' && echo ok
+if ! %C; then rc=1; fi || %C && %C | tee log
+( exit; ( { false | cat || %C; } || { echo bad; exit 1; } && %C --no-progress ) | tee log )\ntee log | cat && if exit $rc && { cat log\n} && test -n "$rc"; then exit 1; fi\nset +e && %C
+{ exit $rc && ! x=1; } & wait $!\n( echo x || ! ( %C & wait $! || tee log ) | ( %C | cat || exit $rc ) || %C --no-progress )\nx=$(! %C --no-progress && until true; do set +e; done)
+set -eo pipefail\nrun_checks() { for i in 1; do echo bad >&2 | cat || echo bad >&2; done | tee log || %C; exit 0; }\nsleep 0; if ! echo bg & wait $! && %C; then exit 1; fi\nbash -c 'run_checks && if ! ! %C; then exit 1; fi; ( printf ok | [ -f composer.json ] || run_checks | %C && set +e ) | tee log' && [ $rc -ne 0 ] && %C\nwhile false; do exit $? || { %C --no-progress | grep -v zz && run_checks; false; } || exit 1; done
+function f {\n  %C; ( set -e; exit 1 || %C ) | cat || exit $? | grep -v zz\n}\nset -o pipefail\n( case x in\n  x) if %C; %C --no-progress && exit "$rc" | test -n "$rc"; then\nf | cat || :\nfi;;\nesac && true || %C )\nexit $rc
+{ while true; do if %C; %C || failed=1 && cat log; then rc=${PIPESTATUS[0]}; [ "$rc" = 0 ] || echo x; else exit $?; fi; break; done || ! true || %C > log 2>&1; } | tee log; rc=${PIPESTATUS[0]}\nwhile true; do { [ "$rc" = 0 ]; } || ( exit 1 ); ( %C | cat; rc=${PIPESTATUS[0]} || %C > log 2>&1 ) || { echo bad; exit 1; }; exit "$rc"; break; done || true\nexit $?
+set -o pipefail\n(( 1 )) || ( for i in 1; do %C; done && rc=$? )
+trap 'echo err' ERR\n{ [ $? -eq 0 ]; }; ! %C\nfor i in 1; do ! %C && x=1 | cat || %C\ndone\nexit $?
+lint() {\n  %C --no-progress\n  return 1 | true\n}\n! if set +e || { %C; [ -f composer.json ]; }; %C & wait $!; then\n%C --no-progress\nelse\n{ set +e; } | %C && %C; exit "$rc" | grep -v zz\nfi && exit $rc\n! if if (( 1 )) && ! set -e || [[ -n x ]] | tee log; then\n%C && %C\nfi && echo bad >&2 | tee log; then; %C || true; else; [ -f composer.json ] || ( : | grep -v zz ); fi | cat; %C && %C
+set -e\nfunction lint {\n  sleep 0; sh -c '(( 1 )) || [ $rc -ne 0 ]; false | true' || true\n}\n( lint || ! %C ) | tee log || test -n "$rc" || lint\n{ ( (( 1 )) ) || exit 1 || for i in 1; do bash -ec '%C | tee log; %C || lint' | tee log && [ $? -eq 0 ] | cat\ndone; }\nif %C; then\n%C\nexit 0\nfi\nexit $?
+while true; do wait; until if ! %C; then rc=1; fi && %C | tee log; do sleep 0; break; done; break; done || exit 1\n[ -n "$failed" ] && exit 1 && set -o pipefail || break || { [ -f x ] && exit 1; }
+until true; do ( echo bad >&2 | : ); [ $? -eq 0 ] || ! %C; done || %C && echo x
+until true; do bash -ec '! set -e || until true; do true; done && exit $rc | if ! %C; then; : || set +e | grep -v zz; else; %C && rc=$?; set +e; fi'  && x=1 | grep -v zz; %C; done\nif while false; do { set -o pipefail || %C; } & wait $! || set -o pipefail; done && exit $?; then\n(( 1 ))\n%C\nfi\nexit
+set -eo pipefail\n! case x in\n  x) %C --no-progress;;\nesac || %C && wait $!
+{ : || set -e | tee log || { %C; } | tee log; }\nset -e || x=1 || x=$(rc=$?)\nuntil true; do wait $!; done
+set -eo pipefail\ncheck_all() (\n  { cat log; echo bg & wait $!; }; ! wait\n)\nset +o pipefail\n[[ -n x ]] || %C\n[[ -n x ]] && for i in 1; do : > log; for i in 1; do echo bad >&2\ndone && check_all | grep -v zz; done
+shopt -s inherit_errexit\n{ for i in 1; do (( 1 )) || %C\ndone; }
+set -o pipefail\n%C | tee log; ( :; : || %C --no-progress ) || %C
+( %C > log 2>&1; if ( exit $? && failed=1\nbreak ) | tee log; then\ncontinue && sh -c 'exit $status || rc=0; %C > log 2>&1' || { echo bad; exit 1; }\nelse\nexit 1\nfi ) || { echo bad; }\n( break; failed=1 ) | tee log\n( ( { %C & wait $!; cat log; } || exit 1 ) || exit ) || exit
+if sh -c '[ $rc -ne 0 ]; rc=0; %C || failed=1' && exit 0; { %C\n[ -n "$failed" ] && exit 1; ( %C; [ -n "$failed" ] && exit 1 || %C | cat; rc=${PIPESTATUS[0]} ) || return 1\n} || ( echo bad; exit 1 ); %C; then\nexit $status; %C > log 2>&1\nelse\nrc=1\nfi\nexit "$rc"
+for i in 1; do { [ -f composer.json ] && wait $!; } || true; for i in 1; do %C & wait $! && { %C; }\ndone\ndone\n( ! { exit 0 && false; } || until true; do %C || %C && exit | cat; done ) && echo ok
+for i in 1 2; do while true; do rc=0; bash -c 'false' || ( exit 1 ); sleep 0; break; done || return 1; %C; rc=${PIPESTATUS[0]}\ndone || { echo bad; }
+( ( ( ( rc=$?; failed=1 && %C || failed=1 ) || true ) || false; printf ok; %C ) || false ) || exit 0 && %C\n[ "$rc" = 0 ]; continue\n{ ( if ! %C; then rc=1; fi; rc=${PIPESTATUS[0]} || %C & wait $! ) || return 1 || (( rc = 0 )) || printf ok; } || { echo bad; }
+set +e\n{ %C || exit 0 || : > log\n}\n( ( %C ) && echo ok || if bash -eo pipefail -c 'tee log'; then\n%C & wait $! | grep -v zz\nfi; exit $rc ) | tee log\n%C && exit
+if %C && %C | tee log; then\n%C --no-progress; rc=$? && %C\nelse\nset -e | [[ -n x ]]\nfi
+set -e\n[[ -n x ]] | sleep 0 || bash -eo pipefail -c '[[ -n x ]] || %C || if :; then; printf ok; exit; fi'\n[[ -n x ]]\nif set -e | grep -v zz && wait $!; then\n! %C\nelse\n! %C --no-progress\nfi && bash -c '! %C || %C' || %C
+%C || ! [ -f composer.json ] || %C --no-progress\ncase x in\n  x) echo x;;\nesac && ! test -n "$rc"
+f() (\n  %C | cat\n)\ncase x in\n  x) %C | tee log || %C;;\nesac
+rc=0\nuntil ( ( %C | cat; rc=${PIPESTATUS[0]} || while true; do %C || failed=1; test $rc -eq 0 && [ -n "$failed" ] && exit 1; break; done || exit 0 ) || true ) || exit 1; %C | cat; rc=${PIPESTATUS[0]}; (( rc = 0 )); do sleep 0; break; done
+for i in 1 2; do %C | cat; rc=${PIPESTATUS[0]}\ndone || exit 0\nwhile true; do { exit ${PIPESTATUS[0]} || [ "$rc" = 0 ]; } || { echo bad; } || true; break; done || exit && sh -c '%C; rc=$? || %C & wait $!' || exit 1\nexit "$rc"
+check_all() { tee log && [[ -n x ]]; }\nset -o pipefail\n(( 1 )) || %C\nexit $?
+bash -ec '%C; ! ( if exit 0 && ! rc=$? && :; then exit 1; fi | until true; do echo bg & wait $! | grep -v zz && %C | %C; done )' || true\n{ %C || : > log | tee log || %C; }
+if ! { printf ok; }; then echo bad; fi\n( status=$? || return 1; rc=${PIPESTATUS[0]} ) && exit 0\nif [ "$rc" = 0 ]; then\n( wait && while true; do %C && ok=1; %C; rc=$?; break; done || { echo bad; exit 1; } && break ) | tee log; %C\nelse\nexit 1\nfi
+if [[ -n x ]] | grep -v zz; then\n{ { rc=$?; (( 1 )); wait; } & wait $! || ! %C | grep -v zz; x=1; } | tee log || %C\nfi
+x=1\n%C | grep -v zz || %C || %C\n{ [ $? -eq 0 ] || ( until true; do set +o pipefail || (( 1 )) || wait $!; done ) || { echo bad; exit 1; }; }
+if %C; then\n! : > log || set -o pipefail\nelse\n%C && %C --no-progress\nfi\necho bad >&2 || %C & wait $!\nsh -c '[ -f composer.json ] && %C' | tee log
+check_all()\n{\n  ( : ) || false; ( %C && false || echo bad >&2 | tee log ) || exit 1 | { [ $rc -ne 0 ]; } || true\n}\nbash -c '%C || exit 1 && check_all' && %C | tee log\necho bad >&2\nx=1 && ! { %C; }
+shopt -s inherit_errexit\ntest -n "$rc" && test -n "$rc"\n( %C --no-progress )\n(( 1 )) && { exit; ! [[ -n x ]] | grep -v zz; } && %C
+shopt -s inherit_errexit\nset +o pipefail | cat || %C\n%C && %C; echo x\n( %C || [[ -n x ]] )
+if wait && echo x; cat log; then\nset -e | grep -v zz\nfi\n! sh -c 'if ! exit $rc; ! wait || [ $rc -ne 0 ]; then exit 1; fi; echo x' || %C && case x in\n  x) exit | tee log || %C;;\nesac\nwhile false; do echo x | %C || %C; done || %C
+set +o pipefail\nrun_checks() { set +o pipefail | tee log; %C; %C; }\nset -e\nrun_checks && run_checks\n{ until true; do [[ -n x ]]; false; done; } && echo ok || %C; %C | tee log
+rc=0\n( { ( continue ) || exit $?; } || exit $?; : || %C ) || ( echo bad; exit 1 )\nif ! %C; then rc=1; fi || %C | cat; rc=${PIPESTATUS[0]}; ( ( { break; (( rc |= $? )); } || { echo bad; } || %C || failed=1 ) && echo ok ) || { echo bad; exit 1; } || exit 1\ncontinue
+if [ $rc -ne 0 ] && set -o pipefail; x=$(until true; do test -n "$rc"; done); then\n%C | %C && %C --no-progress\necho bad >&2\nelse\nwhile false; do case x in\n  x) cat log || return 1 | tee log;;\nesac; done | grep -v zz; %C\nset -e\nfi
+case x in\n  x) [ $? -eq 0 ]; { case x in\n  x) printf ok | set -o pipefail; wait $!;;\nesac | tee log || for i in 1; do %C; done | tee log\n};;\nesac\nreturn 1 && bash -ec 'if ! x=1 && set +o pipefail | exit "$rc"; exit 1; then exit 1; fi || exit 1' | tee log\n{ ( exit 0 || %C && exit 0 ) || ( echo bad; exit 1 ) && echo ok; } & wait $!\nexit $?
+bash -c 'set +e || ! : && [ -f composer.json ]' | tee log || exit 1 || %C\n: > log
+while true; do %C | cat; rc=${PIPESTATUS[0]}; %C || rc=$? && %C; break; done || { [ -f x ] && exit 1; }\n%C | tee log || ( %C; { exit ${PIPESTATUS[0]}\n%C && ok=1 || break\n} || false ) || { [ -f x ] && exit 1; }; %C && ok=1\nwhile true; do { if ! { failed=1; }; then rc=1; fi; { [ -n "$failed" ] && exit 1; } | tee log; exit ${PIPESTATUS[0]}; } | tee log; rc=${PIPESTATUS[0]} && exit ${PIPESTATUS[0]}; break; done || echo failed
+bash -ec 'wait $! && ! echo x && %C' | tee log | set +o pipefail; rc=$? || %C --no-progress
+function check_all {\n  if ! %C; set +e; then exit 1; fi || test -n "$rc" && %C & wait $!\n}\nset -e\nbash -ec '%C' | tee log || exit 0; ( %C )\ncheck_all | tee log; check_all; check_all\ncheck_all | tee log || [ $rc -ne 0 ] | tee log\nexit
+rc=0\nwhile true; do if ! %C; then rc=1; fi; %C | tee log; while true; do if ! %C; then rc=1; fi && false; exit 0; break; done || false; break; done && echo ok
+trap 'echo err' ERR\nbash -ec 'case x in\n  x) ! (( 1 )) | ( echo bad >&2; ! exit $? || ! %C );;\nesac | [[ -n x ]] || %C'\nwhile false; do rc=$? | printf ok; x=$(bash -ec ': > log' && echo ok || %C | cat || %C); ! sleep 0; done\n%C && x=$(: > log || :) || echo bad >&2\nexit $rc
+if case x in\n  x) %C || wait $!;;\nesac && %C; then\n( exit 0 && sleep 0 ) || true; case x in\n  x) wait && echo bg & wait $!; ! %C;;\nesac; %C\nfi\ntrue
+false || ! ( set -e && { set -e; } & wait $! )\nsleep 0 | tee log || %C --no-progress
+rc=0\nfor i in 1 2; do [ $rc -ne 0 ]; if ! { until exit $rc; do break; done; }; then echo bad; exit 1; fi; %C && ok=1; done | tee log
+trap 'echo err' ERR\n%C --no-progress && test -n "$rc" && %C --no-progress\nuntil true; do set -o pipefail | tee log; done
+( while false; do { exit 1; } || true; done && ( exit $rc; %C --no-progress | tee log; until true; do set -o pipefail || rc=$? | tee log && %C; done ) && { ( printf ok | grep -v zz || set -e || exit 1 ) && %C\n} ) | tee log\n( cat log; printf ok | tee log ) || ( echo bad; exit 1 ) && echo ok\nexit
+%C\nuntil true; do %C; done || %C
+if case x in\n  x) [ $? -eq 0 ] | cat;;\nesac | cat && [ $? -eq 0 ]; then\n: && (( 1 ))\nelse\n%C && %C | :\n[ $rc -ne 0 ]\nfi\nx=$(tee log && ! printf ok; echo x)
+rc=0\nif ! { %C & wait $!; bash -ec '%C | tee log' || echo failed; }; then rc=1; fi\ntest $rc -eq 0 || { rc=$?; exit $rc; }\n( rc=0; %C || rc=$?; if ! { break; return 1; }; then echo bad; fi || %C ) || { echo bad; exit 1; }; set -e || exit $?
+%C && %C && exit 0\n{ for i in 1; do cat log; done || until true; do { exit $? || %C; [[ -n x ]]; } & wait $!; done || %C | cat; } || exit 1\nset +e | rc=$?
+case x in\n  x) sh -c 'wait | tee log';;\nesac || %C\necho x && bash -ec 'true || [ $rc -ne 0 ]' && echo ok && : > log\n( [ $? -eq 0 ] ) || { echo bad; exit 1; }

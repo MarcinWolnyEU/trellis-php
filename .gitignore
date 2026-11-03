@@ -1,0 +1,54 @@
+# ---- secrets & env -------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ---- composer ------------------------------------------------------
+/vendor/
+/composer.phar
+# project-local Composer credentials (GitHub/Packagist tokens)
+/auth.json
+
+# ---- build / test artifacts ----------------------------------------
+build/
+coverage/
+test-results/
+junit.xml
+*.lcov
+.phpunit.cache/
+.phpunit.result.cache
+.php-cs-fixer.cache
+
+# ---- trellis local state -------------------------------------------
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.trellis/
+targets.yaml
+!targets.yaml.example
+
+# ---- LLMs ----------------------------------------------------------
+AGENTS.md
+CLAUDE.md
+
+# ---- IDE / editor --------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ---- OS noise ------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- logs ----------------------------------------------------------
+*.log
+
+# ---- agent-local scratch -------------------------------------------
+/.claude/*
+.pi/
+.tmp/
+
+# Internal backlog (local only)
+/LOOSE_ENDS.md

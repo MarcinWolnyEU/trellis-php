@@ -1,0 +1,10 @@
+{
+    "name": "trellis-corpus/dilution-grown",
+    "type": "project",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Corpus\\Dilution\\": "src/"
+        }
+    }
+}

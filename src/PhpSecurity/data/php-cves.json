@@ -1,0 +1,3235 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    "https://github.com/php/php-src/security/advisories",
+    "https://www.php.net/ChangeLog-8.php",
+    "https://nvd.nist.gov/developers/vulnerabilities"
+  ],
+  "latestPublished": "2026-11-19",
+  "count": 106,
+  "entries": [
+    {
+      "ghsa": "GHSA-658j-r8rw-q6mx",
+      "cve": "CVE-2026-115560",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.36"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.37"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.28"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.13"
+          }
+        ],
+        "8.6": [
+          {
+            "<": "8.6.0"
+          }
+        ]
+      },
+      "severity": 9.2,
+      "name": "Session serializer mismatch can lead to remote code execution",
+      "type": "RCE",
+      "classification": "curated",
+      "cwe": [
+        "CWE-20",
+        "CWE-502"
+      ],
+      "published": "2026-11-19",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-658j-r8rw-q6mx"
+    },
+    {
+      "ghsa": "GHSA-fm2m-fjf5-v3cp",
+      "cve": "CVE-2026-126714",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.36"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.37"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.28"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.13"
+          }
+        ],
+        "8.6": [
+          {
+            "<": "8.6.0"
+          }
+        ]
+      },
+      "severity": 9.2,
+      "name": "Partially overwritten session files can lead to remote code execution",
+      "commonName": "phpAfterShell",
+      "type": "RCE",
+      "classification": "curated",
+      "cwe": [
+        "CWE-367",
+        "CWE-662"
+      ],
+      "published": "2026-11-19",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-fm2m-fjf5-v3cp"
+    },
+    {
+      "ghsa": "GHSA-mmf9-xm3v-hg2x",
+      "cve": "CVE-2026-127960",
+      "affected": {
+        "8.1": [
+          {
+            ">=": "8.1.32",
+            "<=": "8.1.34"
+          }
+        ],
+        "8.2": [
+          {
+            ">=": "8.2.28",
+            "<": "8.2.36"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.18",
+            "<": "8.3.37"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.5",
+            "<": "8.4.28"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.13"
+          }
+        ],
+        "8.6": [
+          {
+            "<": "8.6.0"
+          }
+        ]
+      },
+      "severity": 8.7,
+      "name": "Denial of service through folded HTTP response headers",
+      "type": "DoS",
+      "classification": "curated",
+      "cwe": [
+        "CWE-400",
+        "CWE-407"
+      ],
+      "published": "2026-11-19",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-mmf9-xm3v-hg2x"
+    },
+    {
+      "ghsa": "GHSA-f6gg-rchx-xw8j",
+      "cve": "CVE-2026-128064",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.36"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.37"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.28"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.13"
+          }
+        ],
+        "8.6": [
+          {
+            "<": "8.6.0"
+          }
+        ]
+      },
+      "severity": 8.2,
+      "name": "Mixed-case HTTPS and FTPS URLs can expose data in plaintext",
+      "type": "Information Disclosure",
+      "classification": "curated",
+      "cwe": [
+        "CWE-319"
+      ],
+      "published": "2026-11-19",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-f6gg-rchx-xw8j"
+    },
+    {
+      "ghsa": "GHSA-68fq-fh7h-f8gr",
+      "cve": "CVE-2026-128090",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.36"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.37"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.28"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.13"
+          }
+        ],
+        "8.6": [
+          {
+            "<": "8.6.0"
+          }
+        ]
+      },
+      "severity": 7.7,
+      "name": "PHAR OpenSSL signature bypass via algorithm downgrade",
+      "type": "Security Bypass",
+      "classification": "curated",
+      "cwe": [
+        "CWE-347",
+        "CWE-757"
+      ],
+      "published": "2026-11-19",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-68fq-fh7h-f8gr"
+    },
+    {
+      "ghsa": "GHSA-2fjv-p558-g82m",
+      "cve": "CVE-2026-129182",
+      "affected": {
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.13"
+          }
+        ],
+        "8.6": [
+          {
+            "<": "8.6.0"
+          }
+        ]
+      },
+      "severity": 9.2,
+      "name": "Use-after-free via repopulation of last_fatal_error_backtrace global after shutdown",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "cwe": [
+        "CWE-416",
+        "CWE-459"
+      ],
+      "published": "2026-11-19",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-2fjv-p558-g82m"
+    },
+    {
+      "ghsa": "GHSA-qc49-hpvq-g2w6",
+      "cve": "CVE-2026-129289",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.36"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.37"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.28"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.13"
+          }
+        ],
+        "8.6": [
+          {
+            "<": "8.6.0"
+          }
+        ]
+      },
+      "severity": 9.2,
+      "name": "PHP-FPM request smuggling through an unread HTTP request body",
+      "type": "RCE",
+      "classification": "curated",
+      "cwe": [
+        "CWE-444",
+        "CWE-670"
+      ],
+      "published": "2026-11-19",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-qc49-hpvq-g2w6"
+    },
+    {
+      "ghsa": "GHSA-jm4m-qfqx-967m",
+      "cve": "CVE-2026-129291",
+      "affected": {
+        "8.1": [
+          {
+            ">=": "8.1.20",
+            "<=": "8.1.34"
+          }
+        ],
+        "8.2": [
+          {
+            ">=": "8.2.7",
+            "<": "8.2.36"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.37"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.28"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.13"
+          }
+        ],
+        "8.6": [
+          {
+            "<": "8.6.0"
+          }
+        ]
+      },
+      "severity": 8.8,
+      "name": "PHP-FPM epoll use-after-free can lead to local privilege escalation",
+      "type": "Privilege Escalation",
+      "classification": "curated",
+      "cwe": [
+        "CWE-416"
+      ],
+      "published": "2026-11-19",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-jm4m-qfqx-967m"
+    },
+    {
+      "ghsa": "GHSA-3mg3-cr28-46gc",
+      "cve": "CVE-2026-129292",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.36"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.37"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.28"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.13"
+          }
+        ],
+        "8.6": [
+          {
+            "<": "8.6.0"
+          }
+        ]
+      },
+      "severity": 5.3,
+      "name": "PHP-FPM status endpoint XSS via unescaped user and script fields",
+      "type": "XSS",
+      "classification": "curated",
+      "cwe": [
+        "CWE-79"
+      ],
+      "published": "2026-11-19",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-3mg3-cr28-46gc"
+    },
+    {
+      "ghsa": "GHSA-mg3p-mxj9-g2mm",
+      "cve": "CVE-2026-129438",
+      "affected": {
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.13"
+          }
+        ],
+        "8.6": [
+          {
+            "<": "8.6.0"
+          }
+        ]
+      },
+      "severity": 6.3,
+      "name": "Incorrect RFC 3986 URI serialization for oversized input",
+      "type": "DoS",
+      "classification": "curated",
+      "cwe": [
+        "CWE-190",
+        "CWE-252"
+      ],
+      "published": "2026-11-19",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-mg3p-mxj9-g2mm"
+    },
+    {
+      "ghsa": "GHSA-8mjj-2r7p-4hg2",
+      "cve": "CVE-2026-129474",
+      "affected": {
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.13"
+          }
+        ],
+        "8.6": [
+          {
+            "<": "8.6.0"
+          }
+        ]
+      },
+      "severity": 9.2,
+      "name": "Use-after-free in magic method backtraces can lead to remote code execution",
+      "type": "RCE",
+      "classification": "curated",
+      "cwe": [
+        "CWE-416"
+      ],
+      "published": "2026-11-19",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-8mjj-2r7p-4hg2"
+    },
+    {
+      "ghsa": "GHSA-g3vh-838c-65v7",
+      "cve": "CVE-2026-129481",
+      "affected": {
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.37"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.28"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.13"
+          }
+        ],
+        "8.6": [
+          {
+            "<": "8.6.0"
+          }
+        ]
+      },
+      "severity": 9.2,
+      "name": "Use-after-free after interrupted session shutdown",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "cwe": [
+        "CWE-416",
+        "CWE-459"
+      ],
+      "published": "2026-11-19",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7"
+    },
+    {
+      "ghsa": "GHSA-gr4f-wgx5-jpfv",
+      "cve": "CVE-2026-129496",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.36"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.37"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.28"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.13"
+          }
+        ],
+        "8.6": [
+          {
+            "<": "8.6.0"
+          }
+        ]
+      },
+      "severity": 9.2,
+      "name": "Timezone cache use-after-free can lead to remote code execution",
+      "type": "RCE",
+      "classification": "curated",
+      "cwe": [
+        "CWE-416",
+        "CWE-459"
+      ],
+      "published": "2026-11-19",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-gr4f-wgx5-jpfv"
+    },
+    {
+      "ghsa": "GHSA-x8r7-mg3g-74hg",
+      "cve": "CVE-2026-129501",
+      "affected": {
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.28"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.13"
+          }
+        ],
+        "8.6": [
+          {
+            "<": "8.6.0"
+          }
+        ]
+      },
+      "severity": 6.3,
+      "name": "Double free during DOM XML serialization",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "cwe": [
+        "CWE-415",
+        "CWE-416"
+      ],
+      "published": "2026-11-19",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-x8r7-mg3g-74hg"
+    },
+    {
+      "ghsa": "GHSA-4646-p932-gw34",
+      "cve": "CVE-2026-129506",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.36"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.37"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.28"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.13"
+          }
+        ],
+        "8.6": [
+          {
+            "<": "8.6.0"
+          }
+        ]
+      },
+      "severity": 6.3,
+      "name": "SOAP use-after-free when processing DTD entity references",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "cwe": [
+        "CWE-416"
+      ],
+      "published": "2026-11-19",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-4646-p932-gw34"
+    },
+    {
+      "ghsa": "GHSA-5j3f-64r7-f564",
+      "cve": "CVE-2026-129538",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.36"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.37"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.28"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.13"
+          }
+        ],
+        "8.6": [
+          {
+            "<": "8.6.0"
+          }
+        ]
+      },
+      "severity": 6.9,
+      "name": "PHP-CGI out-of-bounds read and write during PATH_INFO correction",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "cwe": [
+        "CWE-125",
+        "CWE-787",
+        "CWE-823"
+      ],
+      "published": "2026-11-19",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-5j3f-64r7-f564"
+    },
+    {
+      "ghsa": "GHSA-q23r-hr55-xmpg",
+      "cve": "CVE-2026-15353",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.36"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.37"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.28"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.13"
+          }
+        ],
+        "8.6": [
+          {
+            "<": "8.6.0"
+          }
+        ]
+      },
+      "severity": 6.3,
+      "name": "SOAP information disclosure through malformed array dimensions",
+      "type": "Memory Leak",
+      "classification": "curated",
+      "cwe": [
+        "CWE-125",
+        "CWE-908"
+      ],
+      "published": "2026-11-19",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-q23r-hr55-xmpg"
+    },
+    {
+      "cve": "CVE-2026-48841",
+      "affected": {
+        "8.5": [
+          {
+            "<": "8.5.13"
+          }
+        ],
+        "8.6": [
+          {
+            "<": "8.6.0"
+          }
+        ]
+      },
+      "name": "Upgrade to uriparser 1.0.3",
+      "published": "2026-11-19",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-48841"
+    },
+    {
+      "ghsa": "GHSA-w8hw-w9fx-j79w",
+      "cve": "CVE-2026-109618",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.35"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.36"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.27"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.12"
+          }
+        ]
+      },
+      "severity": 9.2,
+      "name": "RCE via OOM corruption",
+      "commonName": "PHP2Shell",
+      "type": "RCE",
+      "classification": "curated",
+      "cwe": [
+        "CWE-416",
+        "CWE-755",
+        "CWE-824",
+        "CWE-1325",
+        "CWE-1419"
+      ],
+      "published": "2026-10-21",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w"
+    },
+    {
+      "ghsa": "GHSA-6wmf-4rv5-p3rp",
+      "cve": "CVE-2026-109619",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.35"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.36"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.27"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.12"
+          }
+        ]
+      },
+      "severity": 9.2,
+      "name": "RCE via stale global state",
+      "commonName": "PHP2Shell",
+      "type": "RCE",
+      "classification": "curated",
+      "cwe": [
+        "CWE-416",
+        "CWE-755",
+        "CWE-824",
+        "CWE-1325",
+        "CWE-1419"
+      ],
+      "published": "2026-10-21",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp"
+    },
+    {
+      "ghsa": "GHSA-r6x9-5r99-36j7",
+      "cve": "CVE-2025-1218",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.34"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.35"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.26"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.11"
+          }
+        ]
+      },
+      "severity": 3.1,
+      "name": "Various packet overreads in mysqlnd_writeprotocol.c",
+      "type": "DoS",
+      "classification": "curated",
+      "published": "2026-09-24",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-r6x9-5r99-36j7"
+    },
+    {
+      "ghsa": "GHSA-cj93-vc83-wgqv",
+      "cve": "CVE-2025-14181",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.34"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.35"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.26"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.11"
+          }
+        ]
+      },
+      "severity": 6.5,
+      "name": "Integer overflow to buffer overflow in soap HTTP parsing",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "published": "2026-09-24",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-cj93-vc83-wgqv"
+    },
+    {
+      "ghsa": "GHSA-9f67-6fw4-hpfp",
+      "cve": "CVE-2026-17545",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.34"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.35"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.26"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.11"
+          }
+        ]
+      },
+      "severity": 6.9,
+      "name": "PHP on Windows: Reserved Device Names Are Not Rejected Before File/Stream I/O which can cause DoS",
+      "type": "DoS",
+      "classification": "curated",
+      "cwe": [
+        "CWE-67"
+      ],
+      "published": "2026-09-24",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-9f67-6fw4-hpfp"
+    },
+    {
+      "ghsa": "GHSA-j3wh-g957-2m85",
+      "cve": "CVE-2026-6103",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.34"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.35"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.26"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.11"
+          }
+        ]
+      },
+      "severity": 4,
+      "name": "Phar TAR phar_tar_number() Integer Overflow - Archive Entry Injection",
+      "type": "Security Bypass",
+      "classification": "curated",
+      "published": "2026-09-24",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-j3wh-g957-2m85"
+    },
+    {
+      "ghsa": "GHSA-rgrp-mwpx-f6rm",
+      "cve": "CVE-2026-91765",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.34"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.35"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.26"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.11"
+          }
+        ]
+      },
+      "severity": 7.5,
+      "name": "SOAP: Unbounded Recursion in Server-Side cleanup_xml_node",
+      "type": "DoS",
+      "classification": "curated",
+      "published": "2026-09-24",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-rgrp-mwpx-f6rm"
+    },
+    {
+      "ghsa": "GHSA-fpwc-w8rq-cr92",
+      "cve": "CVE-2026-91766",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.34"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.35"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.26"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.11"
+          }
+        ]
+      },
+      "severity": 5.9,
+      "name": "Cross-origin credential leak in HTTP stream wrapper redirects",
+      "type": "Information Disclosure",
+      "classification": "curated",
+      "cwe": [
+        "CWE-200",
+        "CWE-522"
+      ],
+      "published": "2026-09-24",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-fpwc-w8rq-cr92"
+    },
+    {
+      "ghsa": "GHSA-xr7j-rvgx-xq5p",
+      "cve": "CVE-2026-91767",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.34"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.35"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.26"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.11"
+          }
+        ]
+      },
+      "severity": 6.5,
+      "name": "Heap-buffer-overflow in php_openssl_matches_wildcard_name on crafted server cert wildcard CN",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "cwe": [
+        "CWE-122"
+      ],
+      "published": "2026-09-24",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-xr7j-rvgx-xq5p"
+    },
+    {
+      "ghsa": "GHSA-62xp-839h-2637",
+      "cve": "CVE-2026-91768",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.34"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.35"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.26"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.11"
+          }
+        ]
+      },
+      "severity": 6.5,
+      "name": "IPv6 ACL bypass in FastCGI listen.allowed_clients due to partial address comparison (memcmp 12 bytes)",
+      "type": "Security Bypass",
+      "classification": "curated",
+      "published": "2026-09-24",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-62xp-839h-2637"
+    },
+    {
+      "ghsa": "GHSA-vvx9-73fr-5jjx",
+      "cve": "CVE-2026-91769",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.34"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.35"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.26"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.11"
+          }
+        ]
+      },
+      "severity": 4.3,
+      "name": "TLS Hostname Verification Falls Back to CN After SAN Mismatch",
+      "type": "Security Bypass",
+      "classification": "curated",
+      "published": "2026-09-24",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-vvx9-73fr-5jjx"
+    },
+    {
+      "ghsa": "GHSA-88hq-2827-7pg6",
+      "cve": "CVE-2026-92842",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.34"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.35"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.26"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.11"
+          }
+        ]
+      },
+      "severity": 5.9,
+      "name": "OOB read / info leak in convert.* stream filters when line-break-chars contains NUL",
+      "type": "Memory Leak",
+      "classification": "curated",
+      "cwe": [
+        "CWE-122",
+        "CWE-125"
+      ],
+      "published": "2026-09-24",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-88hq-2827-7pg6"
+    },
+    {
+      "ghsa": "GHSA-7875-c8px-7q5f",
+      "cve": "CVE-2026-93682",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.34"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.35"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.26"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.11"
+          }
+        ]
+      },
+      "severity": 5.3,
+      "name": "Out-of-bounds read in the HTTP stream wrapper when following a redirect with an empty Location header",
+      "type": "Memory Leak",
+      "classification": "curated",
+      "cwe": [
+        "CWE-125"
+      ],
+      "published": "2026-09-24",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-7875-c8px-7q5f"
+    },
+    {
+      "ghsa": "GHSA-ch8v-r6jh-4vvr",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.34"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.35"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.25"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.10"
+          }
+        ]
+      },
+      "severity": 3.7,
+      "name": "ext/filter: encode 0xFF in FILTER_SANITIZE_ENCODED",
+      "published": "2026-09-24",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-ch8v-r6jh-4vvr"
+    },
+    {
+      "ghsa": "GHSA-7qpv-r5mr-78m4",
+      "cve": "CVE-2026-17543",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.33"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.33"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.24"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.9"
+          }
+        ]
+      },
+      "severity": 9.8,
+      "name": "SQL injection in ext-pgsql via E'...' backslash breakout",
+      "type": "SQL Injection",
+      "classification": "curated",
+      "cwe": [
+        "CWE-89"
+      ],
+      "published": "2026-07-30",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-7qpv-r5mr-78m4"
+    },
+    {
+      "ghsa": "GHSA-x692-q9x7-8c3f",
+      "cve": "CVE-2026-17544",
+      "affected": {
+        "8.4": [
+          {
+            "<": "8.4.24"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.9"
+          }
+        ]
+      },
+      "severity": 9.8,
+      "name": "Out-of-bounds write in bccomp() via crafted operand and scale",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "cwe": [
+        "CWE-121",
+        "CWE-787"
+      ],
+      "published": "2026-07-30",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-x692-q9x7-8c3f"
+    },
+    {
+      "ghsa": "GHSA-vc5h-9ppw-p5f3",
+      "cve": "CVE-2026-7260",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.33"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.33"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.24"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.9"
+          }
+        ]
+      },
+      "severity": 5.5,
+      "name": "Stack overflow in phar with circular symlinks",
+      "type": "DoS",
+      "classification": "curated",
+      "cwe": [
+        "CWE-400",
+        "CWE-674"
+      ],
+      "published": "2026-07-30",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-vc5h-9ppw-p5f3"
+    },
+    {
+      "cve": "CVE-2026-9672",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.33"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.33"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.24"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.9"
+          }
+        ]
+      },
+      "name": "Upgrade libgd",
+      "published": "2026-07-30",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-9672"
+    },
+    {
+      "ghsa": "GHSA-mhmq-mmqj-2v39",
+      "cve": "CVE-2026-12184",
+      "affected": {
+        "8.3": [
+          {
+            "<": "8.3.32"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.21"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.6"
+          }
+        ]
+      },
+      "severity": 8.2,
+      "name": "Failure to setup TLS with a remote server can result in a remote DoS",
+      "type": "DoS",
+      "classification": "curated",
+      "published": "2026-07-02",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-mhmq-mmqj-2v39"
+    },
+    {
+      "ghsa": "GHSA-7jrw-539f-x6vr",
+      "cve": "CVE-2026-14355",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.32"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.32"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.23"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.8"
+          }
+        ]
+      },
+      "severity": 4.8,
+      "name": "ext/openssl: Memory corruption (zend_mm_heap corrupted) in openssl_encrypt with AES-WRAP-PAD",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "published": "2026-07-02",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-7jrw-539f-x6vr"
+    },
+    {
+      "cve": "CVE-2026-44927",
+      "affected": {
+        "8.5": [
+          {
+            "<": "8.5.7"
+          }
+        ]
+      },
+      "severity": 5.3,
+      "name": "In uriparser before 1.0.2, there is pointer difference truncation to int in various places",
+      "published": "2026-06-04",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44927"
+    },
+    {
+      "cve": "CVE-2026-44928",
+      "affected": {
+        "8.5": [
+          {
+            "<": "8.5.7"
+          }
+        ]
+      },
+      "severity": 5.3,
+      "name": "In uriparser before 1.0.2, the function family EqualsUri can misclassify two unequal URIs as equal",
+      "published": "2026-06-04",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44928"
+    },
+    {
+      "ghsa": "GHSA-w476-322c-wpvm",
+      "cve": "CVE-2025-14179",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.31"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.31"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.21"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.6"
+          }
+        ]
+      },
+      "severity": 9.2,
+      "name": "SQL injection in pdo_firebird via NUL bytes in quoted strings",
+      "type": "SQL Injection",
+      "classification": "curated",
+      "cwe": [
+        "CWE-89"
+      ],
+      "published": "2026-05-07",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-w476-322c-wpvm"
+    },
+    {
+      "cve": "CVE-2026-42371",
+      "affected": {
+        "8.5": [
+          {
+            "<": "8.5.6"
+          }
+        ]
+      },
+      "severity": 5.1,
+      "name": "uriparser before 1.0.1 has numeric truncation in text range comparison",
+      "published": "2026-05-07",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42371"
+    },
+    {
+      "ghsa": "GHSA-74r9-qxhc-fx53",
+      "cve": "CVE-2026-6104",
+      "affected": {
+        "8.4": [
+          {
+            "<": "8.4.21"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.6"
+          }
+        ]
+      },
+      "severity": 6.3,
+      "name": "Global buffer over-read in mb_convert_encoding() with attacker-supplied encoding",
+      "type": "Memory Leak",
+      "classification": "curated",
+      "cwe": [
+        "CWE-125"
+      ],
+      "published": "2026-05-07",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-74r9-qxhc-fx53"
+    },
+    {
+      "ghsa": "GHSA-85c2-q967-79q5",
+      "cve": "CVE-2026-6722",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.31"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.31"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.21"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.6"
+          }
+        ]
+      },
+      "severity": 9.4,
+      "name": "Use-After-Free in SOAP using Apache map with Remote Code Execution",
+      "type": "RCE",
+      "classification": "curated",
+      "cwe": [
+        "CWE-416"
+      ],
+      "published": "2026-05-07",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-85c2-q967-79q5"
+    },
+    {
+      "ghsa": "GHSA-7qg2-v9fj-4mwv",
+      "cve": "CVE-2026-6735",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.31"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.31"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.21"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.6"
+          }
+        ]
+      },
+      "severity": 7.6,
+      "name": "XSS within PHP-FPM status endpoint",
+      "type": "XSS",
+      "classification": "curated",
+      "cwe": [
+        "CWE-79"
+      ],
+      "published": "2026-05-07",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-7qg2-v9fj-4mwv"
+    },
+    {
+      "ghsa": "GHSA-m8rr-4c36-8gq4",
+      "cve": "CVE-2026-7258",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.31"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.31"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.21"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.6"
+          }
+        ]
+      },
+      "severity": 6.3,
+      "name": "Out-of-bounds read in urldecode()",
+      "type": "Memory Leak",
+      "classification": "curated",
+      "cwe": [
+        "CWE-125"
+      ],
+      "published": "2026-05-07",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-m8rr-4c36-8gq4"
+    },
+    {
+      "ghsa": "GHSA-wm6j-2649-pv75",
+      "cve": "CVE-2026-7259",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.31"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.31"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.21"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.6"
+          }
+        ]
+      },
+      "severity": 6.5,
+      "name": "Null pointer dereference in php_mb_check_encoding() via mb_ereg_search_init()",
+      "type": "DoS",
+      "classification": "curated",
+      "cwe": [
+        "CWE-476"
+      ],
+      "published": "2026-05-07",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-wm6j-2649-pv75"
+    },
+    {
+      "ghsa": "GHSA-m33r-qmcv-p97q",
+      "cve": "CVE-2026-7261",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.31"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.31"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.21"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.6"
+          }
+        ]
+      },
+      "severity": 6.3,
+      "name": "SoapServer session-persisted object use-after-free via SOAP header fault",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "published": "2026-05-07",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-m33r-qmcv-p97q"
+    },
+    {
+      "ghsa": "GHSA-hmxp-6pc4-f3vv",
+      "cve": "CVE-2026-7262",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.31"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.31"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.21"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.6"
+          }
+        ]
+      },
+      "severity": 6.3,
+      "name": "NULL pointer dereference in SOAP apache:Map decoder with missing <value>",
+      "type": "DoS",
+      "classification": "curated",
+      "published": "2026-05-07",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-hmxp-6pc4-f3vv"
+    },
+    {
+      "ghsa": "GHSA-4jhr-8w89-j733",
+      "cve": "CVE-2026-7263",
+      "affected": {
+        "8.4": [
+          {
+            "<": "8.4.21"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.6"
+          }
+        ]
+      },
+      "severity": 8.2,
+      "name": "DoS attack via DOMNode::C14N()",
+      "type": "DoS",
+      "classification": "curated",
+      "cwe": [
+        "CWE-404"
+      ],
+      "published": "2026-05-07",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-4jhr-8w89-j733"
+    },
+    {
+      "ghsa": "GHSA-96wq-48vp-hh57",
+      "cve": "CVE-2026-7568",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.31"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.31"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.21"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.6"
+          }
+        ]
+      },
+      "severity": 7.5,
+      "name": "Signed integer overflow in metaphone()",
+      "type": "Memory Leak",
+      "classification": "curated",
+      "cwe": [
+        "CWE-125",
+        "CWE-190"
+      ],
+      "published": "2026-05-07",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-96wq-48vp-hh57"
+    },
+    {
+      "ghsa": "GHSA-3237-qqm7-mfv7",
+      "cve": "CVE-2025-14177",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.34"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.30"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.29"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.16"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.1"
+          }
+        ]
+      },
+      "severity": 6.3,
+      "name": "Information Leak of Memory in getimagesize",
+      "type": "Memory Leak",
+      "classification": "curated",
+      "cwe": [
+        "CWE-524"
+      ],
+      "published": "2025-12-18",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-3237-qqm7-mfv7"
+    },
+    {
+      "ghsa": "GHSA-h96m-rvf9-jgm2",
+      "cve": "CVE-2025-14178",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.34"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.30"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.29"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.16"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.1"
+          }
+        ]
+      },
+      "severity": 6.5,
+      "name": "Heap buffer overflow in array_merge()",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "published": "2025-12-18",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-h96m-rvf9-jgm2"
+    },
+    {
+      "ghsa": "GHSA-8xr5-qppj-gvwj",
+      "cve": "CVE-2025-14180",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.34"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.30"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.29"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.16"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.1"
+          }
+        ]
+      },
+      "severity": 6.3,
+      "name": "NULL Pointer Dereference in PDO quoting",
+      "type": "DoS",
+      "classification": "curated",
+      "cwe": [
+        "CWE-476"
+      ],
+      "published": "2025-12-18",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-8xr5-qppj-gvwj"
+    },
+    {
+      "cve": "CVE-2025-67899",
+      "affected": {
+        "8.5": [
+          {
+            "<": "8.5.1"
+          }
+        ]
+      },
+      "severity": 2.9,
+      "name": "uriparser through 0.9.9 allows unbounded recursion and stack consumption",
+      "type": "DoS",
+      "classification": "curated",
+      "published": "2025-12-18",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-67899"
+    },
+    {
+      "ghsa": "GHSA-www2-q4fc-65wf",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.34"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.30"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.29"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.16"
+          }
+        ],
+        "8.5": [
+          {
+            "<": "8.5.1"
+          }
+        ]
+      },
+      "severityRating": "Low",
+      "name": "Null byte termination in dns_get_record()",
+      "type": "Security Bypass",
+      "classification": "curated",
+      "published": "2025-12-18",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-www2-q4fc-65wf"
+    },
+    {
+      "ghsa": "GHSA-3cr5-j632-f35r",
+      "cve": "CVE-2025-1220",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.33"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.29"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.23"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.10"
+          }
+        ]
+      },
+      "severity": 5.3,
+      "name": "Null byte termination in hostnames",
+      "type": "Security Bypass",
+      "classification": "curated",
+      "cwe": [
+        "CWE-918"
+      ],
+      "published": "2025-07-03",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-3cr5-j632-f35r"
+    },
+    {
+      "ghsa": "GHSA-hrwm-9436-5mv3",
+      "cve": "CVE-2025-1735",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.33"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.29"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.23"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.10"
+          }
+        ]
+      },
+      "severity": 7.5,
+      "name": "pgsql extension does not check for errors during escaping",
+      "type": "SQL Injection",
+      "classification": "curated",
+      "published": "2025-07-03",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-hrwm-9436-5mv3"
+    },
+    {
+      "ghsa": "GHSA-453j-q27h-5p8x",
+      "cve": "CVE-2025-6491",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.33"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.29"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.23"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.10"
+          }
+        ]
+      },
+      "severity": 5.9,
+      "name": "NULL Pointer Dereference in PHP SOAP Extension via Large XML Namespace Prefix",
+      "type": "DoS",
+      "classification": "curated",
+      "cwe": [
+        "CWE-476"
+      ],
+      "published": "2025-07-03",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-453j-q27h-5p8x"
+    },
+    {
+      "ghsa": "GHSA-rwp7-7vc6-8477",
+      "cve": "CVE-2024-11235",
+      "affected": {
+        "8.3": [
+          {
+            "<": "8.3.18"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.5"
+          }
+        ]
+      },
+      "severity": 8.1,
+      "name": "Reference counting in php_request_shutdown causes Use-After-Free",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "cwe": [
+        "CWE-416"
+      ],
+      "published": "2025-03-13",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-rwp7-7vc6-8477"
+    },
+    {
+      "ghsa": "GHSA-v8xr-gpvj-cx9g",
+      "cve": "CVE-2025-1217",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.32"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.28"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.18"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.5"
+          }
+        ]
+      },
+      "severity": 3.1,
+      "name": "Header parser of `http` stream wrapper does not handle folded headers",
+      "published": "2025-03-13",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-v8xr-gpvj-cx9g"
+    },
+    {
+      "ghsa": "GHSA-p3x9-6h7p-cgfc",
+      "cve": "CVE-2025-1219",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.32"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.28"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.18"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.5"
+          }
+        ]
+      },
+      "severity": 5.3,
+      "name": "libxml streams use wrong `content-type` header when requesting a redirected resource",
+      "published": "2025-03-13",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-p3x9-6h7p-cgfc"
+    },
+    {
+      "ghsa": "GHSA-pcmh-g36c-qc44",
+      "cve": "CVE-2025-1734",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.32"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.28"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.18"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.5"
+          }
+        ]
+      },
+      "severity": 5.3,
+      "name": "Streams HTTP wrapper does not fail for headers with invalid name and no colon",
+      "type": "Security Bypass",
+      "classification": "curated",
+      "published": "2025-03-13",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-pcmh-g36c-qc44"
+    },
+    {
+      "ghsa": "GHSA-hgf5-96fm-v528",
+      "cve": "CVE-2025-1736",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.32"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.28"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.18"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.5"
+          }
+        ]
+      },
+      "severity": 7.3,
+      "name": "Stream HTTP wrapper header check might omit basic auth header",
+      "type": "Security Bypass",
+      "classification": "curated",
+      "published": "2025-03-13",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-hgf5-96fm-v528"
+    },
+    {
+      "ghsa": "GHSA-52jp-hrpf-2jff",
+      "cve": "CVE-2025-1861",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.32"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.28"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.18"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.5"
+          }
+        ]
+      },
+      "severity": 9.8,
+      "name": "Stream HTTP wrapper truncate redirect location to 1024 bytes",
+      "published": "2025-03-13",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-52jp-hrpf-2jff"
+    },
+    {
+      "ghsa": "GHSA-wg4p-4hqh-c3g9",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.32"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.28"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.18"
+          }
+        ],
+        "8.4": [
+          {
+            "<": "8.4.5"
+          }
+        ]
+      },
+      "severityRating": "Low",
+      "name": "Possible out of bounds read when XML_OPTION_SKIP_TAGSTART used",
+      "type": "Memory Leak",
+      "classification": "curated",
+      "published": "2025-03-13",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-wg4p-4hqh-c3g9"
+    },
+    {
+      "ghsa": "GHSA-r977-prxv-hc43",
+      "cve": "CVE-2024-11233",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.31"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.26"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.14"
+          }
+        ]
+      },
+      "severity": 4.8,
+      "name": "Single byte overread with convert.quoted-printable-decode filter",
+      "type": "Memory Leak",
+      "classification": "curated",
+      "cwe": [
+        "CWE-122"
+      ],
+      "published": "2024-11-21",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-r977-prxv-hc43"
+    },
+    {
+      "ghsa": "GHSA-c5f2-jwm7-mmq2",
+      "cve": "CVE-2024-11234",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.31"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.26"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.14"
+          }
+        ]
+      },
+      "severity": 7.2,
+      "name": "Configuring a proxy in a stream context might allow for CRLF injection in URIs",
+      "cwe": [
+        "CWE-93"
+      ],
+      "published": "2024-11-21",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-c5f2-jwm7-mmq2"
+    },
+    {
+      "ghsa": "GHSA-5hqh-c84r-qjcv",
+      "cve": "CVE-2024-11236",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.31"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.26"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.14"
+          }
+        ]
+      },
+      "severity": 9.8,
+      "name": "Integer overflow in the firebird and dblib quoters causing OOB writes",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "published": "2024-11-21",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-5hqh-c84r-qjcv"
+    },
+    {
+      "ghsa": "GHSA-h35g-vwh6-m678",
+      "cve": "CVE-2024-8929",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.31"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.26"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.14"
+          }
+        ]
+      },
+      "severity": 5.8,
+      "name": "[Mysqlnd] Leak partial content of the heap through heap buffer over-read",
+      "type": "Memory Leak",
+      "classification": "curated",
+      "cwe": [
+        "CWE-126",
+        "CWE-200",
+        "CWE-244",
+        "CWE-488"
+      ],
+      "published": "2024-11-21",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-h35g-vwh6-m678"
+    },
+    {
+      "ghsa": "GHSA-g665-fm4p-vhff",
+      "cve": "CVE-2024-8932",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.31"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.26"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.14"
+          }
+        ]
+      },
+      "severity": 9.8,
+      "name": "OOB access in ldap_escape",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "published": "2024-11-21",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-g665-fm4p-vhff"
+    },
+    {
+      "ghsa": "GHSA-4w77-75f9-2c8w",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.31"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.26"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.14"
+          }
+        ]
+      },
+      "severityRating": "Low",
+      "name": "Heap-Use-After-Free in sapi_read_post_data Processing in CLI SAPI Interface",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "published": "2024-11-21",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-4w77-75f9-2c8w"
+    },
+    {
+      "ghsa": "GHSA-3qgc-jrrr-25jv",
+      "cve": "CVE-2024-4577",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.29"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.20"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.8"
+          }
+        ]
+      },
+      "severity": 9.8,
+      "name": "PHP RCE: A Bypass of CVE-2012-1823, Argument Injection in PHP-CGI",
+      "type": "RCE",
+      "classification": "curated",
+      "cwe": [
+        "CWE-20"
+      ],
+      "published": "2024-09-28",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-3qgc-jrrr-25jv"
+    },
+    {
+      "ghsa": "GHSA-9pqp-7h25-4f32",
+      "cve": "CVE-2024-8925",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.30"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.24"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.12"
+          }
+        ]
+      },
+      "severity": 3.1,
+      "name": "Erroneous parsing of multipart form data",
+      "type": "Security Bypass",
+      "classification": "curated",
+      "cwe": [
+        "CWE-1286"
+      ],
+      "published": "2024-09-27",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-9pqp-7h25-4f32"
+    },
+    {
+      "ghsa": "GHSA-p99j-rfp4-xqvq",
+      "cve": "CVE-2024-8926",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.30"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.24"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.12"
+          }
+        ]
+      },
+      "severity": 8.8,
+      "name": "PHP CGI Parameter Injection Vulnerability (CVE-2024-4577 bypass)",
+      "type": "RCE",
+      "classification": "curated",
+      "published": "2024-09-27",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-p99j-rfp4-xqvq"
+    },
+    {
+      "ghsa": "GHSA-94p6-54jq-9mwp",
+      "cve": "CVE-2024-8927",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.30"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.24"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.12"
+          }
+        ]
+      },
+      "severity": 5.3,
+      "name": "cgi.force_redirect configuration is bypassable due to the environment variable collision",
+      "type": "Security Bypass",
+      "classification": "curated",
+      "published": "2024-09-27",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-94p6-54jq-9mwp"
+    },
+    {
+      "ghsa": "GHSA-865w-9rf3-2wh5",
+      "cve": "CVE-2024-9026",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.30"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.24"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.12"
+          }
+        ]
+      },
+      "severity": 3.3,
+      "name": "[PHP-FPM] Logs from childrens may be altered",
+      "cwe": [
+        "CWE-117"
+      ],
+      "published": "2024-09-27",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-865w-9rf3-2wh5"
+    },
+    {
+      "ghsa": "GHSA-w8qr-v226-r27w",
+      "cve": "CVE-2024-5458",
+      "affected": {
+        "7.3": [
+          {
+            ">=": "7.3.27",
+            "<=": "7.3.33"
+          }
+        ],
+        "7.4": [
+          {
+            ">=": "7.4.15",
+            "<=": "7.4.33"
+          }
+        ],
+        "8.0": [
+          {
+            ">=": "8.0.2",
+            "<=": "8.0.30"
+          }
+        ],
+        "8.1": [
+          {
+            ">=": "8.1.0",
+            "<=": "8.1.28"
+          }
+        ],
+        "8.2": [
+          {
+            ">=": "8.2.0",
+            "<=": "8.2.19"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<=": "8.3.7"
+          }
+        ]
+      },
+      "severity": 5.3,
+      "name": "Filter bypass in filter_var (FILTER_VALIDATE_URL)",
+      "type": "Security Bypass",
+      "classification": "curated",
+      "published": "2024-06-09",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-w8qr-v226-r27w"
+    },
+    {
+      "ghsa": "GHSA-9fcc-425m-g385",
+      "cve": "CVE-2024-5585",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.29"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.20"
+          }
+        ],
+        "8.3": [
+          {
+            "=": "8.3.6"
+          }
+        ]
+      },
+      "severity": 7.7,
+      "name": "bypass CVE-2024-1874",
+      "type": "RCE",
+      "classification": "curated",
+      "cwe": [
+        "CWE-78"
+      ],
+      "published": "2024-06-09",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-9fcc-425m-g385"
+    },
+    {
+      "ghsa": "GHSA-hh26-4ppw-5864",
+      "cve": "CVE-2024-2408",
+      "affected": {
+        "8.2": [
+          {
+            "=": "8.2.12"
+          }
+        ]
+      },
+      "severity": 5.9,
+      "name": "PHP is vulnerable to the Marvin Attack",
+      "commonName": "Marvin Attack",
+      "type": "Information Disclosure",
+      "classification": "curated",
+      "cwe": [
+        "CWE-208",
+        "CWE-327",
+        "CWE-385"
+      ],
+      "published": "2024-06-06",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-hh26-4ppw-5864"
+    },
+    {
+      "ghsa": "GHSA-pc52-254m-w9w7",
+      "cve": "CVE-2024-1874",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.28"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.18"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.5"
+          }
+        ]
+      },
+      "severity": 9.4,
+      "name": "Command injection via array-ish $command parameter of proc_open even if bypass_shell option enabled on Windows",
+      "type": "RCE",
+      "classification": "curated",
+      "published": "2024-04-11",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-pc52-254m-w9w7"
+    },
+    {
+      "ghsa": "GHSA-wpj3-hf5j-x4v4",
+      "cve": "CVE-2024-2756",
+      "affected": {
+        "8.1": [
+          {
+            ">": "8.1.11",
+            "<": "8.1.28"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.18"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.5"
+          }
+        ]
+      },
+      "severity": 6.5,
+      "name": "__Host-/__Secure- cookie bypass due to partial CVE-2022-31629 fix",
+      "type": "Security Bypass",
+      "classification": "curated",
+      "cwe": [
+        "CWE-20"
+      ],
+      "published": "2024-04-11",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-wpj3-hf5j-x4v4"
+    },
+    {
+      "ghsa": "GHSA-fjp9-9hwx-59fq",
+      "cve": "CVE-2024-2757",
+      "affected": {
+        "8.3": [
+          {
+            "<": "8.3.5"
+          }
+        ]
+      },
+      "severity": 7.5,
+      "name": "mb_encode_mimeheader runs endlessly for some inputs",
+      "type": "DoS",
+      "classification": "curated",
+      "published": "2024-04-11",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-fjp9-9hwx-59fq"
+    },
+    {
+      "ghsa": "GHSA-h746-cjrr-wfmr",
+      "cve": "CVE-2024-3096",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.28"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.18"
+          }
+        ],
+        "8.3": [
+          {
+            "<": "8.3.5"
+          }
+        ]
+      },
+      "severity": 6.5,
+      "name": "password_verify can erroneously return true, opening ATO risk",
+      "type": "Security Bypass",
+      "classification": "curated",
+      "cwe": [
+        "CWE-626"
+      ],
+      "published": "2024-04-11",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-h746-cjrr-wfmr"
+    },
+    {
+      "ghsa": "GHSA-3qrf-m4j2-pcrr",
+      "cve": "CVE-2023-3823",
+      "affected": {
+        "8.0": [
+          {
+            "<": "8.0.30"
+          }
+        ],
+        "8.1": [
+          {
+            "<": "8.1.22"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.9"
+          }
+        ]
+      },
+      "severity": 8.6,
+      "name": "Security issue with external entity loading in XML without enabling it",
+      "type": "Information Disclosure",
+      "classification": "curated",
+      "cwe": [
+        "CWE-611"
+      ],
+      "published": "2023-08-05",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-3qrf-m4j2-pcrr"
+    },
+    {
+      "ghsa": "GHSA-jqcx-ccgc-xwhv",
+      "cve": "CVE-2023-3824",
+      "affected": {
+        "8.0": [
+          {
+            "<": "8.0.30"
+          }
+        ],
+        "8.1": [
+          {
+            "<": "8.1.22"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.9"
+          }
+        ]
+      },
+      "severity": 9.4,
+      "name": "Buffer overflow and overread in phar_dir_read()",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "cwe": [
+        "CWE-120",
+        "CWE-121",
+        "CWE-122",
+        "CWE-126"
+      ],
+      "published": "2023-08-05",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-jqcx-ccgc-xwhv"
+    },
+    {
+      "ghsa": "GHSA-76gg-c692-v2mw",
+      "cve": "CVE-2023-3247",
+      "affected": {
+        "8.0": [
+          {
+            "<": "8.0.29"
+          }
+        ],
+        "8.1": [
+          {
+            "<": "8.1.20"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.7"
+          }
+        ]
+      },
+      "severity": 4.3,
+      "name": "Missing error check and insufficient random bytes in HTTP Digest authentication for SOAP",
+      "type": "Security Bypass",
+      "classification": "curated",
+      "cwe": [
+        "CWE-252",
+        "CWE-334"
+      ],
+      "published": "2023-06-12",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-76gg-c692-v2mw"
+    },
+    {
+      "ghsa": "GHSA-7fj2-8x79-rjf4",
+      "cve": "CVE-2023-0567",
+      "affected": {
+        "8.0": [
+          {
+            "<": "8.0.28"
+          }
+        ],
+        "8.1": [
+          {
+            "<": "8.1.16"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.3"
+          }
+        ]
+      },
+      "severity": 6.2,
+      "name": "BCrypt hashes erroneously validate if the salt is cut short by `$`",
+      "type": "Security Bypass",
+      "classification": "curated",
+      "published": "2023-02-15",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-7fj2-8x79-rjf4"
+    },
+    {
+      "ghsa": "GHSA-54hq-v5wp-fqgv",
+      "cve": "CVE-2023-0662",
+      "affected": {
+        "8.0": [
+          {
+            "<=": "8.0.27"
+          }
+        ],
+        "8.1": [
+          {
+            ">=": "8.1.0",
+            "<=": "8.1.15"
+          }
+        ],
+        "8.2": [
+          {
+            ">=": "8.2.0",
+            "<=": "8.2.2"
+          }
+        ]
+      },
+      "severity": 7.5,
+      "name": "DoS vulnerability when parsing multipart request body",
+      "type": "DoS",
+      "classification": "curated",
+      "cwe": [
+        "CWE-400",
+        "CWE-779"
+      ],
+      "published": "2023-02-15",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-54hq-v5wp-fqgv"
+    },
+    {
+      "cve": "CVE-2023-0568",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.3"
+          }
+        ]
+      },
+      "severity": 8.1,
+      "name": "1-byte array overrun in common path resolve code",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "published": "2023-02-14",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-0568"
+    },
+    {
+      "cve": "CVE-2022-31631",
+      "affected": {
+        "8.0": [
+          {
+            "<": "8.0.27"
+          }
+        ],
+        "8.1": [
+          {
+            "<": "8.1.14"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.1"
+          }
+        ]
+      },
+      "severity": 9.1,
+      "name": "PDO::quote() may return unquoted string",
+      "type": "SQL Injection",
+      "classification": "curated",
+      "published": "2023-01-05",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-31631"
+    },
+    {
+      "cve": "CVE-2022-31630",
+      "affected": {
+        "8.0": [
+          {
+            "<": "8.0.25"
+          }
+        ],
+        "8.1": [
+          {
+            "<": "8.1.12"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.0"
+          }
+        ]
+      },
+      "severity": 7.1,
+      "name": "OOB read due to insufficient input validation in imageloadfont()",
+      "type": "Memory Leak",
+      "classification": "curated",
+      "published": "2022-10-27",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-31630"
+    },
+    {
+      "cve": "CVE-2022-37454",
+      "affected": {
+        "8.0": [
+          {
+            "<": "8.0.25"
+          }
+        ],
+        "8.1": [
+          {
+            "<": "8.1.12"
+          }
+        ],
+        "8.2": [
+          {
+            "<": "8.2.0"
+          }
+        ]
+      },
+      "severity": 9.8,
+      "name": "buffer overflow in hash_update() on long parameter",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "published": "2022-10-27",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-37454"
+    },
+    {
+      "cve": "CVE-2022-31628",
+      "affected": {
+        "8.0": [
+          {
+            "<": "8.0.24"
+          }
+        ],
+        "8.1": [
+          {
+            "<": "8.1.11"
+          }
+        ]
+      },
+      "severity": 5.5,
+      "name": "phar wrapper: DOS when using quine gzip file",
+      "type": "DoS",
+      "classification": "curated",
+      "published": "2022-09-29",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-31628"
+    },
+    {
+      "cve": "CVE-2022-31629",
+      "affected": {
+        "8.0": [
+          {
+            "<": "8.0.24"
+          }
+        ],
+        "8.1": [
+          {
+            "<": "8.1.11"
+          }
+        ]
+      },
+      "severity": 6.5,
+      "name": "Don't mangle HTTP variable names that clash with ones that have a specific semantic meaning",
+      "type": "Security Bypass",
+      "classification": "curated",
+      "published": "2022-09-29",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-31629"
+    },
+    {
+      "cve": "CVE-2022-31627",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.8"
+          }
+        ]
+      },
+      "severity": 9.8,
+      "name": "Heap buffer overflow in finfo_buffer",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "published": "2022-07-07",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-31627"
+    },
+    {
+      "cve": "CVE-2022-31625",
+      "affected": {
+        "8.0": [
+          {
+            "<": "8.0.20"
+          }
+        ],
+        "8.1": [
+          {
+            "<": "8.1.7"
+          }
+        ]
+      },
+      "severity": 8.1,
+      "name": "Uninitialized array in pg_query_params()",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "published": "2022-06-09",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-31625"
+    },
+    {
+      "cve": "CVE-2022-31626",
+      "affected": {
+        "8.0": [
+          {
+            "<": "8.0.20"
+          }
+        ],
+        "8.1": [
+          {
+            "<": "8.1.7"
+          }
+        ]
+      },
+      "severity": 8.8,
+      "name": "mysqlnd/pdo password buffer overflow",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "published": "2022-06-09",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-31626"
+    },
+    {
+      "cve": "CVE-2021-21708",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.3"
+          }
+        ]
+      },
+      "severity": 9.8,
+      "name": "UAF due to php_filter_float() failing for ints",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "published": "2022-02-17",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-21708"
+    },
+    {
+      "cve": "CVE-2021-21706",
+      "affected": {
+        "8.1": [
+          {
+            "<": "8.1.0"
+          }
+        ]
+      },
+      "severity": 6.5,
+      "name": "ZipArchive::extractTo extracts outside of destination",
+      "type": "Security Bypass",
+      "classification": "curated",
+      "published": "2021-11-25",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-21706"
+    },
+    {
+      "cve": "CVE-2021-21707",
+      "affected": {
+        "8.0": [
+          {
+            "<": "8.0.13"
+          }
+        ],
+        "8.1": [
+          {
+            "<": "8.1.0"
+          }
+        ]
+      },
+      "severity": 5.3,
+      "name": "special character is breaking the path in xml function",
+      "published": "2021-11-18",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-21707"
+    },
+    {
+      "cve": "CVE-2021-21703",
+      "affected": {
+        "8.0": [
+          {
+            "<": "8.0.12"
+          }
+        ],
+        "8.1": [
+          {
+            "<": "8.1.0"
+          }
+        ]
+      },
+      "severity": 7,
+      "name": "PHP-FPM oob R/W in root process leading to privilege escalation",
+      "type": "Privilege Escalation",
+      "classification": "curated",
+      "published": "2021-10-21",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-21703"
+    },
+    {
+      "cve": "CVE-2021-21704",
+      "affected": {
+        "8.0": [
+          {
+            "<": "8.0.8"
+          }
+        ]
+      },
+      "severity": 5.9,
+      "name": "Stack buffer overflow in firebird_info_cb",
+      "type": "Memory Corruption",
+      "classification": "curated",
+      "published": "2021-07-01",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-21704"
+    },
+    {
+      "cve": "CVE-2021-21705",
+      "affected": {
+        "8.0": [
+          {
+            "<": "8.0.8"
+          }
+        ]
+      },
+      "severity": 5.3,
+      "name": "SSRF bypass in FILTER_VALIDATE_URL",
+      "type": "Security Bypass",
+      "classification": "curated",
+      "published": "2021-07-01",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-21705"
+    },
+    {
+      "cve": "CVE-2021-21702",
+      "affected": {
+        "8.0": [
+          {
+            "<": "8.0.2"
+          }
+        ]
+      },
+      "severity": 7.5,
+      "name": "Null Dereference in SoapClient",
+      "type": "DoS",
+      "classification": "curated",
+      "published": "2021-02-04",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-21702"
+    },
+    {
+      "cve": "CVE-2020-7071",
+      "affected": {
+        "8.0": [
+          {
+            "<": "8.0.1"
+          }
+        ]
+      },
+      "severity": 5.3,
+      "name": "FILTER_VALIDATE_URL accepts URLs with invalid userinfo",
+      "type": "Security Bypass",
+      "classification": "curated",
+      "published": "2021-01-07",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-7071"
+    }
+  ]
+}

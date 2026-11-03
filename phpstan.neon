@@ -1,0 +1,78 @@
+# Repo-local PHPStan configuration. PHPStan reads this file in preference to
+# phpstan.neon.dist (the canonical baseline from trellis-php's own canonical
+# set), which it includes; only trellis-php's deltas live here.
+includes:
+    - phpstan.neon.dist
+    # spaze/phpstan-disallowed-calls: the SPEC §1 invariant rules below.
+    - vendor/spaze/phpstan-disallowed-calls/extension.neon
+
+parameters:
+    # Canonical level is 9. trellis-php passes level 8 with no baseline; level
+    # 9 (no untyped `mixed` flowing into typed code) is the next ratchet step —
+    # see docs/parity/tooling.md, open items.
+    level: 8
+    paths:
+        # The gate/report scripts are product tooling (upstream's tsc covered
+        # scripts/ too).
+        - scripts
+    # SPEC §1 (offline, no project commands) as `analyse` errors: no process
+    # execution and no call of a network function or class in the analysed code
+    # (src/ and scripts/). The gate scripts under scripts/ run their child
+    # processes with proc_open and nothing else; the weekly security-data fetch
+    # (scripts/security/lib/HttpFetch.php) alone builds a stream context.
+    # `allowIn` paths resolve against the repository root. What these rules
+    # cannot see: a URL handed to a filesystem function (`file_get_contents`,
+    # `fopen`, `file`, `copy`, `include` of `https://…`, which `allow_url_fopen`
+    # opens) and a PDO network DSN (`mysql:host=…`): the code review and the
+    # tests keep those out.
+    filesRootDir: %rootDir%/../../..
+    disallowedFunctionCalls:
+        -
+            function:
+                - 'exec()'
+                - 'passthru()'
+                - 'pcntl_exec()'
+                - 'popen()'
+                - 'shell_exec()' # also the backtick operator
+                - 'system()'
+            message: 'SPEC §1: no audit path runs a process or a project command'
+        -
+            function: 'proc_open()'
+            message: 'SPEC §1: no audit path runs a process or a project command'
+            allowIn:
+                - scripts/*
+        -
+            function:
+                - 'curl_*()'
+                - 'fsockopen()'
+                - 'pfsockopen()'
+                - 'socket_*()'
+                - 'stream_socket_*()'
+                - 'ftp_*()'
+                - 'get_headers()'
+                - 'gethostbyaddr()'
+                - 'gethostbyname()'
+                - 'gethostbynamel()'
+                - 'checkdnsrr()'
+                - 'dns_check_record()'
+                - 'getmxrr()'
+                - 'dns_get_mx()'
+                - 'dns_get_record()'
+                - 'mail()'
+            message: 'SPEC §1: an audit needs no network'
+        -
+            function: 'stream_context_create()'
+            message: 'SPEC §1: an audit needs no network'
+            allowIn:
+                - scripts/security/lib/HttpFetch.php
+    disallowedClasses:
+        -
+            class: 'SoapClient'
+            message: 'SPEC §1: an audit needs no network'
+    disallowedNamespaces:
+        -
+            namespace:
+                - 'Symfony\Component\Process\*'
+                - 'Symfony\Component\HttpClient\*'
+                - 'GuzzleHttp\*'
+            message: 'SPEC §1: no audit path runs a process or reaches the network'
