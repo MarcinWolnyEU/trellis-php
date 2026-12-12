@@ -18,6 +18,9 @@ use Trellis\Support\Path;
  */
 final class TempDir
 {
+    /** @var ?bool */
+    private static $holdsInvalidUtf8Names = null;
+
     public static function create(string $prefix = 'trellis-test-'): string
     {
         $base = Path::toPosix(sys_get_temp_dir());
@@ -44,6 +47,26 @@ final class TempDir
             }
             file_put_contents($target, $contents);
         }
+    }
+
+    /**
+     * Whether the file system of the temp dir can hold a name with a byte that is not UTF-8, probed once by creating such a
+     * file and reading the listing back: ext4 yes; APFS and NTFS no (they store names as UTF-8 and refuse the byte).
+     */
+    public static function holdsInvalidUtf8Names(): bool
+    {
+        if (self::$holdsInvalidUtf8Names === null) {
+            $dir = self::create('trellis-utf8-probe-');
+            try {
+                $name = "a\xffb";
+                self::$holdsInvalidUtf8Names = @file_put_contents($dir . '/' . $name, 'x') !== false
+                    && in_array($name, scandir($dir) ?: [], true);
+            } finally {
+                self::remove($dir);
+            }
+        }
+
+        return self::$holdsInvalidUtf8Names;
     }
 
     public static function remove(string $dir): void

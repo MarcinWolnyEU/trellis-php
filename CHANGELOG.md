@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `check:agents` no longer fails on a fresh clone: `AGENTS.md` references
+  `LOOSE_ENDS.md`, which is git-ignored on purpose (agent-local backlog), so it
+  is now on the validator's `--known-missing` allowlist.
+- The hostile-name tests no longer assume every POSIX file system can hold a
+  name with a byte that is not UTF-8: APFS (macOS) refuses it like NTFS, so
+  `UnrepresentableNamesTest` and `RepoPathsTest` gate those names on a
+  file-system probe (`TempDir::holdsInvalidUtf8Names()`) instead of the OS.
+- The perf ladders tolerate scheduler noise on loaded CI runners: a rung may
+  exceed 2.3 times its predecessor by an absolute 0.5 s, and a cache-reading
+  run at or over its 2 s bound is decided by the least of three runs.
+
 ## [1.0.0] - 2026-12-04
 
 Initial release: a PHP port of TypeScript

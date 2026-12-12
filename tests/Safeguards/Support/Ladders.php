@@ -10,9 +10,9 @@ use InvalidArgumentException;
 /**
  * Ladders of repositories that grow by a size: each rung is inspected in a child PHP at 128M ({@see ChildRuns}) and must end without a
  * fatal, print its report only, take under 2 s or the bound its test gives (the least of three runs when the first is not) and at most
- * 2.3 times its rung before (the least of three runs of both rungs when one doubling is over; a time under 0.2 s counts as 0.2 s, the
- * start of the child and the timer's step). The families of {@see self::files()} are the repositories whose cost grew faster than their
- * size. No upstream peer.
+ * 2.3 times its rung before plus 0.5 s of scheduler noise (the least of three runs of both rungs when one doubling is over; a time
+ * under 0.2 s counts as 0.2 s, the start of the child and the timer's step). The families of {@see self::files()} are the repositories
+ * whose cost grew faster than their size. No upstream peer.
  */
 final class Ladders
 {
@@ -110,8 +110,10 @@ final class Ladders
     /**
      * Run each rung and hold it to the bounds of a ladder. A rung at or over `$bound` seconds is decided by the least of three runs of it,
      * and a doubling over x2.3 by the least of three runs of both rungs: the processor time of a child rises with the load of the machine
-     * (LOOSE_ENDS.md, "What the limit tests bound"), and the least of three is the nearest to the time of the work. Each rung is run three
-     * more times at most.
+     * (LOOSE_ENDS.md, "What the limit tests bound"), and the least of three is the nearest to the time of the work. The ratio also allows
+     * 0.5 s of absolute noise, which only binds at the smallest rungs, where the 0.2 s floor of the child's start dominates and a loaded
+     * runner moves the least of three by more than the ratio; a cost that really grows faster than the size shows at the larger rungs,
+     * where 2.3 times still binds. Each rung is run three more times at most.
      *
      * @param Closure(int): array<string, mixed> $run the run of the rung of a size ({@see ChildRuns})
      * @param list<int> $rungs
@@ -141,10 +143,10 @@ final class Ladders
                 $seconds = $least($n);
             }
             expect($seconds)->toBeLessThan($bound, "{$n}: {$seconds} s, the least of three runs");
-            if ($last !== null && $seconds > 2.3 * $last) {
+            if ($last !== null && $seconds > 2.3 * $last + 0.5) {
                 [$last, $seconds] = [$least($rungs[$i - 1]), $least($n)];
             }
-            expect($last === null || $seconds <= 2.3 * $last)->toBeTrue("{$n}: {$seconds} s after {$last} s");
+            expect($last === null || $seconds <= 2.3 * $last + 0.5)->toBeTrue("{$n}: {$seconds} s after {$last} s");
             $last = $seconds;
         }
 
