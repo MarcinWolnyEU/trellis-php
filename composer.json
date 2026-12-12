@@ -75,7 +75,7 @@
         "lint": "php-cs-fixer check --diff --show-progress=none",
         "lint:fix": "php-cs-fixer fix --show-progress=none",
         "analyse": "phpstan analyse --no-progress --memory-limit=1G",
-        "check:agents": "@php scripts/validate-agents-md.php --known-missing __golden__ --known-missing targets.yaml --known-missing coverage/clover.xml --known-missing test-results/junit.xml",
+        "check:agents": "@php scripts/validate-agents-md.php --known-missing __golden__ --known-missing targets.yaml --known-missing coverage/clover.xml --known-missing test-results/junit.xml --known-missing LOOSE_ENDS.md",
         "check:dups": "@php -d memory_limit=1G bin/trellis audit . --json --out build/self-audit.json",
         "check:deps": "composer-unused --no-progress",
         "check:size": "@php scripts/check-file-sizes.php",

@@ -8,7 +8,9 @@ declare(strict_types=1);
  * with a drive letter, so `audit --json` never fails on it; a control character in a path (a newline, a terminal escape)
  * is shown, not acted on, by the terminal and Markdown renderers.
  *
- * The names cannot be created on NTFS, so those tests run on Linux and macOS only.
+ * The names cannot be created on NTFS, and a name with a byte that is not UTF-8 cannot be created on APFS either, so the tests
+ * that need one probe the file system (TempDir::holdsInvalidUtf8Names()) instead of assuming the OS; the rest run everywhere but
+ * Windows.
  */
 
 use Trellis\Discovery\Inventory;
@@ -59,41 +61,53 @@ describe('names the report cannot encode', function () {
             test()->markTestSkipped('NTFS cannot hold invalid UTF-8, a backslash or a control character in a file name');
         }
         $this->dir = TempDir::create('trellis-badname-');
+        $this->utf8Names = TempDir::holdsInvalidUtf8Names();
         F::seedFixtureRepo($this->dir, 'sloppy');
     });
 
     test('discovery excludes an invalid UTF-8 name, a backslash and a drive-letter name, and shows the first with U+FFFD', function () {
-        unrepresentablePut($this->dir, "src/\xff.php", "<?php\n");
+        if ($this->utf8Names) {
+            unrepresentablePut($this->dir, "src/\xff.php", "<?php\n");
+            unrepresentablePut($this->dir, "bad\xfedir/inner.php", "<?php\n");
+            unrepresentablePut($this->dir, "notes\xff.txt", "plain\n");
+        }
         unrepresentablePut($this->dir, 'src/x\y.php', "<?php\n");
         unrepresentablePut($this->dir, 'C:drive.php', "<?php\n");
-        unrepresentablePut($this->dir, "bad\xfedir/inner.php", "<?php\n");
-        unrepresentablePut($this->dir, "notes\xff.txt", "plain\n");
 
         $inventory = Inventory::discoverSourceInventory($this->dir);
         $excluded = array_column($inventory->excluded, 'reason', 'path');
 
-        expect($excluded)->toBe([
-            'C:drive.php' => 'unrepresentable-name',
-            "bad\u{FFFD}dir" => 'unrepresentable-name',
-            'src/x\y.php' => 'unrepresentable-name',
-            "src/\u{FFFD}.php" => 'unrepresentable-name',
-        ])->and(array_column($inventory->files, 'path'))->not->toContain("src/\xff.php")
+        $expected = ['C:drive.php' => 'unrepresentable-name'];
+        if ($this->utf8Names) {
+            $expected["bad\u{FFFD}dir"] = 'unrepresentable-name';
+        }
+        $expected['src/x\y.php'] = 'unrepresentable-name';
+        if ($this->utf8Names) {
+            $expected["src/\u{FFFD}.php"] = 'unrepresentable-name';
+        }
+        expect($excluded)->toBe($expected)
+            ->and(array_column($inventory->files, 'path'))->not->toContain("src/\xff.php")
             ->and($inventory->unsupported['files'])->toBe(0);
     });
 
     test('audit --json succeeds and keeps every report path valid', function () {
-        unrepresentablePut($this->dir, "src/\xff.php", "<?php\n");
+        if ($this->utf8Names) {
+            unrepresentablePut($this->dir, "src/\xff.php", "<?php\n");
+        }
         unrepresentablePut($this->dir, 'src/x\y.php', "<?php\n");
 
         $run = Cli::run(['audit', $this->dir, '--json', '--quiet']);
         expect($run['code'])->toBe(0);
         $report = json_decode($run['stdout'], true, 512, JSON_THROW_ON_ERROR);
 
-        expect($report['sourceCoverage']['excluded']['files'])->toBe(2)
+        expect($report['sourceCoverage']['excluded']['files'])->toBe($this->utf8Names ? 2 : 1)
             ->and($run['stdout'])->not->toContain('x\\y.php');
     });
 
     test('a name that is only bad in a directory is excluded once, never walked', function () {
+        if (!$this->utf8Names) {
+            test()->markTestSkipped('the file system cannot hold a directory whose name is not valid UTF-8 (APFS)');
+        }
         unrepresentablePut($this->dir, "lib\xff/a.php", "<?php\n");
         unrepresentablePut($this->dir, "lib\xff/b.php", "<?php\n");
 

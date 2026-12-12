@@ -28,7 +28,7 @@ afterEach(function () {
     TempDir::remove($this->repo);
 });
 
-/** The names that are hostile to a path: each is one file name on Linux, and some are not a file name on Windows. */
+/** The names that are hostile to a path: each is one file name on Linux (but not an invalid UTF-8 one on APFS), and some are not a file name on Windows. */
 function hostileNames(): array
 {
     return [
@@ -190,9 +190,13 @@ describe('the whole audit, parsed with the contract', function () {
                     ->and($ci['notes'])->toContain($label === 'backslash' ? 'cannot be shown as a repository path' : 'is not valid UTF-8');
             }
         }
-        // Linux and macOS accept every name; Windows refuses the separators, the quote, the control characters
+        // A POSIX file system accepts every name but an invalid UTF-8 one on APFS; Windows refuses the separators, the quote, the control characters
         if (DIRECTORY_SEPARATOR === '/') {
-            expect($made)->toBe(array_keys(hostileNames()));
+            $expected = array_keys(hostileNames());
+            if (!TempDir::holdsInvalidUtf8Names()) {
+                $expected = array_values(array_diff($expected, ['non-utf8']));
+            }
+            expect($made)->toBe($expected);
         } else {
             expect($made)->toContain('spaces')->toContain('dash')->toContain('nbsp')->toContain('em space');
         }

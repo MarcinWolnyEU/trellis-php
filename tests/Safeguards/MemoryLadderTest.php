@@ -17,7 +17,7 @@ use Trellis\Tests\Support\TempDir;
 // No upstream test: what an inspection counts before it builds it (the samples of a pattern, the cells of a matrix, the worlds of
 // conditions), held in a child PHP at 128M (ChildRuns). The heavy repositories are small files whose product, once built, exhausts
 // the memory or takes seconds; a doubling ladder (Ladders) grows one size and holds every rung to no fatal, under 2 s, and at most
-// 2.3 times the rung before.
+// 2.3 times the rung before plus 0.5 s of scheduler noise.
 
 describe('the heavy repositories read without a fatal', function () {
     // (`^` and `$` around `a+` in `$depth` groups of `+`: the `.gitlab-ci.yml` of 26 groups has 179 bytes)
