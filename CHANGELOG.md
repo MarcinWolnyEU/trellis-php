@@ -5,20 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.1] - 2026-12-13
+
+Maintenance release: no change to measurement, scoring or the CLI. The fixes
+are to the project's own tests and gates.
 
 ### Fixed
 
-- `check:agents` no longer fails on a fresh clone: `AGENTS.md` references
-  `LOOSE_ENDS.md`, which is git-ignored on purpose (agent-local backlog), so it
-  is now on the validator's `--known-missing` allowlist.
+- `check:agents` no longer fails on a fresh clone
 - The hostile-name tests no longer assume every POSIX file system can hold a
-  name with a byte that is not UTF-8: APFS (macOS) refuses it like NTFS, so
-  `UnrepresentableNamesTest` and `RepoPathsTest` gate those names on a
-  file-system probe (`TempDir::holdsInvalidUtf8Names()`) instead of the OS.
-- The perf ladders tolerate scheduler noise on loaded CI runners: a rung may
-  exceed 2.3 times its predecessor by an absolute 0.5 s, and a cache-reading
-  run at or over its 2 s bound is decided by the least of three runs.
+  name with a byte that is not UTF-8
+- The perf ladders tolerate scheduler noise on loaded CI runners
+- The CI compatibility legs (PHP 8.4 and 8.5 on Ubuntu) run without a coverage
+  driver (`coverage: none`), so the time-bounded tests are no longer slowed past
+  their bounds.
 
 ## [1.0.0] - 2026-12-04
 

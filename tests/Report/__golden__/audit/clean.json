@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.2.0",
-  "analyzerVersion": "1.0.0",
+  "analyzerVersion": "1.0.1",
   "scoringVersion": "0.2.0-provisional",
   "repo": {
     "root": "/tmp/trellis-fixture-clean",
@@ -288,8 +288,8 @@
         "provider": {
           "kind": "native",
           "id": "trellis.complexity",
-          "toolVersion": "1.0.0",
-          "adapterVersion": "1.0.0",
+          "toolVersion": "1.0.1",
+          "adapterVersion": "1.0.1",
           "mode": "shared-parse",
           "options": {}
         },
@@ -336,8 +336,8 @@
         "provider": {
           "kind": "native",
           "id": "trellis.dependency-graph",
-          "toolVersion": "1.0.0",
-          "adapterVersion": "1.0.0",
+          "toolVersion": "1.0.1",
+          "adapterVersion": "1.0.1",
           "mode": "shared-parse",
           "options": {}
         },
@@ -372,8 +372,8 @@
         "provider": {
           "kind": "native",
           "id": "trellis.duplication",
-          "toolVersion": "1.0.0",
-          "adapterVersion": "1.0.0",
+          "toolVersion": "1.0.1",
+          "adapterVersion": "1.0.1",
           "mode": "shared-parse",
           "options": {}
         },
@@ -410,8 +410,8 @@
         "provider": {
           "kind": "native",
           "id": "trellis.import-cycles",
-          "toolVersion": "1.0.0",
-          "adapterVersion": "1.0.0",
+          "toolVersion": "1.0.1",
+          "adapterVersion": "1.0.1",
           "mode": "graph",
           "options": {}
         },

@@ -50,7 +50,7 @@ describe('smokePackage', function () {
     test('installs the package into a consumer project and audits a fixture through vendor/bin/trellis', function () {
         $result = SmokePackage::smokePackage(smokeRepoRoot());
         expect($result['package'])->toBe('marcinwolnyeu/trellis-php')
-            ->and($result['version'])->toBe('1.0.0')
+            ->and($result['version'])->toBe(\Trellis\Version::VERSION)
             ->and($result['analyzerVersion'])->toBe(Version::ANALYZER_VERSION)
             ->and($result['canonicalFiles'])->toBe(count(Manifest::loadManifest()['files']))
             ->and($result['scoreIndex'])->toBe(0)

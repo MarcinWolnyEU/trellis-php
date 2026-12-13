@@ -234,7 +234,7 @@ the provisional formula in §7.
 Three versions travel with every report:
 
 - **Analyzer version** — the trellis-php release that produced the
-  measurements (`Trellis\Version::VERSION`, 1.0.0, which tracks upstream
+  measurements (`Trellis\Version::VERSION`, 1.0.1, which tracks upstream
   0.3.0).
 - **Scoring version** — the formula version (§7), `0.2.0-provisional`,
   upstream's. Any recalibration bumps the scoring version and its test

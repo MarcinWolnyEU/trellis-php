@@ -80,7 +80,7 @@ describe('native duplication cutover', function () {
         expect($ran['code'])->toBe(0);
         $report = Report::auditReport()->parse(Parity::json($ran['stdout']));
         expect(Report::measurementPayload($report))->toEqual(Report::measurementPayload($sdk['report']))
-            ->and($report['analyzerVersion'])->toBe('1.0.0')
+            ->and($report['analyzerVersion'])->toBe(\Trellis\Version::VERSION)
             ->and($report['schemaVersion'])->toBe('1.2.0')
             ->and($report['scoringVersion'])->toBe('0.2.0-provisional')
             ->and($report['metrics']['duplication.groups.production'])->toMatchArray(['state' => 'complete', 'value' => 1])

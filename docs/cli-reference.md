@@ -183,7 +183,7 @@ evidence.
 ### CI — pre-release gate (policy failure ≠ operational error)
 
 Pin the analyzer version (report comparability is versioned, SPEC §3.5),
-for example with `composer require --dev marcinwolnyeu/trellis-php:1.0.0`
+for example with `composer require --dev marcinwolnyeu/trellis-php:1.0.1`
 committed to `composer.lock`. Retain the report artifact, and branch on the
 exit code so a policy failure and an operational failure page differently:
 

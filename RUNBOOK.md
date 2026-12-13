@@ -46,7 +46,7 @@ slash command (`.claude/commands/release.md`) automates §1.1–§1.3.
 Follow [SemVer](https://semver.org): breaking changes go in MAJOR, additive
 changes in MINOR and fixes in PATCH.
 
-Version 1.0.0 tracks upstream trellis 0.3.0 (ported at `5dc9442`, synced
+Version 1.0.1 tracks upstream trellis 0.3.0 (ported at `5dc9442`, synced
 with upstream `main` through `9647202`). If a release deliberately tracks a
 newer upstream version, say so in its CHANGELOG entry and in
 `docs/ts-php-parity.md` (its "Upstream sync" section records every sync).
