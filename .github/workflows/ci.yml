@@ -107,6 +107,7 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           extensions: pdo_sqlite
+          coverage: none
           tools: composer:v2
 
       - name: Install dependencies
