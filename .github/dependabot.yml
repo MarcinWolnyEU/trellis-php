@@ -15,6 +15,15 @@ updates:
       semver-major-days: 14
       semver-minor-days: 5
       semver-patch-days: 3
+    # Grouped version updates: one PR per run covering every Composer update
+    # instead of a separate PR per dependency. Cooldown still applies per
+    # dependency inside the group; security updates stay immediate and are
+    # never grouped or delayed. Repo-local addition on top of the canonical
+    # cooldown baseline (manifest matcher: yaml-subset).
+    groups:
+      composer-dependencies:
+        patterns:
+          - "*"
 
   - package-ecosystem: github-actions
     directory: /
@@ -23,3 +32,8 @@ updates:
     target-branch: main
     cooldown:
       default-days: 5
+    # One grouped PR per run covering every GitHub Actions update.
+    groups:
+      github-actions-dependencies:
+        patterns:
+          - "*"
