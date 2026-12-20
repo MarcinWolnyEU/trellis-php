@@ -5,9 +5,680 @@
     "https://www.php.net/ChangeLog-8.php",
     "https://nvd.nist.gov/developers/vulnerabilities"
   ],
-  "latestPublished": "2026-11-19",
-  "count": 106,
+  "latestPublished": "2026-12-17",
+  "count": 121,
   "entries": [
+    {
+      "ghsa": "GHSA-626f-5vcj-8h2p",
+      "cve": "CVE-2024-8928",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.37"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.38"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.29"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.14"
+          }
+        ],
+        "8.6": [
+          {
+            ">=": "8.6.0",
+            "<": "8.6.1"
+          }
+        ]
+      },
+      "severity": 8.7,
+      "name": "Temporary files left behind by aborted requests can fill the disk",
+      "type": "DoS",
+      "classification": "heuristic",
+      "cwe": [
+        "CWE-400",
+        "CWE-459"
+      ],
+      "published": "2026-12-17",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-626f-5vcj-8h2p"
+    },
+    {
+      "ghsa": "GHSA-8w5p-3fr7-83xp",
+      "cve": "CVE-2026-128988",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.37"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.38"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.29"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.14"
+          }
+        ],
+        "8.6": [
+          {
+            ">=": "8.6.0",
+            "<": "8.6.1"
+          }
+        ]
+      },
+      "severity": 9.2,
+      "name": "Shell escaping bypass with legacy charsets can lead to command injection",
+      "type": "RCE",
+      "classification": "heuristic",
+      "cwe": [
+        "CWE-78"
+      ],
+      "published": "2026-12-17",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp"
+    },
+    {
+      "ghsa": "GHSA-m3cg-vcm6-v2vc",
+      "cve": "CVE-2026-150185",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.37"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.38"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.29"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.14"
+          }
+        ],
+        "8.6": [
+          {
+            ">=": "8.6.0",
+            "<": "8.6.1"
+          }
+        ]
+      },
+      "severity": 8.7,
+      "name": "Stale multibyte state in shell escaping can hang requests on ZTS builds",
+      "type": "DoS",
+      "classification": "heuristic",
+      "cwe": [
+        "CWE-459",
+        "CWE-835"
+      ],
+      "published": "2026-12-17",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-m3cg-vcm6-v2vc"
+    },
+    {
+      "ghsa": "GHSA-q8fm-p8fx-h6r6",
+      "cve": "CVE-2026-150387",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.37"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.38"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.29"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.14"
+          }
+        ],
+        "8.6": [
+          {
+            ">=": "8.6.0",
+            "<": "8.6.1"
+          }
+        ]
+      },
+      "severity": 5.3,
+      "name": "PHP-FPM sample status page XSS via status values inserted as HTML",
+      "type": "XSS",
+      "classification": "heuristic",
+      "cwe": [
+        "CWE-79"
+      ],
+      "published": "2026-12-17",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-q8fm-p8fx-h6r6"
+    },
+    {
+      "ghsa": "GHSA-q3c8-9r63-7m6r",
+      "cve": "CVE-2026-150630",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.37"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.38"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.29"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.14"
+          }
+        ],
+        "8.6": [
+          {
+            ">=": "8.6.0",
+            "<": "8.6.1"
+          }
+        ]
+      },
+      "severity": 9.2,
+      "name": "PHP Apache module memory corruption after an included script is aborted",
+      "type": "Memory Corruption",
+      "classification": "heuristic",
+      "cwe": [
+        "CWE-416",
+        "CWE-460"
+      ],
+      "published": "2026-12-17",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-q3c8-9r63-7m6r"
+    },
+    {
+      "ghsa": "GHSA-846w-7xwm-8x7c",
+      "cve": "CVE-2026-150690",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.37"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.38"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.29"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.14"
+          }
+        ],
+        "8.6": [
+          {
+            ">=": "8.6.0",
+            "<": "8.6.1"
+          }
+        ]
+      },
+      "severity": 6.3,
+      "name": "OPcache shared cache type confusion can crash PHP workers",
+      "type": "DoS",
+      "classification": "heuristic",
+      "cwe": [
+        "CWE-362",
+        "CWE-843"
+      ],
+      "published": "2026-12-17",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-846w-7xwm-8x7c"
+    },
+    {
+      "ghsa": "GHSA-72xx-jh52-448m",
+      "cve": "CVE-2026-150691",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.37"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.38"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.29"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.14"
+          }
+        ],
+        "8.6": [
+          {
+            ">=": "8.6.0",
+            "<": "8.6.1"
+          }
+        ]
+      },
+      "severity": 9.2,
+      "name": "JIT memory corruption after a process is terminated during a compilation",
+      "type": "Memory Corruption",
+      "classification": "heuristic",
+      "cwe": [
+        "CWE-459",
+        "CWE-825"
+      ],
+      "published": "2026-12-17",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-72xx-jh52-448m"
+    },
+    {
+      "ghsa": "GHSA-8mvj-9vcm-2r68",
+      "cve": "CVE-2026-150728",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.37"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.38"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.29"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.14"
+          }
+        ],
+        "8.6": [
+          {
+            ">=": "8.6.0",
+            "<": "8.6.1"
+          }
+        ]
+      },
+      "severity": 6.3,
+      "name": "Session files handler leaks path existence in strict mode",
+      "type": "Information Disclosure",
+      "classification": "heuristic",
+      "cwe": [
+        "CWE-23",
+        "CWE-204"
+      ],
+      "published": "2026-12-17",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-8mvj-9vcm-2r68"
+    },
+    {
+      "ghsa": "GHSA-2cjx-4p9f-p5vq",
+      "cve": "CVE-2026-150739",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.37"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.38"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.29"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.14"
+          }
+        ],
+        "8.6": [
+          {
+            ">=": "8.6.0",
+            "<": "8.6.1"
+          }
+        ]
+      },
+      "severity": 8.2,
+      "name": "Unbounded loop in DateTimeZone::getTransitions() can lead to denial of service",
+      "type": "DoS",
+      "classification": "heuristic",
+      "cwe": [
+        "CWE-770",
+        "CWE-834"
+      ],
+      "published": "2026-12-17",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-2cjx-4p9f-p5vq"
+    },
+    {
+      "ghsa": "GHSA-m3cq-rxj5-32q9",
+      "cve": "CVE-2026-151055",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.37"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.38"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.29"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.14"
+          }
+        ],
+        "8.6": [
+          {
+            ">=": "8.6.0",
+            "<": "8.6.1"
+          }
+        ]
+      },
+      "severity": 6.9,
+      "name": "SOAP WSDL schema attribute that refers to itself can crash PHP",
+      "type": "DoS",
+      "classification": "heuristic",
+      "cwe": [
+        "CWE-674"
+      ],
+      "published": "2026-12-17",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-m3cq-rxj5-32q9"
+    },
+    {
+      "ghsa": "GHSA-2j6r-mvv5-p6pf",
+      "cve": "CVE-2026-151056",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.37"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.38"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.29"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.14"
+          }
+        ],
+        "8.6": [
+          {
+            ">=": "8.6.0",
+            "<": "8.6.1"
+          }
+        ]
+      },
+      "severity": 6.9,
+      "name": "SOAP WSDL schema group references resolved without a depth limit can crash PHP",
+      "type": "DoS",
+      "classification": "heuristic",
+      "cwe": [
+        "CWE-674"
+      ],
+      "published": "2026-12-17",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-2j6r-mvv5-p6pf"
+    },
+    {
+      "ghsa": "GHSA-2pc2-jj6q-5rph",
+      "cve": "CVE-2026-151070",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.37"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.38"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.29"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.14"
+          }
+        ],
+        "8.6": [
+          {
+            ">=": "8.6.0",
+            "<": "8.6.1"
+          }
+        ]
+      },
+      "severity": 9.3,
+      "name": "MySQL string escaping bypass with the gb18030 charset can lead to SQL injection",
+      "type": "SQL Injection",
+      "classification": "heuristic",
+      "cwe": [
+        "CWE-89",
+        "CWE-116"
+      ],
+      "published": "2026-12-17",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-2pc2-jj6q-5rph"
+    },
+    {
+      "ghsa": "GHSA-588p-2r25-9crr",
+      "cve": "CVE-2026-151083",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.37"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.38"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.29"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.14"
+          }
+        ],
+        "8.6": [
+          {
+            ">=": "8.6.0",
+            "<": "8.6.1"
+          }
+        ]
+      },
+      "severity": 6.9,
+      "name": "Mysqlnd over-reads in greeting and column definition packets",
+      "type": "Memory Leak",
+      "classification": "heuristic",
+      "cwe": [
+        "CWE-125",
+        "CWE-130"
+      ],
+      "published": "2026-12-17",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-588p-2r25-9crr"
+    },
+    {
+      "ghsa": "GHSA-jh9v-8282-q3w8",
+      "cve": "CVE-2026-151112",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.37"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.38"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.29"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.14"
+          }
+        ],
+        "8.6": [
+          {
+            ">=": "8.6.0",
+            "<": "8.6.1"
+          }
+        ]
+      },
+      "severity": 6.9,
+      "name": "PDO Firebird BLOB fetch can return uninitialized memory",
+      "type": "Memory Leak",
+      "classification": "heuristic",
+      "cwe": [
+        "CWE-130",
+        "CWE-908"
+      ],
+      "published": "2026-12-17",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-jh9v-8282-q3w8"
+    },
+    {
+      "ghsa": "GHSA-6mvj-rw88-vq2q",
+      "cve": "CVE-2026-151113",
+      "affected": {
+        "8.2": [
+          {
+            "<": "8.2.37"
+          }
+        ],
+        "8.3": [
+          {
+            ">=": "8.3.0",
+            "<": "8.3.38"
+          }
+        ],
+        "8.4": [
+          {
+            ">=": "8.4.0",
+            "<": "8.4.29"
+          }
+        ],
+        "8.5": [
+          {
+            ">=": "8.5.0",
+            "<": "8.5.14"
+          }
+        ],
+        "8.6": [
+          {
+            ">=": "8.6.0",
+            "<": "8.6.1"
+          }
+        ]
+      },
+      "severity": 9.2,
+      "name": "PHP Apache module use-after-free during internal redirects",
+      "type": "Memory Corruption",
+      "classification": "heuristic",
+      "cwe": [
+        "CWE-416",
+        "CWE-1265"
+      ],
+      "published": "2026-12-17",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-6mvj-rw88-vq2q"
+    },
     {
       "ghsa": "GHSA-658j-r8rw-q6mx",
       "cve": "CVE-2026-115560",
