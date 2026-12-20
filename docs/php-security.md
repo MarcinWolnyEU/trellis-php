@@ -81,7 +81,7 @@ draft 2020-12) and then the rules a schema cannot express: unique ids, `count` a
 branch and can match something, the schema's `type` enum staying equal to
 `Database::TYPES`, ascending branches and ordered lifetime dates. The repo carries no JSON
 Schema package, so `scripts/security/lib/JsonSchema.php` implements the subset the schemas use
-and throws on any other keyword — a schema can never hold a silently unenforced rule. The weekly
+and throws on any other keyword — a schema can never hold a silently unenforced rule. The scheduled
 workflow validates its output before opening the PR.
 
 ## Updating
@@ -106,7 +106,7 @@ existing file, four archived `supported-versions.php` snapshots (2014, 2016,
 2019, 2022 — only on first run or `--backfill`), the live page, and `eol.php`
 (actual EOL dates override planned ones).
 
-`.github/workflows/update-php-security-data.yml` runs both every Monday and
+`.github/workflows/update-php-security-data.yml` runs both every 3 days and
 opens a pull request when the data changed.
 
 ### Curation (`type`, `commonName`)
@@ -114,6 +114,6 @@ opens a pull request when the data changed.
 `scripts/security/data/php-cve-curation.json` (`{"entries": {"<CVE or GHSA>": {"type": …,
 "commonName": …}}}`) holds reviewed values and always wins over the heuristic.
 It is produced by research (web sources for common names, judgement for types)
-and reviewed in git. New weekly entries get a heuristic `type` and no
+and reviewed in git. New entries get a heuristic `type` and no
 `commonName` until someone adds them; the workflow's PR body lists them as
 `needs-curation`. Only record a common name that a source actually uses.

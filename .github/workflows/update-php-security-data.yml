@@ -1,11 +1,11 @@
 name: update-php-security-data
 
-# Weekly refresh of the bundled PHP security datasets that `trellis audit`
+# Refresh every 3 days of the bundled PHP security datasets that `trellis audit`
 # reads offline (docs/php-security.md):
 #   src/PhpSecurity/data/php-cves.json       <- php/php-src advisories + php.net ChangeLog-8 (+ NVD scores)
 #   src/PhpSecurity/data/php-lifetimes.json  <- php.net supported-versions + eol pages
 # The generators are incremental (the committed files are the cache) and
-# idempotent, so a quiet week produces no diff and no pull request. New entries
+# idempotent, so a quiet run produces no diff and no pull request. New entries
 # arrive with a heuristic `type` and no `commonName`; the PR body lists them so
 # a reviewer can add the curated values to scripts/security/data/php-cve-curation.json.
 #
@@ -17,7 +17,7 @@ name: update-php-security-data
 
 on:
   schedule:
-    - cron: "17 5 * * 1" # Mondays 05:17 UTC
+    - cron: "17 5 */3 * *" # every 3rd day of the month, 05:17 UTC; month boundaries can shorten the gap
   workflow_dispatch:
     inputs:
       full:
