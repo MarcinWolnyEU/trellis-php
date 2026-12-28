@@ -1385,6 +1385,7 @@
           }
         ]
       },
+      "severity": 4.8,
       "name": "Upgrade to uriparser 1.0.3",
       "published": "2026-11-19",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-48841"
